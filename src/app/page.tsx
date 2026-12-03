@@ -34,27 +34,8 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* Occasions */}
-      <section id="occasions" className="scroll-mt-20 bg-creme">
-        <div className={`${conteneur} flex flex-col gap-8 py-20`}>
-          <h2 className={titreSection}>Pour chaque occasion</h2>
-          <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-6">
-            {OCCASIONS.map((o) => (
-              <li key={o.slug}>
-                <Link
-                  href={`/demande?occasion=${o.slug}&source=accueil-occasion`}
-                  className="flex aspect-square flex-col justify-end rounded-[16px] bg-sable p-5 transition-colors hover:bg-taupe"
-                >
-                  <span className="text-[16px] font-semibold text-brun">{o.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* Lieux à la une */}
-      <section id="lieux" className="scroll-mt-20 bg-white">
+      <section id="lieux" className="scroll-mt-20 bg-creme">
         <div className={`${conteneur} flex flex-col gap-8 py-20`}>
           <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-8">
@@ -78,6 +59,25 @@ export default function Accueil() {
           <p className="text-[12px] text-etiquette">
             Lieux pressentis, présentés à titre d&apos;exemple : informations non contractuelles.
           </p>
+        </div>
+      </section>
+
+      {/* Occasions */}
+      <section id="occasions" className="scroll-mt-20 bg-white">
+        <div className={`${conteneur} flex flex-col gap-8 py-20`}>
+          <h2 className={titreSection}>Pour chaque occasion</h2>
+          <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-6">
+            {OCCASIONS.map((o) => (
+              <li key={o.slug}>
+                <Link
+                  href={`/demande?occasion=${o.slug}&source=accueil-occasion`}
+                  className="flex aspect-square flex-col justify-end rounded-[16px] bg-sable p-5 transition-colors hover:bg-taupe"
+                >
+                  <span className="text-[16px] font-semibold text-brun">{o.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
