@@ -1,4 +1,4 @@
--- Schéma Supabase pour Huis Clos
+-- Schéma Supabase pour PRIVÉ · Genève
 -- À exécuter dans l'éditeur SQL du projet Supabase (aucun projet n'a encore été créé).
 
 create table if not exists public.demandes (
