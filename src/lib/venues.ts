@@ -7,12 +7,16 @@
  * Les chiffres de L'Odéon, MÙ, Alma et La Chaumière reprennent ceux
  * de la maquette Figma ; ceux du Patio et des Trois Verres sont inventés.
  * Tant que `fictif` vaut true, le site affiche un bandeau « Contenu d'exemple ».
+ * Les photos de L'Odéon et de La Chaumière sont de vraies photos Akesso
+ * (dossiers Dropbox partagés par Alexandre le 3 déc. 2026).
  */
 export type Espace = {
   nom: string;
   assis: number;
   debout: number;
 };
+
+export type Photo = { src: string; alt: string };
 
 export type Venue = {
   slug: string;
@@ -28,6 +32,8 @@ export type Venue = {
   occasions: string[];
   /** Teinte du visuel provisoire, en attendant les photos Akesso. */
   teinte: string;
+  /** Photos Akesso (dans public/lieux/<slug>/). La première sert de couverture. */
+  photos?: Photo[];
   fictif: boolean;
 };
 
@@ -52,6 +58,13 @@ export const VENUES: Venue[] = [
     ],
     occasions: ["anniversaire", "entreprise", "fiancailles"],
     teinte: "#cdb89a",
+    photos: [
+      { src: "/lieux/l-odeon/couverture.jpg", alt: "Convives attablés à L'Odéon, nappes blanches et bouquets" },
+      { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée, mur de pierre et affiches anciennes" },
+      { src: "/lieux/l-odeon/plat.jpg", alt: "Sauce nappée sur une pièce de viande à L'Odéon" },
+      { src: "/lieux/l-odeon/salon.jpg", alt: "Tables dressées dans le salon vert de L'Odéon" },
+      { src: "/lieux/l-odeon/table.jpg", alt: "Service à table pendant un repas à L'Odéon" },
+    ],
     fictif: true,
   },
   {
@@ -115,6 +128,13 @@ export const VENUES: Venue[] = [
     ],
     occasions: ["bar-bat-mitzvah", "fiancailles", "entreprise"],
     teinte: "#d9c9b2",
+    photos: [
+      { src: "/lieux/la-chaumiere/couverture.jpg", alt: "Grande table dressée pour une réception privée à La Chaumière" },
+      { src: "/lieux/la-chaumiere/service.jpg", alt: "Verres de vin rouge et pièce de viande servie à table à La Chaumière" },
+      { src: "/lieux/la-chaumiere/salle.jpg", alt: "Banquettes orange et table dressée à La Chaumière" },
+      { src: "/lieux/la-chaumiere/plat.jpg", alt: "Pièce de viande grillée tranchée sur planche à La Chaumière" },
+      { src: "/lieux/la-chaumiere/assiette.jpg", alt: "Assiette gastronomique dressée à La Chaumière" },
+    ],
     fictif: true,
   },
   {

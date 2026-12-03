@@ -44,8 +44,9 @@ pour savoir d'où viennent les leads.
   marqués `fictif: true`. Le site affiche un bandeau « Contenu d'exemple » sur leurs fiches.
   Capacités, prix, espaces et menus sont inventés (ceux de L'Odéon, MÙ, Alma et La Chaumière
   reprennent les chiffres de la maquette).
-- **Photos et vidéo** : des aplats de couleur tiennent la place des photos et de la vidéo
-  d'ambiance Akesso, comme dans la maquette.
+- **Photos** : L'Odéon et La Chaumière ont de vraies photos Akesso (`public/lieux/<slug>/`,
+  redimensionnées à 1600 px ; Next.js sert ensuite du WebP/AVIF à la bonne taille). Les autres lieux
+  et la vidéo d'ambiance de l'accueil gardent des aplats de couleur en attendant leurs shootings.
 - **Offre restaurants** (`src/lib/offre.ts`) : 100 CHF/mois, inscription gratuite pendant le mois
   de lancement, 6 mois offerts aux inscrits de ce mois. Les dates du mois de lancement sont à fixer.
 - **Budget** : tranches par personne (moins de 60 à plus de 180 CHF).

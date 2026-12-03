@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BandeauFictif } from "@/components/BandeauFictif";
-import { PhotoProvisoire } from "@/components/PhotoProvisoire";
+import { Galerie } from "@/components/Galerie";
 import { occasionLabel } from "@/lib/occasions";
 import { getVenue, VENUES } from "@/lib/venues";
 
@@ -37,15 +37,9 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
           / <span className="text-brun">{venue.nom}</span>
         </nav>
 
-        {venue.fictif ? <BandeauFictif /> : null}
+        {venue.fictif ? <BandeauFictif photosReelles={Boolean(venue.photos?.length)} /> : null}
 
-        {/* Galerie : emplacements des photos et de la vidéo verticale Akesso */}
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:grid-rows-2">
-          <PhotoProvisoire teinte={venue.teinte} legende="Photo Akesso à venir" className="col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto" />
-          <PhotoProvisoire teinte="#e3d5c0" className="aspect-square" />
-          <PhotoProvisoire teinte="#efe6d8" legende="Vidéo verticale" className="row-span-2 aspect-[9/16] lg:aspect-auto" />
-          <PhotoProvisoire teinte="#d9c9b2" className="aspect-square" />
-        </div>
+        <Galerie venue={venue} />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_380px]">
           <div className="flex flex-col gap-10">
