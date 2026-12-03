@@ -1,4 +1,6 @@
-# PRIVÉ · Genève
+# Huis Clos
+
+> Nom de la marque défini dans `src/lib/marque.ts` (anciennement « PRIVÉ · Genève »).
 
 Plateforme de privatisation de restaurants et de lieux pour les événements privés à Genève
 (anniversaires, bar et bat-mitzvahs, baptêmes, fiançailles, repas d'entreprise, EVJF/EVG).

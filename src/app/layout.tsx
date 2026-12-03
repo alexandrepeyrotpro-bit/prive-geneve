@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
+import { MARQUE } from "@/lib/marque";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -11,8 +12,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "PRIVÉ · Genève | Privatisez les plus belles adresses de Genève",
-    template: "%s | PRIVÉ · Genève",
+    default: `${MARQUE} | Privatisez les plus belles adresses de Genève`,
+    template: `%s | ${MARQUE}`,
   },
   description:
     "Anniversaires, bar-mitzvahs, baptêmes, fiançailles, repas d'entreprise, EVJF/EVG : décrivez votre fête et recevez des offres de lieux genevois sous 48 h.",

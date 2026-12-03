@@ -5,6 +5,7 @@ import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
 import { BUDGETS, OCCASIONS, OCCASION_AUTRE } from "@/lib/occasions";
 import { BoutonEnvoi, Champ, ChampPiege, classeSaisie } from "./champs";
+import { MARQUE } from "@/lib/marque";
 
 export type ValeursDemande = Partial<
   Record<"occasion" | "date" | "invites" | "budget" | "lieu" | "source", string>
@@ -135,7 +136,7 @@ export function FormulaireDemande({
       <div className="flex flex-col gap-2">
         <label className="flex items-start gap-3 text-[14px] text-texte-doux">
           <input type="checkbox" name="consentement" defaultChecked={v.consentement === "on"} className="mt-0.5 size-4 shrink-0 accent-[#c9a876]" />
-          J&apos;accepte que PRIVÉ · Genève transmette ma demande et mes coordonnées aux lieux
+          J&apos;accepte que {MARQUE} transmette ma demande et mes coordonnées aux lieux
           sélectionnés pour qu&apos;ils me fassent une offre.
         </label>
         {e.consentement ? <p className="text-[13px] text-red-800">{e.consentement}</p> : null}

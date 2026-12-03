@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MARQUE } from "@/lib/marque";
 
 const LIENS = [
   { href: "/#occasions", label: "Occasions" },
@@ -12,7 +13,7 @@ export function Header() {
     <header className="sticky top-0 z-30 bg-creme/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 sm:px-8 lg:px-[120px] lg:py-6">
         <Link href="/" className="text-[20px] font-bold text-brun lg:text-[22px]">
-          PRIVÉ · Genève
+          {MARQUE}
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-9 lg:flex">
