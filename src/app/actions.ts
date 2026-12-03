@@ -1,0 +1,134 @@
+"use server";
+
+import { enregistrer } from "@/lib/leads";
+import { BUDGETS, OCCASIONS, OCCASION_AUTRE } from "@/lib/occasions";
+import { getVenue } from "@/lib/venues";
+
+export type EtatFormulaire = {
+  statut: "initial" | "succes" | "erreur";
+  message?: string;
+  erreurs?: Record<string, string>;
+  valeurs?: Record<string, string>;
+  /** Change à chaque réponse pour remonter le formulaire avec les valeurs saisies. */
+  cle?: number;
+};
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function texte(fd: FormData, cle: string, max = 500) {
+  return String(fd.get(cle) ?? "").trim().slice(0, max);
+}
+
+function valeursDe(fd: FormData): Record<string, string> {
+  const v: Record<string, string> = {};
+  for (const [k, val] of fd.entries()) {
+    if (typeof val === "string" && !k.startsWith("$")) v[k] = val;
+  }
+  return v;
+}
+
+export async function envoyerDemande(
+  _precedent: EtatFormulaire,
+  fd: FormData,
+): Promise<EtatFormulaire> {
+  // Champ piège anti-robots : invisible pour les humains.
+  if (texte(fd, "site_web")) return { statut: "succes" };
+
+  const donnees = {
+    occasion: texte(fd, "occasion", 40),
+    date_evenement: texte(fd, "date", 10),
+    date_flexible: fd.get("date_flexible") === "on",
+    invites: Number.parseInt(texte(fd, "invites", 5), 10),
+    budget: texte(fd, "budget", 20),
+    lieu: texte(fd, "lieu", 60) || null,
+    envies: texte(fd, "envies", 2000) || null,
+    prenom: texte(fd, "prenom", 80),
+    nom: texte(fd, "nom", 80),
+    email: texte(fd, "email", 160).toLowerCase(),
+    telephone: texte(fd, "telephone", 40),
+    consentement: fd.get("consentement") === "on",
+    source: texte(fd, "source", 80) || null,
+  };
+
+  const erreurs: Record<string, string> = {};
+  const occasionsValides = [...OCCASIONS.map((o) => o.slug), OCCASION_AUTRE.slug];
+  if (!occasionsValides.includes(donnees.occasion)) erreurs.occasion = "Choisissez une occasion.";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(donnees.date_evenement)) {
+    erreurs.date = "Indiquez une date.";
+  } else if (donnees.date_evenement < new Date().toISOString().slice(0, 10)) {
+    erreurs.date = "La date est déjà passée.";
+  }
+  if (!Number.isFinite(donnees.invites) || donnees.invites < 2 || donnees.invites > 2000) {
+    erreurs.invites = "Indiquez un nombre d'invités (2 minimum).";
+  }
+  if (!BUDGETS.some((b) => b.value === donnees.budget)) erreurs.budget = "Choisissez un budget.";
+  if (donnees.lieu && !getVenue(donnees.lieu)) donnees.lieu = null;
+  if (!donnees.prenom) erreurs.prenom = "Indiquez votre prénom.";
+  if (!donnees.nom) erreurs.nom = "Indiquez votre nom.";
+  if (!EMAIL.test(donnees.email)) erreurs.email = "Indiquez un e-mail valide.";
+  if (donnees.telephone.replace(/\D/g, "").length < 9) {
+    erreurs.telephone = "Indiquez un numéro de téléphone.";
+  }
+  if (!donnees.consentement) {
+    erreurs.consentement = "Votre accord est nécessaire pour transmettre la demande aux lieux.";
+  }
+
+  if (Object.keys(erreurs).length > 0) {
+    return { statut: "erreur", erreurs, valeurs: valeursDe(fd), cle: Date.now(), message: "Quelques champs sont à compléter." };
+  }
+
+  try {
+    await enregistrer("demandes", donnees);
+  } catch (e) {
+    console.error("[demande]", e);
+    return {
+      statut: "erreur",
+      valeurs: valeursDe(fd),
+      cle: Date.now(),
+      message: "La demande n'a pas pu être envoyée. Réessayez dans un instant.",
+    };
+  }
+  return { statut: "succes" };
+}
+
+export async function envoyerCandidature(
+  _precedent: EtatFormulaire,
+  fd: FormData,
+): Promise<EtatFormulaire> {
+  if (texte(fd, "site_web")) return { statut: "succes" };
+
+  const donnees = {
+    etablissement: texte(fd, "etablissement", 120),
+    contact: texte(fd, "contact", 120),
+    email: texte(fd, "email", 160).toLowerCase(),
+    telephone: texte(fd, "telephone", 40),
+    quartier: texte(fd, "quartier", 80) || null,
+    capacite: Number.parseInt(texte(fd, "capacite", 5), 10) || null,
+    message: texte(fd, "message", 2000) || null,
+  };
+
+  const erreurs: Record<string, string> = {};
+  if (!donnees.etablissement) erreurs.etablissement = "Indiquez le nom de l'établissement.";
+  if (!donnees.contact) erreurs.contact = "Indiquez votre nom.";
+  if (!EMAIL.test(donnees.email)) erreurs.email = "Indiquez un e-mail valide.";
+  if (donnees.telephone.replace(/\D/g, "").length < 9) {
+    erreurs.telephone = "Indiquez un numéro de téléphone.";
+  }
+
+  if (Object.keys(erreurs).length > 0) {
+    return { statut: "erreur", erreurs, valeurs: valeursDe(fd), cle: Date.now(), message: "Quelques champs sont à compléter." };
+  }
+
+  try {
+    await enregistrer("partenaires", donnees);
+  } catch (e) {
+    console.error("[candidature]", e);
+    return {
+      statut: "erreur",
+      valeurs: valeursDe(fd),
+      cle: Date.now(),
+      message: "L'envoi n'a pas pu aboutir. Réessayez dans un instant.",
+    };
+  }
+  return { statut: "succes" };
+}

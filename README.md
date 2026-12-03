@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PRIVÉ · Genève
 
-## Getting Started
+Plateforme de privatisation de restaurants et de lieux pour les événements privés à Genève
+(anniversaires, bar et bat-mitzvahs, baptêmes, fiançailles, repas d'entreprise, EVJF/EVG).
+Le particulier décrit sa fête et reçoit des offres des lieux sous 48 h.
 
-First, run the development server:
+Stack : Next.js 16 (App Router) + Tailwind CSS 4, prête pour Vercel.
+
+## Pages
+
+| Route | Contenu |
+| --- | --- |
+| `/` | Accueil, fidèle à la maquette Figma « Accueil – Desktop » |
+| `/demande` | Formulaire de demande d'événement (pré-rempli depuis la barre de recherche, une occasion ou une fiche lieu) |
+| `/lieux` | Liste des lieux |
+| `/lieux/[slug]` | Fiche lieu : galerie, espaces, menus, demande d'offre |
+| `/restaurants` | Espace restaurants : offre de lancement, tarif, formulaire de candidature |
+
+## Lancer en local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # vérification de production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Où vont les demandes (leads)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Chaque envoi de formulaire passe par une Server Action (`src/app/actions.ts`) puis `src/lib/leads.ts` :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Supabase configuré** (`SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY`, voir `.env.example`) :
+  la demande est insérée dans la table `demandes` (ou `partenaires`). Le schéma est dans
+  `supabase/schema.sql`, avec une vue `leads_par_mois` pour compter les leads par mois et par lieu.
+- **En local sans Supabase** : la demande est ajoutée à `.data/demandes.jsonl`.
+- **En production sans Supabase** : la demande est seulement écrite dans les logs du serveur.
+  À éviter au-delà d'un aperçu : configurer Supabase avant de mettre le site en ligne.
 
-## Learn More
+Chaque demande garde sa `source` (barre de recherche, tuile d'occasion, fiche d'un lieu…)
+pour savoir d'où viennent les leads.
 
-To learn more about Next.js, take a look at the following resources:
+## Hypothèses à valider
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Contenu fictif** : tous les lieux (`src/lib/venues.ts`) sont des partenaires pressentis,
+  marqués `fictif: true`. Le site affiche un bandeau « Contenu d'exemple » sur leurs fiches.
+  Capacités, prix, espaces et menus sont inventés (ceux de L'Odéon, MÙ, Alma et La Chaumière
+  reprennent les chiffres de la maquette).
+- **Photos et vidéo** : des aplats de couleur tiennent la place des photos et de la vidéo
+  d'ambiance Akesso, comme dans la maquette.
+- **Offre restaurants** (`src/lib/offre.ts`) : 100 CHF/mois, inscription gratuite pendant le mois
+  de lancement, 6 mois offerts aux inscrits de ce mois. Les dates du mois de lancement sont à fixer.
+- **Budget** : tranches par personne (moins de 60 à plus de 180 CHF).
+- **Mobile** : la maquette n'existe qu'en desktop ; la version mobile est une adaptation.
+- **Pas encore faits** : mentions légales et politique de confidentialité (nécessaires avant la mise
+  en ligne, le formulaire collecte des données personnelles), e-mail de notification à chaque
+  demande, espace partenaire connecté.
