@@ -129,9 +129,9 @@ export const VENUES: Venue[] = [
     occasions: ["bar-bat-mitzvah", "fiancailles", "entreprise"],
     teinte: "#d9c9b2",
     photos: [
+      { src: "/lieux/la-chaumiere/salle.jpg", alt: "Banquettes orange et table dressée à La Chaumière" },
       { src: "/lieux/la-chaumiere/couverture.jpg", alt: "Grande table dressée pour une réception privée à La Chaumière" },
       { src: "/lieux/la-chaumiere/service.jpg", alt: "Verres de vin rouge et pièce de viande servie à table à La Chaumière" },
-      { src: "/lieux/la-chaumiere/salle.jpg", alt: "Banquettes orange et table dressée à La Chaumière" },
       { src: "/lieux/la-chaumiere/plat.jpg", alt: "Pièce de viande grillée tranchée sur planche à La Chaumière" },
       { src: "/lieux/la-chaumiere/assiette.jpg", alt: "Assiette gastronomique dressée à La Chaumière" },
     ],

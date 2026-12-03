@@ -3,15 +3,19 @@ export type Occasion = {
   label: string;
   /** Accroche courte pour la tuile d'occasion. */
   accroche: string;
+  /** Photo d'ambiance Akesso (Instagram @akessoagency). */
+  image: string;
+  /** Cadrage de la photo dans la tuile carrée. */
+  cadrage?: string;
 };
 
 export const OCCASIONS: Occasion[] = [
-  { slug: "anniversaire", label: "Anniversaire", accroche: "De 20 à 200 invités" },
-  { slug: "bar-bat-mitzvah", label: "Bar & Bat-mitzvah", accroche: "Réception et dîner familial" },
-  { slug: "bapteme", label: "Baptême", accroche: "Déjeuner ou brunch privé" },
-  { slug: "fiancailles", label: "Fiançailles", accroche: "Dîner intime ou grande fête" },
-  { slug: "entreprise", label: "Repas d'entreprise", accroche: "Séminaire, fin d'année, client" },
-  { slug: "evjf-evg", label: "EVJF / EVG", accroche: "Apéro, dîner, soirée" },
+  { slug: "anniversaire", label: "Anniversaire", accroche: "De 20 à 200 invités", image: "/ambiance/amies-a-table.jpg", cadrage: "50% 40%" },
+  { slug: "bar-bat-mitzvah", label: "Bar & Bat-mitzvah", accroche: "Réception et dîner familial", image: "/ambiance/salle-convives.jpg", cadrage: "50% 75%" },
+  { slug: "bapteme", label: "Baptême", accroche: "Déjeuner ou brunch privé", image: "/ambiance/assiette.jpg", cadrage: "50% 75%" },
+  { slug: "fiancailles", label: "Fiançailles", accroche: "Dîner intime ou grande fête", image: "/ambiance/banquettes.jpg", cadrage: "50% 60%" },
+  { slug: "entreprise", label: "Repas d'entreprise", accroche: "Séminaire, fin d'année, client", image: "/ambiance/chef.jpg", cadrage: "50% 45%" },
+  { slug: "evjf-evg", label: "EVJF / EVG", accroche: "Apéro, dîner, soirée", image: "/ambiance/saint-jacques.jpg", cadrage: "50% 55%" },
 ];
 
 export const OCCASION_AUTRE = { slug: "autre", label: "Autre occasion" };

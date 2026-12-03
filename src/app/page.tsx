@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BarreRecherche } from "@/components/BarreRecherche";
 import { VenueCard } from "@/components/VenueCard";
@@ -17,11 +18,19 @@ export default function Accueil() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-r from-brun-moyen to-brun-nuit">
+      <section className="relative isolate overflow-hidden bg-brun-nuit">
+        <Image
+          src="/ambiance/salle-convives.jpg"
+          alt="Convives attablés dans une salle chaleureuse éclairée par des suspensions"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover object-[50%_70%]"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-moyen/75 to-brun-nuit/40" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[140px]`}>
-          {/* Emplacement de la vidéo d'ambiance Akesso (à fournir) */}
-          <p className="text-[13px] text-or">
-            [ Vidéo d&apos;ambiance Akesso : salle dressée, bougies, invités ]
+          <p className="text-[13px] font-semibold tracking-wide text-or uppercase">
+            Événements privés à Genève
           </p>
           <h1 className="max-w-[900px] text-[40px] leading-tight font-bold text-white sm:text-[52px] lg:text-[64px] lg:leading-[1.2]">
             Privatisez les plus belles adresses de Genève.
@@ -71,9 +80,18 @@ export default function Accueil() {
               <li key={o.slug}>
                 <Link
                   href={`/demande?occasion=${o.slug}&source=accueil-occasion`}
-                  className="flex aspect-square flex-col justify-end rounded-[16px] bg-sable p-5 transition-colors hover:bg-taupe"
+                  className="group relative isolate flex aspect-square flex-col justify-end overflow-hidden rounded-[16px] bg-sable p-5"
                 >
-                  <span className="text-[16px] font-semibold text-brun">{o.label}</span>
+                  <Image
+                    src={o.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 180px, (min-width: 640px) 33vw, 50vw"
+                    className="-z-10 object-cover transition-transform duration-500 group-hover:scale-105"
+                    style={{ objectPosition: o.cadrage }}
+                  />
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brun-nuit/80 via-brun-nuit/20 to-transparent" />
+                  <span className="text-[16px] font-semibold text-white">{o.label}</span>
                 </Link>
               </li>
             ))}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { FormulaireCandidature } from "@/components/FormulaireCandidature";
 import { OFFRE } from "@/lib/offre";
 
@@ -47,7 +48,16 @@ const FAQ = [
 export default function PageRestaurants() {
   return (
     <>
-      <section className="bg-gradient-to-r from-brun-moyen to-brun-nuit">
+      <section className="relative isolate overflow-hidden bg-brun-nuit">
+        <Image
+          src="/ambiance/chef.jpg"
+          alt="Un chef en cuisine pendant un shooting Akesso"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover object-[50%_40%]"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/95 via-brun-moyen/80 to-brun-nuit/30" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[120px]`}>
           <p className="rounded-full bg-or px-4 py-1.5 text-[13px] font-semibold text-brun">
             Offre de lancement
