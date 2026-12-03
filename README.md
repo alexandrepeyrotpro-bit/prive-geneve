@@ -1,4 +1,4 @@
-# PRIVÉ · Genève (nom provisoire)
+# Book the Room
 
 > Le nom de la marque est défini à un seul endroit : `src/lib/marque.ts`.
 
