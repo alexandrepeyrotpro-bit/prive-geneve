@@ -1,0 +1,151 @@
+"use client";
+
+import { useActionState } from "react";
+import Link from "next/link";
+import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
+import { BUDGETS, OCCASIONS, OCCASION_AUTRE } from "@/lib/occasions";
+import { BoutonEnvoi, Champ, ChampPiege, classeSaisie } from "./champs";
+import { MARQUE } from "@/lib/marque";
+
+export type ValeursDemande = Partial<
+  Record<"occasion" | "date" | "invites" | "budget" | "lieu" | "source", string>
+>;
+
+const ETAT_INITIAL: EtatFormulaire = { statut: "initial" };
+
+export function FormulaireDemande({
+  initial,
+  lieux,
+}: {
+  initial: ValeursDemande;
+  lieux: { slug: string; nom: string }[];
+}) {
+  const [etat, action, enCours] = useActionState(envoyerDemande, ETAT_INITIAL);
+
+  if (etat.statut === "succes") {
+    return (
+      <div className="flex flex-col items-start gap-4 rounded-[24px] bg-white p-8 shadow-sm">
+        <span className="text-[48px] font-bold text-or">✓</span>
+        <h2 className="text-[26px] font-bold text-brun">Votre demande est envoyée.</h2>
+        <p className="max-w-[560px] text-[16px] text-texte-doux">
+          Nous la transmettons aux lieux qui correspondent à votre fête. Vous recevez leurs offres
+          sous 48 h, par e-mail ou par téléphone.
+        </p>
+        <Link href="/lieux" className="text-[15px] font-semibold text-brun underline underline-offset-4">
+          Découvrir les lieux en attendant
+        </Link>
+      </div>
+    );
+  }
+
+  const v = { ...initial, ...etat.valeurs } as Record<string, string | undefined>;
+  const e = etat.erreurs ?? {};
+  const aujourdHui = new Date().toISOString().slice(0, 10);
+  const invalide = (nom: string) =>
+    e[nom] ? { "aria-invalid": true, "aria-describedby": `${nom}-erreur` } : {};
+
+  return (
+    <form
+      key={etat.cle ?? "initial"}
+      action={action}
+      noValidate
+      className="relative flex flex-col gap-8 rounded-[24px] bg-white p-6 shadow-sm sm:p-8"
+    >
+      <ChampPiege />
+      <input type="hidden" name="source" value={v.source ?? "page-demande"} />
+
+      {etat.message ? (
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-900">
+          {etat.message}
+        </p>
+      ) : null}
+
+      <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <legend className="mb-5 text-[20px] font-bold text-brun">Votre fête</legend>
+        <Champ libelle="Occasion" nom="occasion" erreur={e.occasion}>
+          <select id="occasion" name="occasion" defaultValue={v.occasion ?? ""} className={classeSaisie} {...invalide("occasion")}>
+            <option value="" disabled>
+              Choisir…
+            </option>
+            {OCCASIONS.map((o) => (
+              <option key={o.slug} value={o.slug}>
+                {o.label}
+              </option>
+            ))}
+            <option value={OCCASION_AUTRE.slug}>{OCCASION_AUTRE.label}</option>
+          </select>
+        </Champ>
+        <Champ libelle="Date" nom="date" erreur={e.date}>
+          <input id="date" name="date" type="date" min={aujourdHui} defaultValue={v.date} className={classeSaisie} {...invalide("date")} />
+          <label className="flex items-center gap-2 text-[14px] text-texte-doux">
+            <input type="checkbox" name="date_flexible" defaultChecked={v.date_flexible === "on"} className="size-4 accent-[#c9a876]" />
+            Mes dates sont flexibles
+          </label>
+        </Champ>
+        <Champ libelle="Nombre d'invités" nom="invites" erreur={e.invites}>
+          <input id="invites" name="invites" type="number" min={2} max={2000} inputMode="numeric" placeholder="40" defaultValue={v.invites} className={classeSaisie} {...invalide("invites")} />
+        </Champ>
+        <Champ libelle="Budget par personne" nom="budget" erreur={e.budget}>
+          <select id="budget" name="budget" defaultValue={v.budget ?? ""} className={classeSaisie} {...invalide("budget")}>
+            <option value="" disabled>
+              Choisir…
+            </option>
+            {BUDGETS.map((b) => (
+              <option key={b.value} value={b.value}>
+                {b.label}
+              </option>
+            ))}
+          </select>
+        </Champ>
+        <Champ libelle="Un lieu en tête ? (facultatif)" nom="lieu" className="sm:col-span-2">
+          <select id="lieu" name="lieu" defaultValue={v.lieu ?? ""} className={classeSaisie}>
+            <option value="">Pas de préférence : proposez-moi des lieux</option>
+            {lieux.map((l) => (
+              <option key={l.slug} value={l.slug}>
+                {l.nom}
+              </option>
+            ))}
+          </select>
+        </Champ>
+        <Champ
+          libelle="Vos envies (facultatif)"
+          nom="envies"
+          aide="Ambiance, menu, quartier, horaires, besoins particuliers…"
+          className="sm:col-span-2"
+        >
+          <textarea id="envies" name="envies" rows={4} maxLength={2000} defaultValue={v.envies} className={classeSaisie} />
+        </Champ>
+      </fieldset>
+
+      <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <legend className="mb-5 text-[20px] font-bold text-brun">Vos coordonnées</legend>
+        <Champ libelle="Prénom" nom="prenom" erreur={e.prenom}>
+          <input id="prenom" name="prenom" autoComplete="given-name" defaultValue={v.prenom} className={classeSaisie} {...invalide("prenom")} />
+        </Champ>
+        <Champ libelle="Nom" nom="nom" erreur={e.nom}>
+          <input id="nom" name="nom" autoComplete="family-name" defaultValue={v.nom} className={classeSaisie} {...invalide("nom")} />
+        </Champ>
+        <Champ libelle="E-mail" nom="email" erreur={e.email}>
+          <input id="email" name="email" type="email" autoComplete="email" defaultValue={v.email} className={classeSaisie} {...invalide("email")} />
+        </Champ>
+        <Champ libelle="Téléphone" nom="telephone" erreur={e.telephone}>
+          <input id="telephone" name="telephone" type="tel" autoComplete="tel" placeholder="+41 79 000 00 00" defaultValue={v.telephone} className={classeSaisie} {...invalide("telephone")} />
+        </Champ>
+      </fieldset>
+
+      <div className="flex flex-col gap-2">
+        <label className="flex items-start gap-3 text-[14px] text-texte-doux">
+          <input type="checkbox" name="consentement" defaultChecked={v.consentement === "on"} className="mt-0.5 size-4 shrink-0 accent-[#c9a876]" />
+          J&apos;accepte que {MARQUE} transmette ma demande et mes coordonnées aux lieux
+          sélectionnés pour qu&apos;ils me fassent une offre.
+        </label>
+        {e.consentement ? <p className="text-[13px] text-red-800">{e.consentement}</p> : null}
+      </div>
+
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <BoutonEnvoi enCours={enCours}>Recevoir mes offres</BoutonEnvoi>
+        <p className="text-[13px] text-texte-doux">Gratuit et sans engagement. Réponse sous 48 h.</p>
+      </div>
+    </form>
+  );
+}

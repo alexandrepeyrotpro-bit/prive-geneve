@@ -1,69 +1,138 @@
 import Image from "next/image";
+import Link from "next/link";
+import { BarreRecherche } from "@/components/BarreRecherche";
+import { VenueCard } from "@/components/VenueCard";
+import { OCCASIONS } from "@/lib/occasions";
+import { VENUES_A_LA_UNE } from "@/lib/venues";
 
-export default function Home() {
+const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
+const titreSection = "text-[28px] font-bold text-brun sm:text-[36px]";
+
+const ETAPES = [
+  { n: "1", titre: "Décrivez votre fête", texte: "Occasion, date, nombre d'invités, budget." },
+  { n: "2", titre: "Recevez vos offres", texte: "Les lieux disponibles vous répondent sous 48 h." },
+  { n: "3", titre: "Célébrez", texte: "Vous choisissez, on s'occupe du reste." },
+];
+
+export default function Accueil() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden bg-brun-nuit">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/ambiance/salle-convives.jpg"
+          alt="Convives attablés dans une salle chaleureuse éclairée par des suspensions"
+          fill
           priority
+          sizes="100vw"
+          className="-z-10 object-cover object-[50%_70%]"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-moyen/75 to-brun-nuit/40" />
+        <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[140px]`}>
+          <p className="text-[13px] font-semibold tracking-wide text-or uppercase">
+            Événements privés à Genève
+          </p>
+          <h1 className="max-w-[900px] text-[40px] leading-tight font-bold text-white sm:text-[52px] lg:text-[64px] lg:leading-[1.2]">
+            Privatisez les plus belles adresses de Genève.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
+            Anniversaires, bar-mitzvahs, baptêmes, repas d&apos;entreprise. Trouvez le lieu parfait
+            en 2 minutes, recevez une offre en 48 h.
+          </p>
+          <BarreRecherche />
+        </div>
+      </section>
+
+      {/* Lieux à la une */}
+      <section id="lieux" className="scroll-mt-20 bg-creme">
+        <div className={`${conteneur} flex flex-col gap-8 py-20`}>
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-8">
+              <h2 className={titreSection}>Lieux à la une</h2>
+              <p className="max-w-[800px] text-[17px] text-texte-doux">
+                Photographiés et filmés par nos équipes. Ce que vous voyez, c&apos;est ce que vous
+                aurez.
+              </p>
+            </div>
+            <Link href="/lieux" className="text-[15px] font-semibold text-brun underline-offset-4 hover:underline">
+              Voir tous les lieux
+            </Link>
+          </div>
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+            {VENUES_A_LA_UNE.map((v) => (
+              <li key={v.slug}>
+                <VenueCard venue={v} />
+              </li>
+            ))}
+          </ul>
+          <p className="text-[12px] text-etiquette">
+            Lieux pressentis, présentés à titre d&apos;exemple : informations non contractuelles.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Occasions */}
+      <section id="occasions" className="scroll-mt-20 bg-white">
+        <div className={`${conteneur} flex flex-col gap-8 py-20`}>
+          <h2 className={titreSection}>Pour chaque occasion</h2>
+          <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-6">
+            {OCCASIONS.map((o) => (
+              <li key={o.slug}>
+                <Link
+                  href={`/demande?occasion=${o.slug}&source=accueil-occasion`}
+                  className="group relative isolate flex aspect-square flex-col justify-end overflow-hidden rounded-[16px] bg-sable p-5"
+                >
+                  <Image
+                    src={o.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 180px, (min-width: 640px) 33vw, 50vw"
+                    className="-z-10 object-cover transition-transform duration-500 group-hover:scale-105"
+                    style={{ objectPosition: o.cadrage }}
+                  />
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brun-nuit/80 via-brun-nuit/20 to-transparent" />
+                  <span className="text-[16px] font-semibold text-white">{o.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Comment ça marche */}
+      <section id="comment-ca-marche" className="scroll-mt-20 bg-creme">
+        <div className={`${conteneur} flex flex-col gap-8 py-20`}>
+          <h2 className={titreSection}>Comment ça marche</h2>
+          <ol className="grid grid-cols-1 gap-10 md:grid-cols-3">
+            {ETAPES.map((e) => (
+              <li key={e.n} className="flex max-w-[370px] flex-col gap-3">
+                <span className="text-[48px] font-bold text-or">{e.n}</span>
+                <span className="text-[22px] font-semibold text-brun">{e.titre}</span>
+                <span className="max-w-[340px] text-[16px] text-texte-doux">{e.texte}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Appel aux restaurants */}
+      <section className="bg-brun">
+        <div className={`${conteneur} flex flex-col items-center gap-8 py-[100px] text-center`}>
+          <h2 className="text-[30px] font-bold text-white sm:text-[40px]">
+            Vous avez un lieu à privatiser ?
+          </h2>
+          <p className="max-w-[700px] text-[18px] text-creme-texte">
+            Rejoignez la sélection : shooting photo et vidéo inclus, demandes qualifiées directement
+            dans votre boîte.
+          </p>
+          <Link
+            href="/restaurants"
+            className="rounded-[32px] bg-or px-8 py-4 text-[16px] font-semibold text-brun hover:bg-or-fonce"
+          >
+            Devenir partenaire
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

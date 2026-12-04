@@ -1,0 +1,188 @@
+/**
+ * Lieux partenaires pressentis.
+ *
+ * ⚠️ CONTENU FICTIF : aucun de ces établissements n'a encore signé.
+ * Les capacités, prix, quartiers, espaces et menus sont des exemples
+ * à remplacer par les informations validées avec chaque lieu.
+ * Les chiffres de L'Odéon, MÙ, Alma et La Chaumière reprennent ceux
+ * de la maquette Figma ; ceux du Patio et des Trois Verres sont inventés.
+ * Tant que `fictif` vaut true, le site affiche un bandeau « Contenu d'exemple ».
+ * Les photos de L'Odéon et de La Chaumière sont de vraies photos Akesso
+ * (dossiers Dropbox partagés par Alexandre le 3 déc. 2026).
+ */
+export type Espace = {
+  nom: string;
+  assis: number;
+  debout: number;
+};
+
+export type Photo = { src: string; alt: string };
+
+export type Venue = {
+  slug: string;
+  nom: string;
+  type: string;
+  quartier: string;
+  capaciteMax: number;
+  prixDes: number;
+  accroche: string;
+  description: string;
+  espaces: Espace[];
+  menus: { nom: string; prix: number; detail: string }[];
+  occasions: string[];
+  /** Teinte du visuel provisoire, en attendant les photos Akesso. */
+  teinte: string;
+  /** Photos Akesso (dans public/lieux/<slug>/). La première sert de couverture. */
+  photos?: Photo[];
+  fictif: boolean;
+};
+
+export const VENUES: Venue[] = [
+  {
+    slug: "l-odeon",
+    nom: "L'Odéon",
+    type: "Brasserie",
+    quartier: "Plainpalais",
+    capaciteMax: 120,
+    prixDes: 75,
+    accroche: "Une grande brasserie à privatiser en entier ou par salle.",
+    description:
+      "Banquettes, miroirs et grandes tablées : une brasserie qui se prête aux anniversaires comme aux repas d'entreprise. Privatisation totale le soir, ou d'une salle à l'étage pour les groupes plus petits.",
+    espaces: [
+      { nom: "Salle principale", assis: 90, debout: 120 },
+      { nom: "Salon à l'étage", assis: 30, debout: 40 },
+    ],
+    menus: [
+      { nom: "Menu brasserie", prix: 75, detail: "Entrée, plat, dessert, apéritif inclus" },
+      { nom: "Menu prestige", prix: 110, detail: "Quatre plats, accord mets et vins" },
+    ],
+    occasions: ["anniversaire", "entreprise", "fiancailles"],
+    teinte: "#cdb89a",
+    photos: [
+      { src: "/lieux/l-odeon/couverture.jpg", alt: "Convives attablés à L'Odéon, nappes blanches et bouquets" },
+      { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée, mur de pierre et affiches anciennes" },
+      { src: "/lieux/l-odeon/plat.jpg", alt: "Sauce nappée sur une pièce de viande à L'Odéon" },
+      { src: "/lieux/l-odeon/salon.jpg", alt: "Tables dressées dans le salon vert de L'Odéon" },
+      { src: "/lieux/l-odeon/table.jpg", alt: "Service à table pendant un repas à L'Odéon" },
+    ],
+    fictif: true,
+  },
+  {
+    slug: "mu",
+    nom: "MÙ",
+    type: "Restaurant",
+    quartier: "Genève",
+    capaciteMax: 60,
+    prixDes: 95,
+    accroche: "Une table de chef pour des dîners privés plus intimes.",
+    description:
+      "Une salle à taille humaine et une cuisine de saison. Idéal pour des fiançailles, un dîner d'équipe ou un anniversaire en petit comité.",
+    espaces: [{ nom: "Salle entière", assis: 45, debout: 60 }],
+    menus: [
+      { nom: "Menu dégustation", prix: 95, detail: "Cinq services, servi à toute la table" },
+      { nom: "Cocktail dînatoire", prix: 70, detail: "Douze pièces par personne" },
+    ],
+    occasions: ["fiancailles", "anniversaire", "entreprise"],
+    teinte: "#d5c2a6",
+    fictif: true,
+  },
+  {
+    slug: "alma",
+    nom: "Alma",
+    type: "Restaurant",
+    quartier: "Genève",
+    capaciteMax: 80,
+    prixDes: 85,
+    accroche: "Chaleureux et lumineux, pour les fêtes de famille.",
+    description:
+      "Grandes tablées et ambiance chaleureuse : un lieu pensé pour les baptêmes, bar et bat-mitzvahs et déjeuners de famille.",
+    espaces: [
+      { nom: "Salle entière", assis: 70, debout: 80 },
+      { nom: "Terrasse (saison)", assis: 30, debout: 50 },
+    ],
+    menus: [
+      { nom: "Menu famille", prix: 85, detail: "Plats à partager, menu enfant possible" },
+      { nom: "Brunch privé", prix: 65, detail: "Buffet sucré et salé, boissons chaudes" },
+    ],
+    occasions: ["bapteme", "bar-bat-mitzvah", "anniversaire"],
+    teinte: "#c9b394",
+    fictif: true,
+  },
+  {
+    slug: "la-chaumiere",
+    nom: "La Chaumière",
+    type: "Restaurant",
+    quartier: "Genève",
+    capaciteMax: 150,
+    prixDes: 90,
+    accroche: "Un cadre de campagne pour les grandes réceptions.",
+    description:
+      "Le lieu des grandes occasions : jardin, plusieurs salles et une équipe habituée aux réceptions. Pour les bar et bat-mitzvahs, fiançailles et soirées d'entreprise.",
+    espaces: [
+      { nom: "Grande salle", assis: 120, debout: 150 },
+      { nom: "Jardin (saison)", assis: 80, debout: 150 },
+    ],
+    menus: [
+      { nom: "Menu réception", prix: 90, detail: "Apéritif, trois plats, dessert" },
+      { nom: "Buffet de fête", prix: 110, detail: "Stations chaudes et froides, desserts" },
+    ],
+    occasions: ["bar-bat-mitzvah", "fiancailles", "entreprise"],
+    teinte: "#d9c9b2",
+    photos: [
+      { src: "/lieux/la-chaumiere/salle.jpg", alt: "Banquettes orange et table dressée à La Chaumière" },
+      { src: "/lieux/la-chaumiere/couverture.jpg", alt: "Grande table dressée pour une réception privée à La Chaumière" },
+      { src: "/lieux/la-chaumiere/service.jpg", alt: "Verres de vin rouge et pièce de viande servie à table à La Chaumière" },
+      { src: "/lieux/la-chaumiere/plat.jpg", alt: "Pièce de viande grillée tranchée sur planche à La Chaumière" },
+      { src: "/lieux/la-chaumiere/assiette.jpg", alt: "Assiette gastronomique dressée à La Chaumière" },
+    ],
+    fictif: true,
+  },
+  {
+    slug: "le-patio",
+    nom: "Le Patio",
+    type: "Restaurant",
+    quartier: "Genève",
+    capaciteMax: 70,
+    prixDes: 80,
+    accroche: "Un patio pour les apéritifs et les soirées d'été.",
+    description:
+      "Une cour intérieure et une salle attenante : parfait pour un EVJF, un apéritif dînatoire ou un anniversaire en plein air.",
+    espaces: [
+      { nom: "Patio", assis: 40, debout: 70 },
+      { nom: "Salle", assis: 35, debout: 45 },
+    ],
+    menus: [
+      { nom: "Apéritif dînatoire", prix: 80, detail: "Pièces salées et sucrées, deux boissons" },
+    ],
+    occasions: ["evjf-evg", "anniversaire"],
+    teinte: "#cbb698",
+    fictif: true,
+  },
+  {
+    slug: "les-trois-verres",
+    nom: "Les Trois Verres",
+    type: "Bar à vins",
+    quartier: "Genève",
+    capaciteMax: 50,
+    prixDes: 60,
+    accroche: "Un bar à vins pour les soirées entre amis.",
+    description:
+      "Comptoir, caves et planches à partager : l'adresse pour un EVG, un afterwork privé ou un anniversaire décontracté.",
+    espaces: [{ nom: "Bar entier", assis: 30, debout: 50 }],
+    menus: [
+      { nom: "Soirée dégustation", prix: 60, detail: "Quatre vins commentés, planches" },
+    ],
+    occasions: ["evjf-evg", "entreprise", "anniversaire"],
+    teinte: "#d2bf9f",
+    fictif: true,
+  },
+];
+
+/** Les quatre lieux de la section « Lieux à la une » de la maquette. */
+export const VENUES_A_LA_UNE = ["l-odeon", "mu", "alma", "la-chaumiere"]
+  .map((slug) => VENUES.find((v) => v.slug === slug))
+  .filter((v): v is Venue => Boolean(v));
+
+export function getVenue(slug: string): Venue | undefined {
+  return VENUES.find((v) => v.slug === slug);
+}
