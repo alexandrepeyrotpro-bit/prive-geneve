@@ -62,8 +62,8 @@ export default function Accueil() {
             à Genève.
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
-            Anniversaires, bar-mitzvahs, baptêmes, repas d&apos;entreprise. Trouvez le lieu parfait
-            en 2 minutes, recevez une offre en 48 h.
+            Repas d&apos;entreprise, anniversaires, baptêmes, sortie entre amis. Trouvez le lieu
+            parfait en 2 minutes, recevez une offre en 48 h.
           </p>
           <BarreRecherche />
         </div>
