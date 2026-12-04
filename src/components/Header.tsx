@@ -12,7 +12,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 bg-creme/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 sm:px-8 lg:px-[120px] lg:py-6">
-        <Link href="/" className="text-[20px] font-bold text-brun lg:text-[22px]">
+        <Link href="/" className="font-logo text-[20px] tracking-[0.3em] text-brun uppercase lg:text-[24px]">
           {MARQUE}
         </Link>
 

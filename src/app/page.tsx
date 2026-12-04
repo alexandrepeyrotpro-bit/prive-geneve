@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { BarreRecherche } from "@/components/BarreRecherche";
 import { VenueCard } from "@/components/VenueCard";
@@ -15,25 +15,51 @@ const ETAPES = [
 ];
 
 export default function Accueil() {
+  const {
+    props: { srcSet: srcSetLarge },
+  } = getImageProps({ src: "/video/banniere-large-poster.jpg", alt: "", fill: true, sizes: "100vw" });
+  const posterLarge = { srcSet: srcSetLarge };
+  const { props: posterMobile } = getImageProps({
+    src: "/video/banniere-poster.jpg",
+    alt: "",
+    fill: true,
+    sizes: "100vw",
+    priority: true,
+  });
+
   return (
     <>
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brun-nuit">
-        <Image
-          src="/ambiance/salle-convives.jpg"
-          alt="Convives attablés dans une salle chaleureuse éclairée par des suspensions"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover object-[50%_70%]"
-        />
+        {/* Bannière vidéo Akesso : muette, en boucle ; image fixe si l'utilisateur limite les animations */}
+        <picture>
+          <source media="(min-width: 1024px)" srcSet={posterLarge.srcSet} />
+          <img
+            {...posterMobile}
+            alt=""
+            className="absolute inset-0 -z-20 h-full w-full object-cover"
+          />
+        </picture>
+        <video
+          className="absolute inset-0 -z-10 h-full w-full object-cover motion-reduce:hidden"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="/video/banniere-large.mp4" type="video/mp4" media="(min-width: 1024px)" />
+          <source src="/video/banniere.mp4" type="video/mp4" />
+        </video>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-moyen/75 to-brun-nuit/40" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[140px]`}>
           <p className="text-[13px] font-semibold tracking-wide text-or uppercase">
             Événements privés à Genève
           </p>
           <h1 className="max-w-[900px] text-[40px] leading-tight font-bold text-white sm:text-[52px] lg:text-[64px] lg:leading-[1.2]">
-            Privatisez les plus belles adresses de Genève.
+            Privatisez votre restaurant <br className="hidden lg:block" />
+            à Genève.
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
             Anniversaires, bar-mitzvahs, baptêmes, repas d&apos;entreprise. Trouvez le lieu parfait
