@@ -1,4 +1,4 @@
--- Schéma Supabase pour Book the Room
+-- Schéma Supabase pour Tchin
 -- À exécuter dans l'éditeur SQL du projet Supabase (aucun projet n'a encore été créé).
 
 create table if not exists public.demandes (
