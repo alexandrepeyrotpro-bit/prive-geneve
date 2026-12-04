@@ -7,8 +7,8 @@
  * Les chiffres de L'Odéon, MÙ, Alma et La Chaumière reprennent ceux
  * de la maquette Figma ; ceux du Patio et des Trois Verres sont inventés.
  * Tant que `fictif` vaut true, le site affiche un bandeau « Contenu d'exemple ».
- * Les photos de L'Odéon et de La Chaumière sont de vraies photos Akesso
- * (dossiers Dropbox partagés par Alexandre le 3 déc. 2026).
+ * Les photos de L'Odéon, La Chaumière, Alma et MÙ sont de vraies photos Akesso
+ * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
  */
 export type Espace = {
   nom: string;
@@ -84,6 +84,13 @@ export const VENUES: Venue[] = [
     ],
     occasions: ["fiancailles", "anniversaire", "entreprise"],
     teinte: "#d5c2a6",
+    photos: [
+      { src: "/lieux/mu/couverture.jpg", alt: "Grande tablée dressée aux chandelles chez MÙ" },
+      { src: "/lieux/mu/salle.jpg", alt: "La salle de MÙ, orchidées et fauteuils orange" },
+      { src: "/lieux/mu/plat.jpg", alt: "Pièce de bœuf dressée à l'assiette chez MÙ" },
+      { src: "/lieux/mu/chef.jpg", alt: "Le chef de MÙ en cuisine" },
+      { src: "/lieux/mu/entree.jpg", alt: "Saint-Jacques et fleurs comestibles chez MÙ" },
+    ],
     fictif: true,
   },
   {
@@ -106,6 +113,13 @@ export const VENUES: Venue[] = [
     ],
     occasions: ["bapteme", "bar-bat-mitzvah", "anniversaire"],
     teinte: "#c9b394",
+    photos: [
+      { src: "/lieux/alma/couverture.jpg", alt: "Convives qui trinquent autour d'une table garnie chez Alma" },
+      { src: "/lieux/alma/plat.jpg", alt: "Saint-Jacques en coquille partagées à table chez Alma" },
+      { src: "/lieux/alma/convives.jpg", alt: "Amies qui rient à table chez Alma" },
+      { src: "/lieux/alma/service.jpg", alt: "Un serveur présente les plats à une tablée chez Alma" },
+      { src: "/lieux/alma/table.jpg", alt: "Table partagée vue du dessus, plats et cocktails chez Alma" },
+    ],
     fictif: true,
   },
   {

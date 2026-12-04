@@ -73,13 +73,7 @@ export default function Accueil() {
       <section id="lieux" className="scroll-mt-20 bg-creme">
         <div className={`${conteneur} flex flex-col gap-8 py-20`}>
           <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex flex-col gap-8">
-              <h2 className={titreSection}>Lieux à la une</h2>
-              <p className="max-w-[800px] text-[17px] text-texte-doux">
-                Photographiés et filmés par nos équipes. Ce que vous voyez, c&apos;est ce que vous
-                aurez.
-              </p>
-            </div>
+            <h2 className={titreSection}>Lieux à la une</h2>
             <Link href="/lieux" className="text-[15px] font-semibold text-brun underline-offset-4 hover:underline">
               Voir tous les lieux
             </Link>
