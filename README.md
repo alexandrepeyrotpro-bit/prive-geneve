@@ -1,4 +1,4 @@
-# Book the Room
+# Tchin
 
 > Le nom de la marque est défini à un seul endroit : `src/lib/marque.ts`.
 
