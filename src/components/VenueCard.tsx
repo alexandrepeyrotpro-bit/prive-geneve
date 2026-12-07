@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Venue } from "@/lib/venues";
+import { libelleCuisine, type Venue } from "@/lib/venues";
 import { PhotoProvisoire } from "./PhotoProvisoire";
 
 export function VenueCard({ venue }: { venue: Venue }) {
@@ -29,7 +29,7 @@ export function VenueCard({ venue }: { venue: Venue }) {
       </span>
       <span className="font-logo text-[26px] leading-none text-brun uppercase group-hover:text-or">{venue.nom}</span>
       <span className="text-[14px] text-texte-doux">
-        {venue.type} · {venue.quartier}
+        {venue.type} · {libelleCuisine(venue.cuisine)} · {venue.quartier}
       </span>
       <span className="text-[14px] text-brun">
         Jusqu&apos;à {venue.capaciteMax} invités · dès {venue.prixDes} CHF/pers.

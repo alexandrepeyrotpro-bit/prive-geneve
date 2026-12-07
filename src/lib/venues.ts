@@ -18,10 +18,26 @@ export type Espace = {
 
 export type Photo = { src: string; alt: string };
 
+export const CUISINES = [
+  { slug: "francaise", label: "Française" },
+  { slug: "gastronomique", label: "Gastronomique" },
+  { slug: "fusion", label: "Fusion" },
+  { slug: "mediterraneenne", label: "Méditerranéenne" },
+  { slug: "tapas-vins", label: "Tapas et vins" },
+] as const;
+
+export type CuisineSlug = (typeof CUISINES)[number]["slug"];
+
+export function libelleCuisine(slug: string): string | undefined {
+  return CUISINES.find((c) => c.slug === slug)?.label;
+}
+
 export type Venue = {
   slug: string;
   nom: string;
   type: string;
+  /** Type de cuisine (slug de CUISINES), utilisé par le filtre de la page Lieux. */
+  cuisine: CuisineSlug;
   quartier: string;
   capaciteMax: number;
   prixDes: number;
@@ -42,6 +58,7 @@ export const VENUES: Venue[] = [
     slug: "l-odeon",
     nom: "L'Odéon",
     type: "Brasserie",
+    cuisine: "francaise",
     quartier: "Plainpalais",
     capaciteMax: 120,
     prixDes: 75,
@@ -71,6 +88,7 @@ export const VENUES: Venue[] = [
     slug: "mu",
     nom: "MÙ",
     type: "Restaurant",
+    cuisine: "gastronomique",
     quartier: "Genève",
     capaciteMax: 60,
     prixDes: 95,
@@ -97,6 +115,7 @@ export const VENUES: Venue[] = [
     slug: "alma",
     nom: "Alma",
     type: "Restaurant",
+    cuisine: "fusion",
     quartier: "Genève",
     capaciteMax: 80,
     prixDes: 85,
@@ -127,6 +146,7 @@ export const VENUES: Venue[] = [
     slug: "la-chaumiere",
     nom: "La Chaumière",
     type: "Restaurant",
+    cuisine: "gastronomique",
     quartier: "Genève",
     capaciteMax: 150,
     prixDes: 90,
@@ -156,6 +176,7 @@ export const VENUES: Venue[] = [
     slug: "le-patio",
     nom: "Le Patio",
     type: "Restaurant",
+    cuisine: "mediterraneenne",
     quartier: "Genève",
     capaciteMax: 70,
     prixDes: 80,
@@ -177,6 +198,7 @@ export const VENUES: Venue[] = [
     slug: "les-trois-verres",
     nom: "Les Trois Verres",
     type: "Bar à vins",
+    cuisine: "tapas-vins",
     quartier: "Genève",
     capaciteMax: 50,
     prixDes: 60,
