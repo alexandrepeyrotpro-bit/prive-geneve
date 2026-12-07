@@ -59,8 +59,8 @@ export const VENUES: Venue[] = [
     occasions: ["anniversaire", "entreprise", "fiancailles"],
     teinte: "#cdb89a",
     photos: [
-      { src: "/lieux/l-odeon/couverture.jpg", alt: "Convives attablés à L'Odéon, nappes blanches et bouquets" },
       { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée, mur de pierre et affiches anciennes" },
+      { src: "/lieux/l-odeon/couverture.jpg", alt: "Convives attablés à L'Odéon, nappes blanches et bouquets" },
       { src: "/lieux/l-odeon/plat.jpg", alt: "Sauce nappée sur une pièce de viande à L'Odéon" },
       { src: "/lieux/l-odeon/salon.jpg", alt: "Tables dressées dans le salon vert de L'Odéon" },
       { src: "/lieux/l-odeon/table.jpg", alt: "Service à table pendant un repas à L'Odéon" },
@@ -85,8 +85,8 @@ export const VENUES: Venue[] = [
     occasions: ["fiancailles", "anniversaire", "entreprise"],
     teinte: "#d5c2a6",
     photos: [
-      { src: "/lieux/mu/couverture.jpg", alt: "Grande tablée dressée aux chandelles chez MÙ" },
       { src: "/lieux/mu/salle.jpg", alt: "La salle de MÙ, orchidées et fauteuils orange" },
+      { src: "/lieux/mu/couverture.jpg", alt: "Grande tablée dressée aux chandelles chez MÙ" },
       { src: "/lieux/mu/plat.jpg", alt: "Pièce de bœuf dressée à l'assiette chez MÙ" },
       { src: "/lieux/mu/chef.jpg", alt: "Le chef de MÙ en cuisine" },
       { src: "/lieux/mu/entree.jpg", alt: "Saint-Jacques et fleurs comestibles chez MÙ" },
@@ -114,10 +114,10 @@ export const VENUES: Venue[] = [
     occasions: ["bapteme", "bar-bat-mitzvah", "anniversaire"],
     teinte: "#c9b394",
     photos: [
+      { src: "/lieux/alma/service.jpg", alt: "La salle d'Alma, suspensions et grandes baies vitrées, pendant le service" },
       { src: "/lieux/alma/couverture.jpg", alt: "Convives qui trinquent autour d'une table garnie chez Alma" },
       { src: "/lieux/alma/plat.jpg", alt: "Saint-Jacques en coquille partagées à table chez Alma" },
       { src: "/lieux/alma/convives.jpg", alt: "Amies qui rient à table chez Alma" },
-      { src: "/lieux/alma/service.jpg", alt: "Un serveur présente les plats à une tablée chez Alma" },
       { src: "/lieux/alma/table.jpg", alt: "Table partagée vue du dessus, plats et cocktails chez Alma" },
     ],
     fictif: true,
@@ -143,8 +143,8 @@ export const VENUES: Venue[] = [
     occasions: ["bar-bat-mitzvah", "fiancailles", "entreprise"],
     teinte: "#d9c9b2",
     photos: [
-      { src: "/lieux/la-chaumiere/salle.jpg", alt: "Banquettes orange et table dressée à La Chaumière" },
       { src: "/lieux/la-chaumiere/couverture.jpg", alt: "Grande table dressée pour une réception privée à La Chaumière" },
+      { src: "/lieux/la-chaumiere/salle.jpg", alt: "Banquettes orange et table dressée à La Chaumière" },
       { src: "/lieux/la-chaumiere/service.jpg", alt: "Verres de vin rouge et pièce de viande servie à table à La Chaumière" },
       { src: "/lieux/la-chaumiere/plat.jpg", alt: "Pièce de viande grillée tranchée sur planche à La Chaumière" },
       { src: "/lieux/la-chaumiere/assiette.jpg", alt: "Assiette gastronomique dressée à La Chaumière" },
