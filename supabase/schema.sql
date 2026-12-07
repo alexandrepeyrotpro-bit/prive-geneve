@@ -1,5 +1,5 @@
 -- Schéma Supabase pour Tchin
--- À coller tel quel dans Supabase → SQL Editor → New query, puis Run.
+-- Déjà exécuté le 7 déc. 2026 dans le projet Supabase « tchin » (iljykmboturzzfrbaily, eu-central-1).
 
 create table if not exists public.demandes (
   id bigint generated always as identity primary key,
@@ -41,7 +41,7 @@ alter table public.partenaires enable row level security;
 grant select, insert, update on public.demandes, public.partenaires to service_role;
 
 -- Vue pratique pour suivre le nombre de leads par mois et par lieu.
-create or replace view public.leads_par_mois as
+create or replace view public.leads_par_mois with (security_invoker = true) as
 select date_trunc('month', created_at) as mois,
        coalesce(lieu, 'sans lieu précis') as lieu,
        count(*) as demandes
