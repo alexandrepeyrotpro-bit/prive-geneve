@@ -57,7 +57,7 @@ export default function Accueil() {
         </video>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-moyen/75 to-brun-nuit/40" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[140px]`}>
-          <p className="-rotate-2 rounded-full bg-jaune px-4 py-1.5 text-[13px] font-bold tracking-wide text-brun uppercase">
+          <p className="-rotate-2 rounded-full bg-white px-4 py-1.5 text-[13px] font-bold tracking-wide text-brun uppercase">
             Événements privés à Genève
           </p>
           <h1 className="max-w-[900px] text-[52px] text-white sm:text-[72px] lg:text-[104px]">
@@ -113,7 +113,7 @@ export default function Accueil() {
           <ol className="grid grid-cols-1 gap-10 md:grid-cols-3">
             {ETAPES.map((e) => (
               <li key={e.n} className="flex max-w-[370px] flex-col gap-3">
-                <span className="cadre-pop flex size-16 -rotate-6 items-center justify-center rounded-full bg-jaune font-logo text-[36px] text-brun">
+                <span className="cadre-pop flex size-16 -rotate-6 items-center justify-center rounded-full bg-white font-logo text-[36px] text-brun">
                   {e.n}
                 </span>
                 <span className="font-logo text-[28px] text-brun uppercase">{e.titre}</span>
@@ -125,18 +125,18 @@ export default function Accueil() {
       </section>
 
       {/* Appel aux restaurants */}
-      <section className="bg-or">
+      <section className="bg-brun">
         <div className={`${conteneur} flex flex-col items-center gap-8 py-[100px] text-center`}>
-          <h2 className="text-[40px] text-white [text-shadow:4px_4px_0_var(--color-brun)] sm:text-[64px]">
+          <h2 className="text-[40px] text-white sm:text-[64px]">
             Vous avez un lieu à privatiser ?
           </h2>
-          <p className="max-w-[700px] text-[18px] font-medium text-brun">
+          <p className="max-w-[700px] text-[18px] text-creme-texte">
             Rejoignez la sélection : shooting photo et vidéo inclus, demandes qualifiées directement
             dans votre boîte.
           </p>
           <Link
             href="/restaurants"
-            className="rounded-[32px] bg-jaune px-8 py-4 text-[16px] font-semibold text-brun bouton-pop"
+            className="rounded-[32px] bg-white px-8 py-4 text-[16px] font-semibold text-brun bouton-pop-sombre"
           >
             Devenir partenaire
           </Link>

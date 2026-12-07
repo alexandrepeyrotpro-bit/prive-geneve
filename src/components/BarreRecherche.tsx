@@ -12,7 +12,7 @@ export function BarreRecherche() {
   return (
     <Form
       action="/demande"
-      className="grid w-full max-w-[940px] grid-cols-1 gap-1 rounded-[28px] border-2 border-brun bg-white p-2 shadow-[6px_6px_0_var(--color-jaune)] sm:grid-cols-2 lg:flex lg:items-center lg:rounded-[40px]"
+      className="grid w-full max-w-[940px] grid-cols-1 gap-1 rounded-[28px] border-2 border-brun bg-white p-2 shadow-[6px_6px_0_var(--color-brun-nuit)] sm:grid-cols-2 lg:flex lg:items-center lg:rounded-[40px]"
     >
       <input type="hidden" name="source" value="accueil-recherche" />
       <label className={`${champ} lg:w-[172px]`}>
