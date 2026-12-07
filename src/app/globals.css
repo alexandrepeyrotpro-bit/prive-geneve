@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 /* Identité « Tchin ! Tchin ! » (piste 2 validée par Alexandre le 7 déc. 2026) :
-   style affiche, tomate et jaune avec ombre nuit décalée. Les anciens noms de jetons
+   style affiche, tomate et jaune avec ombre noire décalée ; reste du site sobre
+   (noir, blanc, crème) depuis le 7 déc. 2026, sans violet. Les anciens noms de jetons
    sont gardés pour ne pas toucher à toutes les pages. */
 @theme {
-  --color-creme: #fff4e6;
-  --color-sable: #ffe6c4;
-  --color-taupe: #ffd49e;
+  --color-creme: #faf7f2;
+  --color-sable: #efebe4;
+  --color-taupe: #e2dcd2;
   --color-or: #ff4b2b; /* tomate : boutons, accents */
   --color-or-fonce: #ec3a1a;
   --color-jaune: #ffc93c;
-  --color-brun: #1b1035; /* nuit : texte, fonds sombres */
-  --color-brun-moyen: #2c1b57;
-  --color-brun-nuit: #130a28;
-  --color-texte-doux: #4b4068;
-  --color-etiquette: #7a6e93;
-  --color-creme-texte: #ffe9d6;
+  --color-brun: #161616; /* noir : texte, fonds sombres */
+  --color-brun-moyen: #2a2a2a;
+  --color-brun-nuit: #0d0d0d;
+  --color-texte-doux: #555555;
+  --color-etiquette: #7d7d7d;
+  --color-creme-texte: #ebe7e0;
 
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-logo: var(--font-anton), Impact, "Arial Narrow", sans-serif;
@@ -53,14 +54,14 @@ h2 {
   }
 }
 
-/* Variante pour fonds sombres : ombre jaune. */
+/* Variante pour fonds sombres : ombre claire. */
 @utility bouton-pop-sombre {
-  border: 2px solid var(--color-jaune);
-  box-shadow: 4px 4px 0 var(--color-jaune);
+  border: 2px solid var(--color-creme-texte);
+  box-shadow: 4px 4px 0 var(--color-creme-texte);
   transition: transform 0.12s, box-shadow 0.12s;
   &:hover {
     transform: translate(-1px, -1px) rotate(-1deg);
-    box-shadow: 6px 6px 0 var(--color-jaune);
+    box-shadow: 6px 6px 0 var(--color-creme-texte);
   }
 }
 

@@ -2,10 +2,10 @@ import { LOGO, MARQUE } from "@/lib/marque";
 
 /**
  * Logo « Tchin ! Tchin ! » : Anton en capitales, penché, premier mot tomate,
- * second mot jaune, ombre décalée (nuit sur fond clair, noire sur fond sombre).
+ * second mot jaune, ombre décalée (noire sur fond clair comme sur fond sombre).
  */
 export function Logo({ sombre = false, className = "" }: { sombre?: boolean; className?: string }) {
-  const ombre = sombre ? "#000000" : "var(--color-brun)";
+  const ombre = sombre ? "#000000" : "var(--color-brun)"; // noir, plus de violet
   return (
     <span
       aria-label={MARQUE}
