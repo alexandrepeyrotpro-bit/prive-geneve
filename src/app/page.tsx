@@ -1,14 +1,15 @@
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
+import { Suspense } from "react";
 import Link from "next/link";
 import { BarreRecherche } from "@/components/BarreRecherche";
 import { VenueCard } from "@/components/VenueCard";
-import { OCCASIONS } from "@/lib/occasions";
-import { VENUES_A_LA_UNE } from "@/lib/venues";
+import { FormulaireDemande } from "@/components/FormulaireDemande";
+import { VENUES, VENUES_A_LA_UNE } from "@/lib/venues";
+
+const LIEUX = VENUES.map((v) => ({ slug: v.slug, nom: v.nom }));
 
 const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 const titreSection = "text-[36px] text-brun sm:text-[52px]";
-
-const BANDEAU = ["Tchin tchin", "Anniversaires", "EVJF & EVG", "Offres en 48 h", "Bar-mitzvahs", "Zéro commission", "Fiançailles", "Afterworks"];
 
 const ETAPES = [
   { n: "1", titre: "Décrivez votre fête", texte: "Occasion, date, nombre d'invités, budget." },
@@ -60,11 +61,7 @@ export default function Accueil() {
             Événements privés à Genève
           </p>
           <h1 className="max-w-[900px] text-[52px] text-white sm:text-[72px] lg:text-[104px]">
-            Privatisez votre{" "}
-            <span className="inline-block -rotate-2 bg-or px-3 text-white [text-shadow:4px_4px_0_var(--color-brun)]">
-              restaurant
-            </span>{" "}
-            à Genève.
+            Privatisez votre restaurant à Genève.
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
             Repas d&apos;entreprise, anniversaires, baptêmes, sortie entre amis. Trouvez le lieu
@@ -73,22 +70,6 @@ export default function Accueil() {
           <BarreRecherche />
         </div>
       </section>
-
-      {/* Bandeau qui défile */}
-      <div className="overflow-hidden border-y-2 border-brun bg-jaune py-3" aria-hidden="true">
-        <div className="flex w-max animate-defile motion-reduce:animate-none">
-          {[0, 1].map((k) => (
-            <div key={k} className="flex shrink-0">
-              {[...BANDEAU, ...BANDEAU].map((mot, i) => (
-                <span key={i} className="flex items-center font-logo text-[26px] text-brun uppercase">
-                  <span className="px-5">{mot}</span>
-                  <span className="text-or">✦</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* Lieux à la une */}
       <section id="lieux" className="scroll-mt-20 bg-creme">
@@ -112,31 +93,16 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* Occasions */}
-      <section id="occasions" className="scroll-mt-20 bg-white">
-        <div className={`${conteneur} flex flex-col gap-8 py-20`}>
-          <h2 className={titreSection}>Pour chaque occasion</h2>
-          <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-6">
-            {OCCASIONS.map((o, i) => (
-              <li key={o.slug}>
-                <Link
-                  href={`/demande?occasion=${o.slug}&source=accueil-occasion`}
-                  className={`group cadre-pop relative isolate flex aspect-square flex-col justify-end overflow-hidden rounded-[20px] bg-sable p-5 transition-transform hover:rotate-0 hover:scale-[1.03] ${i % 2 ? "rotate-2" : "-rotate-2"}`}
-                >
-                  <Image
-                    src={o.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1280px) 180px, (min-width: 640px) 33vw, 50vw"
-                    className="-z-10 object-cover transition-transform duration-500 group-hover:scale-105"
-                    style={{ objectPosition: o.cadrage }}
-                  />
-                  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brun-nuit/80 via-brun-nuit/20 to-transparent" />
-                  <span className="font-logo text-[22px] leading-none text-white uppercase">{o.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      {/* Formulaire de demande, directement sur l'accueil */}
+      <section id="formulaire" className="scroll-mt-20 bg-white">
+        <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 px-4 py-20 sm:px-8">
+          <h2 className={titreSection}>Décrivez votre fête</h2>
+          <p className="max-w-[640px] text-[17px] text-texte-doux">
+            Deux minutes suffisent. Les lieux disponibles vous répondent avec une offre sous 48 h.
+          </p>
+          <Suspense fallback={<div className="h-[900px] rounded-[24px] bg-creme" />}>
+            <FormulaireDemande initial={{ source: "accueil-formulaire" }} lieux={LIEUX} />
+          </Suspense>
         </div>
       </section>
 

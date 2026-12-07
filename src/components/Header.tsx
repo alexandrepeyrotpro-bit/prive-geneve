@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 
 const LIENS = [
-  { href: "/#occasions", label: "Occasions" },
   { href: "/lieux", label: "Lieux" },
   { href: "/#comment-ca-marche", label: "Comment ça marche" },
   { href: "/restaurants", label: "Espace restaurants" },
