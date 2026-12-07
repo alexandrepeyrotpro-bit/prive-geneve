@@ -51,7 +51,7 @@ export function BoutonEnvoi({ enCours, children }: { enCours: boolean; children:
     <button
       type="submit"
       disabled={enCours}
-      className="rounded-[32px] bg-or px-8 py-4 text-[16px] font-semibold text-brun transition-colors hover:bg-or-fonce bouton-pop disabled:opacity-60"
+      className="rounded-[32px] bg-white px-8 py-4 text-[16px] font-semibold text-brun transition-colors hover:bg-sable bouton-pop disabled:opacity-60"
     >
       {enCours ? "Envoi en cours…" : children}
     </button>

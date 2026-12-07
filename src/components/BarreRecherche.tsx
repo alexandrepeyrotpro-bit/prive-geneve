@@ -55,7 +55,7 @@ export function BarreRecherche() {
       </label>
       <button
         type="submit"
-        className="rounded-[32px] bg-or px-8 py-[18px] text-[16px] font-semibold whitespace-nowrap text-brun hover:bg-or-fonce bouton-pop sm:col-span-2 lg:ml-auto"
+        className="rounded-[32px] bg-white px-8 py-[18px] text-[16px] font-semibold whitespace-nowrap text-brun hover:bg-sable bouton-pop sm:col-span-2 lg:ml-auto"
       >
         Trouver mon lieu
       </button>

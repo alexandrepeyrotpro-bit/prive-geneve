@@ -71,7 +71,7 @@ export default function PageRestaurants() {
           </p>
           <a
             href="#rejoindre"
-            className="rounded-[32px] bg-or px-8 py-4 text-[16px] font-semibold text-brun hover:bg-or-fonce bouton-pop-sombre"
+            className="rounded-[32px] bg-white px-8 py-4 text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
           >
             Devenir partenaire
           </a>
