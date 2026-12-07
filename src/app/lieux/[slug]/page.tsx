@@ -99,7 +99,7 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
             <p className="mt-1 text-[15px] text-creme-texte">Jusqu&apos;à {venue.capaciteMax} invités</p>
             <Link
               href={lienDemande}
-              className="mt-6 block rounded-[32px] bg-or px-8 py-4 text-center text-[16px] font-semibold text-brun hover:bg-or-fonce bouton-pop-sombre"
+              className="mt-6 block rounded-[32px] bg-white px-8 py-4 text-center text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
             >
               Demander une offre
             </Link>
@@ -119,7 +119,7 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
           </div>
           <Link
             href={lienDemande}
-            className="rounded-[32px] bg-or px-6 py-3 text-[15px] font-semibold text-brun hover:bg-or-fonce bouton-pop"
+            className="rounded-[32px] bg-white px-6 py-3 text-[15px] font-semibold text-brun hover:bg-sable bouton-pop"
           >
             Demander une offre
           </Link>

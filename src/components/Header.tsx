@@ -23,7 +23,7 @@ export function Header() {
           ))}
           <Link
             href="/demande"
-            className="rounded-[24px] bg-or px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
+            className="rounded-[24px] bg-white px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
           >
             Demander un devis
           </Link>
@@ -42,7 +42,7 @@ export function Header() {
             ))}
             <Link
               href="/demande"
-              className="mt-1 rounded-[24px] bg-or px-5 py-3 text-center text-[14px] font-semibold text-brun bouton-pop"
+              className="mt-1 rounded-[24px] bg-white px-5 py-3 text-center text-[14px] font-semibold text-brun bouton-pop"
             >
               Demander un devis
             </Link>
