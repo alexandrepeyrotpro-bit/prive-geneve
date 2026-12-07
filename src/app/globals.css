@@ -26,3 +26,11 @@ body {
   background: var(--color-creme);
   color: var(--color-brun);
 }
+
+/* La barre « Demander une offre » fixée en bas sur mobile ne doit pas masquer le pied de page. */
+@media (width < 64rem) {
+  body:has(.barre-offre) > footer,
+  body:has(.barre-offre) footer:last-of-type {
+    padding-bottom: 6rem;
+  }
+}

@@ -10,7 +10,6 @@ import path from "node:path";
  * - Sinon, en local, elle est ajoutée à .data/<table>.jsonl ;
  *   en production sans Supabase, elle est seulement écrite dans les logs du serveur.
  *
- * Aucun compte Supabase n'a été créé : voir le README.
  */
 export type Table = "demandes" | "partenaires";
 
@@ -24,7 +23,8 @@ export async function enregistrer(table: Table, ligne: Record<string, unknown>) 
       method: "POST",
       headers: {
         apikey: cle,
-        Authorization: `Bearer ${cle}`,
+        // Les anciennes clés service_role sont des JWT ; les nouvelles clés secrètes (sb_secret_…) passent seulement dans apikey.
+        ...(cle.startsWith("eyJ") ? { Authorization: `Bearer ${cle}` } : {}),
         "Content-Type": "application/json",
         Prefer: "return=minimal",
       },
