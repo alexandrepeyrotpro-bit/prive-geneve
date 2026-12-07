@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Italiana } from "next/font/google";
+import { Anton, DM_Sans } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 import { MARQUE } from "@/lib/marque";
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
-/** Police du logo (proposition 4 validée par Alexandre le 4 déc. 2026). */
-const italiana = Italiana({
-  variable: "--font-italiana",
+/** Police du logo et des titres (piste 2 « Tchin ! Tchin ! », validée le 7 déc. 2026). */
+const anton = Anton({
+  variable: "--font-anton",
   weight: "400",
   subsets: ["latin"],
 });
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr-CH" className={`${inter.variable} ${italiana.variable} h-full antialiased`}>
+    <html lang="fr-CH" className={`${dmSans.variable} ${anton.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <Header />
         <main className="flex-1">{children}</main>

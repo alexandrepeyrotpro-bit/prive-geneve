@@ -1,21 +1,73 @@
 @import "tailwindcss";
 
-/* Jetons de couleur repris de la maquette Figma « Accueil – Desktop » */
+/* Identité « Tchin ! Tchin ! » (piste 2 validée par Alexandre le 7 déc. 2026) :
+   style affiche, tomate et jaune avec ombre nuit décalée. Les anciens noms de jetons
+   sont gardés pour ne pas toucher à toutes les pages. */
 @theme {
-  --color-creme: #fbf8f3;
-  --color-sable: #efe6d8;
-  --color-taupe: #d9c9b2;
-  --color-or: #c9a876;
-  --color-or-fonce: #b8955f;
-  --color-brun: #2b2118;
-  --color-brun-moyen: #3a2a1e;
-  --color-brun-nuit: #1a120c;
-  --color-texte-doux: #6b5a48;
-  --color-etiquette: #8a7560;
-  --color-creme-texte: #e8dccb;
+  --color-creme: #fff4e6;
+  --color-sable: #ffe6c4;
+  --color-taupe: #ffd49e;
+  --color-or: #ff4b2b; /* tomate : boutons, accents */
+  --color-or-fonce: #ec3a1a;
+  --color-jaune: #ffc93c;
+  --color-brun: #1b1035; /* nuit : texte, fonds sombres */
+  --color-brun-moyen: #2c1b57;
+  --color-brun-nuit: #130a28;
+  --color-texte-doux: #4b4068;
+  --color-etiquette: #7a6e93;
+  --color-creme-texte: #ffe9d6;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-logo: var(--font-italiana), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+
+  --animate-defile: defile 40s linear infinite;
+  @keyframes defile {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Titres en capitales façon affiche. Hors couche : passe devant les classes Tailwind. */
+h1,
+h2 {
+  font-family: var(--font-logo);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+}
+
+/* Bouton « sticker » : bordure et ombre nuit décalée, s'enfonce au clic. */
+@utility bouton-pop {
+  border: 2px solid var(--color-brun);
+  box-shadow: 4px 4px 0 var(--color-brun);
+  transition: transform 0.12s, box-shadow 0.12s;
+  &:hover {
+    transform: translate(-1px, -1px) rotate(-1deg);
+    box-shadow: 6px 6px 0 var(--color-brun);
+  }
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--color-brun);
+  }
+}
+
+/* Variante pour fonds sombres : ombre jaune. */
+@utility bouton-pop-sombre {
+  border: 2px solid var(--color-jaune);
+  box-shadow: 4px 4px 0 var(--color-jaune);
+  transition: transform 0.12s, box-shadow 0.12s;
+  &:hover {
+    transform: translate(-1px, -1px) rotate(-1deg);
+    box-shadow: 6px 6px 0 var(--color-jaune);
+  }
+}
+
+/* Cadre photo « sticker ». */
+@utility cadre-pop {
+  border: 2px solid var(--color-brun);
+  box-shadow: 6px 6px 0 var(--color-brun);
 }
 
 html {

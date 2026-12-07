@@ -8,7 +8,7 @@ export function VenueCard({ venue }: { venue: Venue }) {
   return (
     <Link href={`/lieux/${venue.slug}`} className="group flex flex-col gap-[10px]">
       {couverture ? (
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-taupe sm:aspect-[282/340]">
+        <div className="cadre-pop relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-taupe transition-transform group-hover:-rotate-1 sm:aspect-[282/340]">
           <Image
             src={couverture.src}
             alt={couverture.alt}
@@ -27,7 +27,7 @@ export function VenueCard({ venue }: { venue: Venue }) {
       <span className="text-[11px] font-semibold text-etiquette">
         {couverture ? "Photo Akesso" : "Shooting Akesso à venir"}
       </span>
-      <span className="text-[20px] font-bold text-brun group-hover:underline">{venue.nom}</span>
+      <span className="font-logo text-[26px] leading-none text-brun uppercase group-hover:text-or">{venue.nom}</span>
       <span className="text-[14px] text-texte-doux">
         {venue.type} · {venue.quartier}
       </span>
