@@ -114,10 +114,11 @@ export const VENUES: Venue[] = [
     occasions: ["bapteme", "bar-bat-mitzvah", "anniversaire"],
     teinte: "#c9b394",
     photos: [
-      { src: "/lieux/alma/service.jpg", alt: "La salle d'Alma, suspensions et grandes baies vitrées, pendant le service" },
+      { src: "/lieux/alma/salle.jpg", alt: "La salle d'Alma : bar éclairé, suspensions dorées et chaises en rotin" },
       { src: "/lieux/alma/couverture.jpg", alt: "Convives qui trinquent autour d'une table garnie chez Alma" },
       { src: "/lieux/alma/plat.jpg", alt: "Saint-Jacques en coquille partagées à table chez Alma" },
       { src: "/lieux/alma/convives.jpg", alt: "Amies qui rient à table chez Alma" },
+      { src: "/lieux/alma/service.jpg", alt: "Un serveur présente les plats à une tablée chez Alma" },
       { src: "/lieux/alma/table.jpg", alt: "Table partagée vue du dessus, plats et cocktails chez Alma" },
     ],
     fictif: true,
