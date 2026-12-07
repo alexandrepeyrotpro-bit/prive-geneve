@@ -109,6 +109,22 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
           </aside>
         </div>
       </div>
+
+      {/* Mobile : bouton toujours visible en bas de l'écran */}
+      <div className="barre-offre fixed inset-x-0 bottom-0 z-40 border-t border-brun/10 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col">
+            <span className="text-[16px] font-bold text-brun">dès {venue.prixDes} CHF / pers.</span>
+            <span className="text-[13px] text-texte-doux">Réponse sous 48 h</span>
+          </div>
+          <Link
+            href={lienDemande}
+            className="rounded-[32px] bg-or px-6 py-3 text-[15px] font-semibold text-brun hover:bg-or-fonce"
+          >
+            Demander une offre
+          </Link>
+        </div>
+      </div>
     </article>
   );
 }

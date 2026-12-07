@@ -1,5 +1,5 @@
 -- Schéma Supabase pour Tchin
--- À exécuter dans l'éditeur SQL du projet Supabase (aucun projet n'a encore été créé).
+-- À coller tel quel dans Supabase → SQL Editor → New query, puis Run.
 
 create table if not exists public.demandes (
   id bigint generated always as identity primary key,
@@ -37,6 +37,8 @@ create table if not exists public.partenaires (
 -- on active RLS sans politique publique pour que la clé anon ne puisse rien lire.
 alter table public.demandes enable row level security;
 alter table public.partenaires enable row level security;
+
+grant select, insert, update on public.demandes, public.partenaires to service_role;
 
 -- Vue pratique pour suivre le nombre de leads par mois et par lieu.
 create or replace view public.leads_par_mois as
