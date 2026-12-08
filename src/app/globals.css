@@ -39,30 +39,16 @@ h2 {
   line-height: 1.02;
 }
 
-/* Bouton « sticker » : bordure et ombre nuit décalée, s'enfonce au clic. */
+/* Boutons : bordure nette, sans ombre portée (demande d'Alexandre, 8 déc. 2026). */
 @utility bouton-pop {
   border: 2px solid var(--color-brun);
-  box-shadow: 4px 4px 0 var(--color-brun);
-  transition: transform 0.12s, box-shadow 0.12s;
-  &:hover {
-    transform: translate(-1px, -1px) rotate(-1deg);
-    box-shadow: 6px 6px 0 var(--color-brun);
-  }
-  &:active {
-    transform: translate(3px, 3px);
-    box-shadow: 1px 1px 0 var(--color-brun);
-  }
+  transition: background-color 0.12s;
 }
 
-/* Variante pour fonds sombres : ombre claire. */
+/* Variante pour fonds sombres : bordure claire. */
 @utility bouton-pop-sombre {
   border: 2px solid var(--color-creme-texte);
-  box-shadow: 4px 4px 0 var(--color-creme-texte);
-  transition: transform 0.12s, box-shadow 0.12s;
-  &:hover {
-    transform: translate(-1px, -1px) rotate(-1deg);
-    box-shadow: 6px 6px 0 var(--color-creme-texte);
-  }
+  transition: background-color 0.12s;
 }
 
 /* Cadre photo « sticker ». */
