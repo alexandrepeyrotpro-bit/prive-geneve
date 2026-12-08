@@ -12,12 +12,19 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b-2 border-brun bg-creme/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 sm:px-8 lg:px-[120px] lg:py-6">
         <Link href="/" className="py-1 text-[28px] lg:text-[34px]">
-          <Logo />
+          <Logo anime />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-9 lg:flex">
+        <nav
+          aria-label="Navigation principale"
+          className="hidden items-center gap-9 lg:flex"
+        >
           {LIENS.map((l) => (
-            <Link key={l.href} href={l.href} className="text-[15px] text-brun hover:text-texte-doux">
+            <Link
+              key={l.href}
+              href={l.href}
+              className="text-[15px] text-brun hover:text-texte-doux"
+            >
               {l.label}
             </Link>
           ))}
@@ -36,7 +43,11 @@ export function Header() {
           </summary>
           <div className="absolute right-0 mt-2 flex w-64 flex-col gap-1 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-brun/10">
             {LIENS.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 text-[15px] text-brun hover:bg-sable">
+              <Link
+                key={l.href}
+                href={l.href}
+                className="rounded-lg px-3 py-2 text-[15px] text-brun hover:bg-sable"
+              >
                 {l.label}
               </Link>
             ))}
