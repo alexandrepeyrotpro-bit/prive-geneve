@@ -40,6 +40,7 @@ export type Venue = {
   cuisine: CuisineSlug;
   quartier: string;
   capaciteMax: number;
+  /** Prix indicatif, masqué sur le site tant que les lieux ne l'ont pas confirmé (8 déc. 2026). */
   prixDes: number;
   accroche: string;
   description: string;

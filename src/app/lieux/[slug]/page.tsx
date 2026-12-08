@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/lieux/[slug]">): 
   if (!venue) return {};
   return {
     title: `Privatiser ${venue.nom}`,
-    description: `${venue.accroche} Jusqu'à ${venue.capaciteMax} invités, dès ${venue.prixDes} CHF par personne.`,
+    description: `${venue.accroche} Jusqu'à ${venue.capaciteMax} invités, offre sur demande sous 48 h.`,
   };
 }
 
@@ -79,7 +79,6 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
                   <li key={m.nom} className="flex flex-col gap-1 rounded-[16px] border border-brun/10 p-5">
                     <span className="font-semibold text-brun">{m.nom}</span>
                     <span className="text-[14px] text-texte-doux">{m.detail}</span>
-                    <span className="pt-2 text-[15px] text-brun">dès {m.prix} CHF / pers.</span>
                   </li>
                 ))}
               </ul>
@@ -95,7 +94,7 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
 
           <aside className="h-fit rounded-[24px] bg-brun p-7 text-white lg:sticky lg:top-28">
             <p className="text-[13px] font-semibold text-or">Privatiser {venue.nom}</p>
-            <p className="mt-3 text-[28px] font-bold">dès {venue.prixDes} CHF / pers.</p>
+            <p className="mt-3 text-[28px] font-bold">Prix sur demande</p>
             <p className="mt-1 text-[15px] text-creme-texte">Jusqu&apos;à {venue.capaciteMax} invités</p>
             <Link
               href={lienDemande}
@@ -114,7 +113,7 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
       <div className="barre-offre fixed inset-x-0 bottom-0 z-40 border-t border-brun/10 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col">
-            <span className="text-[16px] font-bold text-brun">dès {venue.prixDes} CHF / pers.</span>
+            <span className="text-[16px] font-bold text-brun">Prix sur demande</span>
             <span className="text-[13px] text-texte-doux">Réponse sous 48 h</span>
           </div>
           <Link

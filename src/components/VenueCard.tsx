@@ -32,7 +32,7 @@ export function VenueCard({ venue }: { venue: Venue }) {
         {venue.type} · {libelleCuisine(venue.cuisine)} · {venue.quartier}
       </span>
       <span className="text-[14px] text-brun">
-        Jusqu&apos;à {venue.capaciteMax} invités · dès {venue.prixDes} CHF/pers.
+        Jusqu&apos;à {venue.capaciteMax} invités
       </span>
     </Link>
   );
