@@ -8,7 +8,7 @@ export function VenueCard({ venue }: { venue: Venue }) {
   return (
     <Link href={`/lieux/${venue.slug}`} className="group flex flex-col gap-[10px]">
       {couverture ? (
-        <div className="cadre-pop relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-taupe transition-transform group-hover:-rotate-1 sm:aspect-[282/340]">
+        <div className="cadre-pop relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-taupe transition-transform group-hover:-rotate-1">
           <Image
             src={couverture.src}
             alt={couverture.alt}
@@ -20,7 +20,7 @@ export function VenueCard({ venue }: { venue: Venue }) {
       ) : (
         <PhotoProvisoire
           teinte={venue.teinte}
-          className="aspect-[4/3] w-full sm:aspect-[282/340]"
+          className="aspect-[4/3] w-full"
           legende="Photos à venir"
         />
       )}
