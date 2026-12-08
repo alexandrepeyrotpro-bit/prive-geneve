@@ -6,6 +6,8 @@
  * à remplacer par les informations validées avec chaque lieu.
  * Les chiffres de L'Odéon, MÙ, Alma et La Chaumière reprennent ceux
  * de la maquette Figma ; ceux du Patio et des Trois Verres sont inventés.
+ * Ciro Trattoria, Ciro Pizzeria, Le Boléro, Fresha, Silex, Café Cuba et le Kiosque des Bastions
+ * ont été ajoutés le 8 déc. 2026 (clients Akesso) : descriptions, capacités et cuisines inventées.
  * Tant que `fictif` vaut true, le site affiche un bandeau « Contenu d'exemple ».
  * Les photos de L'Odéon, La Chaumière, Alma et MÙ sont de vraies photos Akesso
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
@@ -24,6 +26,9 @@ export const CUISINES = [
   { slug: "fusion", label: "Fusion" },
   { slug: "mediterraneenne", label: "Méditerranéenne" },
   { slug: "tapas-vins", label: "Tapas et vins" },
+  { slug: "italienne", label: "Italienne" },
+  { slug: "latino", label: "Latino" },
+  { slug: "cafe-brunch", label: "Café et brunch" },
 ] as const;
 
 export type CuisineSlug = (typeof CUISINES)[number]["slug"];
@@ -212,6 +217,155 @@ export const VENUES: Venue[] = [
     ],
     occasions: ["evjf-evg", "entreprise", "anniversaire"],
     teinte: "#d2bf9f",
+    fictif: true,
+  },
+  {
+    slug: "ciro-trattoria",
+    nom: "Ciro Trattoria",
+    type: "Trattoria",
+    cuisine: "italienne",
+    quartier: "Genève",
+    capaciteMax: 60,
+    prixDes: 80,
+    accroche: "Une trattoria pour les grandes tablées à l'italienne.",
+    description:
+      "Pâtes fraîches, antipasti à partager et ambiance familiale : un lieu pour les anniversaires, les baptêmes et les repas d'entreprise.",
+    espaces: [
+      { nom: "Salle entière", assis: 60, debout: 80 },
+    ],
+    menus: [
+      { nom: "Menu de la trattoria", prix: 80, detail: "Antipasti à partager, pâtes, dessert" },
+    ],
+    occasions: ["anniversaire", "bapteme", "entreprise"],
+    teinte: "#d3bfa3",
+    fictif: true,
+  },
+  {
+    slug: "ciro-pizzeria",
+    nom: "Ciro Pizzeria",
+    type: "Pizzeria",
+    cuisine: "italienne",
+    quartier: "Genève",
+    capaciteMax: 50,
+    prixDes: 55,
+    accroche: "Pizza napolitaine et soirée décontractée.",
+    description:
+      "Le four à bois au centre de la fête : idéal pour un anniversaire, un EVJF ou une soirée d'équipe sans chichis.",
+    espaces: [
+      { nom: "Salle entière", assis: 50, debout: 70 },
+    ],
+    menus: [
+      { nom: "Soirée pizza", prix: 55, detail: "Antipasti, pizzas à volonté, dessert" },
+    ],
+    occasions: ["anniversaire", "evjf-evg", "entreprise"],
+    teinte: "#cfb99c",
+    fictif: true,
+  },
+  {
+    slug: "le-bolero",
+    nom: "Le Boléro",
+    type: "Bistro",
+    cuisine: "mediterraneenne",
+    quartier: "Genève",
+    capaciteMax: 80,
+    prixDes: 75,
+    accroche: "Le sud, côté lac.",
+    description:
+      "Un bistro méditerranéen au bord du lac : déjeuner, apéritif puis soirée, pour des fêtes qui durent.",
+    espaces: [
+      { nom: "Salle", assis: 50, debout: 70 },
+      { nom: "Terrasse (saison)", assis: 40, debout: 80 },
+    ],
+    menus: [
+      { nom: "Apéritif méditerranéen", prix: 75, detail: "Tapas, tartares, ceviches à partager" },
+    ],
+    occasions: ["anniversaire", "fiancailles", "evjf-evg"],
+    teinte: "#d6c4a8",
+    fictif: true,
+  },
+  {
+    slug: "fresha",
+    nom: "Fresha",
+    type: "Café",
+    cuisine: "cafe-brunch",
+    quartier: "Genève",
+    capaciteMax: 40,
+    prixDes: 45,
+    accroche: "Brunchs et déjeuners lumineux.",
+    description:
+      "Un café pour les brunchs privés, baptêmes et anniversaires de jour.",
+    espaces: [
+      { nom: "Salle entière", assis: 40, debout: 50 },
+    ],
+    menus: [
+      { nom: "Brunch privé", prix: 45, detail: "Sucré, salé, boissons chaudes" },
+    ],
+    occasions: ["bapteme", "anniversaire"],
+    teinte: "#dccbb2",
+    fictif: true,
+  },
+  {
+    slug: "silex",
+    nom: "Silex",
+    type: "Restaurant",
+    cuisine: "gastronomique",
+    quartier: "Genève",
+    capaciteMax: 40,
+    prixDes: 110,
+    accroche: "Une table soignée pour les dîners qui comptent.",
+    description:
+      "Une salle intime pour les fiançailles, les dîners d'affaires et les anniversaires en petit comité.",
+    espaces: [
+      { nom: "Salle entière", assis: 40, debout: 50 },
+    ],
+    menus: [
+      { nom: "Menu dégustation", prix: 110, detail: "Cinq services, accords en option" },
+    ],
+    occasions: ["fiancailles", "entreprise", "anniversaire"],
+    teinte: "#c8b190",
+    fictif: true,
+  },
+  {
+    slug: "cafe-cuba",
+    nom: "Café Cuba",
+    type: "Bar",
+    cuisine: "latino",
+    quartier: "Genève",
+    capaciteMax: 70,
+    prixDes: 50,
+    accroche: "Rhum, musique et soirées latines.",
+    description:
+      "Une ambiance festive pour les EVJF, EVG et anniversaires qui finissent en dansant.",
+    espaces: [
+      { nom: "Bar entier", assis: 40, debout: 90 },
+    ],
+    menus: [
+      { nom: "Soirée latina", prix: 50, detail: "Tapas, cocktails, musique" },
+    ],
+    occasions: ["evjf-evg", "anniversaire"],
+    teinte: "#d9c09c",
+    fictif: true,
+  },
+  {
+    slug: "kiosque-des-bastions",
+    nom: "Kiosque des Bastions",
+    type: "Café",
+    cuisine: "cafe-brunch",
+    quartier: "Genève",
+    capaciteMax: 80,
+    prixDes: 50,
+    accroche: "Un kiosque au cœur du parc des Bastions.",
+    description:
+      "Terrasse sous les arbres et salle vitrée : pour les brunchs, baptêmes et apéritifs d'entreprise.",
+    espaces: [
+      { nom: "Salle", assis: 50, debout: 70 },
+      { nom: "Terrasse (saison)", assis: 60, debout: 120 },
+    ],
+    menus: [
+      { nom: "Apéritif au parc", prix: 50, detail: "Planches, pièces salées, boissons" },
+    ],
+    occasions: ["bapteme", "entreprise", "anniversaire"],
+    teinte: "#d4c6ad",
     fictif: true,
   },
 ];

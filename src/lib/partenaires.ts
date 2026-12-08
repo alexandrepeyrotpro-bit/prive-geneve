@@ -1,26 +1,29 @@
 /**
- * Restaurants partenaires affichés dans le bandeau défilant de l'accueil
- * (liste donnée par Alexandre le 8 déc. 2026).
- * En attendant leurs vrais logos, chaque nom est dessiné à la craie,
- * comme le logo Tchin ! Tchin !, avec une police qui évoque son style.
+ * Restaurants partenaires affichés dans le bandeau défilant de l'accueil.
+ * Logos fournis par Alexandre le 8 déc. 2026, passés en craie blanche
+ * (public/partenaires/<slug>.png, générés depuis les fichiers d'origine).
+ * La Chaumière n'y est pas encore : logo manquant.
  */
 export type Partenaire = {
   nom: string;
-  police: "logo" | "italiana" | "playfair" | "pacifico" | "sans";
-  italique?: boolean;
-  capitales?: boolean;
-  espacement?: number;
+  logo: string;
+  /** Largeur et hauteur du PNG (hauteur 160 px), pour éviter les sauts de mise en page. */
+  largeur: number;
+  /** Hauteur d'affichage relative : les logos carrés ou hauts sont un peu agrandis. */
+  echelle?: number;
 };
 
 export const PARTENAIRES: Partenaire[] = [
-  { nom: "L'Odéon", police: "playfair", capitales: true, espacement: 2 },
-  { nom: "Le Patio", police: "pacifico" },
-  { nom: "Alma", police: "italiana", capitales: true, espacement: 8 },
-  { nom: "Ciro Trattoria", police: "playfair", italique: true },
-  { nom: "Ciro Pizzeria", police: "logo", capitales: true, espacement: 1 },
-  { nom: "MÙ", police: "italiana", capitales: true, espacement: 12 },
-  { nom: "Fresha", police: "sans", espacement: -1 },
-  { nom: "Les Trois Verres", police: "italiana", capitales: true, espacement: 3 },
-  { nom: "La Chaumière", police: "playfair", italique: true },
-  { nom: "Le Boléro", police: "logo", capitales: true, espacement: 2 },
+  { nom: "Brasserie L'Odéon", logo: "/partenaires/odeon.png", largeur: 308 },
+  { nom: "Le Patio Rive Gauche", logo: "/partenaires/le-patio.png", largeur: 516 },
+  { nom: "Alma", logo: "/partenaires/alma.png", largeur: 487 },
+  { nom: "Ciro Trattoria", logo: "/partenaires/ciro-trattoria.png", largeur: 132, echelle: 1.35 },
+  { nom: "Ciro Pizzeria", logo: "/partenaires/ciro-pizzeria.png", largeur: 268 },
+  { nom: "MÙ Restaurant", logo: "/partenaires/mu.png", largeur: 299 },
+  { nom: "Fresha", logo: "/partenaires/fresha.png", largeur: 533 },
+  { nom: "Les Trois Verres", logo: "/partenaires/trois-verres.png", largeur: 399 },
+  { nom: "Le Boléro", logo: "/partenaires/bolero.png", largeur: 334 },
+  { nom: "Silex", logo: "/partenaires/silex.png", largeur: 278 },
+  { nom: "Café Cuba", logo: "/partenaires/cafe-cuba.png", largeur: 160, echelle: 1.25 },
+  { nom: "Kiosque des Bastions", logo: "/partenaires/kiosque-des-bastions.png", largeur: 471 },
 ];
