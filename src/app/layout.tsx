@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 import { MARQUE } from "@/lib/marque";
+import { SITE_URL } from "@/lib/site";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -17,13 +18,27 @@ const anton = Anton({
   subsets: ["latin"],
 });
 
+const DESCRIPTION =
+  "Anniversaires, bar-mitzvahs, baptêmes, fiançailles, repas d'entreprise, EVJF/EVG : décrivez votre fête et recevez des offres de lieux genevois sous 48 h.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // Les adresses vercel.app pointent vers tchintchin.ch comme page de référence.
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    locale: "fr_CH",
+    siteName: MARQUE,
+    url: "./",
+    description: DESCRIPTION,
+    images: [{ url: "/video/banniere-large-poster.jpg", width: 1280, height: 720 }],
+  },
+  twitter: { card: "summary_large_image" },
   title: {
     default: `${MARQUE} | Privatisez votre restaurant à Genève`,
     template: `%s | ${MARQUE}`,
   },
-  description:
-    "Anniversaires, bar-mitzvahs, baptêmes, fiançailles, repas d'entreprise, EVJF/EVG : décrivez votre fête et recevez des offres de lieux genevois sous 48 h.",
+  description: DESCRIPTION,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

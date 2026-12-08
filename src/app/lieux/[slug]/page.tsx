@@ -17,6 +17,9 @@ export async function generateMetadata({ params }: PageProps<"/lieux/[slug]">): 
   return {
     title: `Privatiser ${venue.nom}`,
     description: `${venue.accroche} Jusqu'à ${venue.capaciteMax} invités, offre sur demande sous 48 h.`,
+    // Contenu d'exemple : on ne l'expose pas aux moteurs de recherche.
+    robots: venue.fictif ? { index: false, follow: true } : undefined,
+    openGraph: venue.photos?.[0] ? { images: [venue.photos[0].src] } : undefined,
   };
 }
 

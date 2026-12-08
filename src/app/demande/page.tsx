@@ -6,6 +6,8 @@ import { getVenue, VENUES } from "@/lib/venues";
 export const metadata: Metadata = {
   title: "Demander un devis",
   description: "Décrivez votre fête et recevez des offres de lieux genevois sous 48 h.",
+  // Formulaire pré-rempli par des paramètres d'URL : une seule version à indexer, aucune.
+  robots: { index: false, follow: true },
 };
 
 const LIEUX = VENUES.map((v) => ({ slug: v.slug, nom: v.nom }));
