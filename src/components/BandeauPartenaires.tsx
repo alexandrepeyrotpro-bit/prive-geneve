@@ -34,10 +34,7 @@ function LogoCraie({ p }: { p: Partenaire }) {
  */
 export function BandeauPartenaires() {
   return (
-    <div className="flex w-full flex-col gap-4 pt-6">
-      <p className="text-[12px] font-semibold tracking-[0.15em] text-creme-texte/80 uppercase">
-        Ils nous font confiance
-      </p>
+    <div className="flex w-full flex-col pt-6">
       <div className="group relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         {/* Filtre craie partagé par tous les noms */}
         <svg aria-hidden="true" className="absolute h-0 w-0">
