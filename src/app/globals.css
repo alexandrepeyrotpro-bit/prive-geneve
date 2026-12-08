@@ -73,3 +73,8 @@ body {
     padding-bottom: 6rem;
   }
 }
+
+/* Noms des partenaires à la craie (bandeau défilant de l'accueil). */
+.craie-partenaire {
+  filter: url(#craie-partenaires);
+}

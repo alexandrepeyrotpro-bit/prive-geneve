@@ -1,6 +1,7 @@
 import { getImageProps } from "next/image";
 import { Suspense } from "react";
 import Link from "next/link";
+import { BandeauPartenaires } from "@/components/BandeauPartenaires";
 import { BarreRecherche } from "@/components/BarreRecherche";
 import { VenueCard } from "@/components/VenueCard";
 import { FormulaireDemande } from "@/components/FormulaireDemande";
@@ -68,6 +69,7 @@ export default function Accueil() {
             parfait en 2 minutes, recevez une offre en 48 h.
           </p>
           <BarreRecherche />
+          <BandeauPartenaires />
         </div>
       </section>
 
