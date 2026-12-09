@@ -7,7 +7,7 @@
  * Les chiffres de L'Odéon, MÙ, Alma et La Chaumière reprennent ceux
  * de la maquette Figma ; ceux du Patio et des Trois Verres sont inventés.
  * Ciro Trattoria, Ciro Pizzeria, Le Boléro, Fresha, Silex, Café Cuba et le Kiosque des Bastions
- * ont été ajoutés le 8 déc. 2026 (clients Akesso) : descriptions, capacités et cuisines inventées.
+ * ont été ajoutés le 8 déc. 2026 (capacités des deux Ciro données par Alexandre le 9 déc.) (clients Akesso) : descriptions, capacités et cuisines inventées.
  * 9 déc. 2026 : Alma, Fresha et Les Trois Verres sont partenaires confirmés ; adresse, cuisine et
  * description viennent de leurs sites. Fresha : espaces et menus réels (fresha-restaurant.ch/evenements-prives).
  * Alma et Trois Verres : capacités et menus encore à valider.
@@ -235,13 +235,14 @@ export const VENUES: Venue[] = [
     type: "Trattoria",
     cuisine: "italienne",
     quartier: "Genève",
-    capaciteMax: 60,
+    capaciteMax: 80,
     prixDes: 80,
     accroche: "Une trattoria pour les grandes tablées à l'italienne.",
     description:
       "Pâtes fraîches, antipasti à partager et ambiance familiale : un lieu pour les anniversaires et les repas d'entreprise.",
     espaces: [
-      { nom: "Salle entière", assis: 60, debout: 80 },
+      { nom: "Petite salle", assis: 25, debout: 30 },
+      { nom: "Grande salle", assis: 35, debout: 50 },
     ],
     menus: [
       { nom: "Menu de la trattoria", prix: 80, detail: "Antipasti à partager, pâtes, dessert" },
@@ -262,7 +263,7 @@ export const VENUES: Venue[] = [
     description:
       "Le four à bois au centre de la fête : idéal pour un anniversaire, un EVJF ou une soirée d'équipe sans chichis.",
     espaces: [
-      { nom: "Salle entière", assis: 50, debout: 70 },
+      { nom: "Salle entière", assis: 30, debout: 50 },
     ],
     menus: [
       { nom: "Soirée pizza", prix: 55, detail: "Antipasti, pizzas à volonté, dessert" },
