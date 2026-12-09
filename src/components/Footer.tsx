@@ -3,6 +3,7 @@ import { Logo } from "./Logo";
 import { ChoixLangue } from "./ChoixLangue";
 import { getLangue } from "@/lib/langue";
 import { lien, tr } from "@/lib/i18n";
+import { EMAIL_CONTACT } from "@/lib/marque";
 
 export async function Footer() {
   const langue = await getLangue();
@@ -23,6 +24,9 @@ export async function Footer() {
           <Link href={lien(langue, "/restaurants")} className="hover:text-creme-texte">
             {tr(langue, "Espace restaurants", "For restaurants")}
           </Link>
+          <a href={`mailto:${EMAIL_CONTACT}`} className="hover:text-creme-texte">
+            {EMAIL_CONTACT}
+          </a>
           <ChoixLangue langue={langue} className="hover:text-creme-texte" />
         </div>
       </div>
