@@ -34,27 +34,30 @@ export default async function PageBlog() {
             "Things are happening at our venues: new menus, surprise openings and nights you won't want to miss. We'll tell you all about it, glass in hand.",
           )}
         </p>
-        <ul className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-y-12 xl:grid-cols-3">
           {articles.map((a) => (
             <li key={a.slug}>
-              <Link href={lien(langue, `/blog/${a.slug}`)} className="group flex flex-col gap-4">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sable">
+              {/* Mobile : liste compacte, petite photo carrée à gauche (Alexandre, 9 déc. 2026). */}
+              <Link href={lien(langue, `/blog/${a.slug}`)} className="group grid grid-cols-[104px_1fr] items-start gap-4 sm:flex sm:flex-col">
+                <div className="relative aspect-square overflow-hidden rounded-xl bg-sable sm:aspect-[4/3] sm:rounded-2xl">
                   <Image
                     src={a.couverture.src}
                     alt={a.couverture.alt}
                     fill
-                    sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 104px"
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <span className="flex items-center gap-2 text-[13px] text-etiquette">
+                <div className="flex min-w-0 flex-col gap-1.5 sm:gap-4">
+                <span className="flex flex-wrap items-center gap-2 text-[12px] text-etiquette sm:text-[13px]">
                   <EtiquetteNouveau date={a.date} />
                   {getVenue(a.lieu)?.nom ?? a.nomLieu} · {dateLongue(a.date, false, langue)}
                 </span>
-                <span className="text-[22px] font-bold leading-tight text-brun group-hover:text-or">
+                <span className="text-[17px] font-bold leading-snug text-brun group-hover:text-or sm:text-[22px] sm:leading-tight">
                   {a.titre}
                 </span>
-                <span className="text-[15px] text-texte-doux">{a.resume}</span>
+                <span className="line-clamp-2 text-[14px] text-texte-doux sm:line-clamp-none sm:text-[15px]">{a.resume}</span>
+                </div>
               </Link>
             </li>
           ))}

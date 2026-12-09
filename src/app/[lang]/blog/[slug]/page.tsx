@@ -61,8 +61,8 @@ export default async function PageArticle({
             <EtiquetteNouveau date={article.date} />
             {venue?.nom ?? article.nomLieu} · <time dateTime={article.date}>{dateLongue(article.date, false, langue)}</time>
           </span>
-          <h1 className="text-[36px] font-bold text-brun sm:text-[48px]">{article.titre}</h1>
-          <p className="text-[19px] text-texte-doux">{article.resume}</p>
+          <h1 className="text-[28px] font-bold leading-tight text-brun sm:text-[48px]">{article.titre}</h1>
+          <p className="text-[16px] text-texte-doux sm:text-[19px]">{article.resume}</p>
         </header>
 
         <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-sable">
@@ -76,7 +76,7 @@ export default async function PageArticle({
           />
         </div>
 
-        <div className="flex flex-col gap-5 text-[17px] leading-relaxed text-brun [&_h2]:mt-4 [&_h2]:text-[28px] [&_li]:ml-5 [&_li]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
+        <div className="flex flex-col gap-5 text-[16px] leading-relaxed text-brun sm:text-[17px] [&_h2]:mt-4 [&_h2]:text-[22px] sm:[&_h2]:text-[28px] [&_li]:ml-5 [&_li]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
           {article.contenu}
         </div>
 
