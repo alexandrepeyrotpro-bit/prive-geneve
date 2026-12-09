@@ -5,11 +5,11 @@ create table if not exists public.demandes (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   occasion text not null,
-  date_evenement date not null,
+  date_evenement date,     -- null : « Je ne sais pas encore »
   date_flexible boolean not null default false,
   invites integer not null check (invites > 0),
   budget text not null,
-  lieu text,               -- slug du lieu si la demande part d'une fiche
+  lieu text,               -- slugs des lieux choisis, séparés par des virgules
   envies text,
   prenom text not null,
   nom text not null,

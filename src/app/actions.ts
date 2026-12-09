@@ -24,7 +24,19 @@ function valeursDe(fd: FormData): Record<string, string> {
   for (const [k, val] of fd.entries()) {
     if (typeof val === "string" && !k.startsWith("$")) v[k] = val;
   }
+  // Plusieurs lieux cochés : on les garde tous.
+  v.lieu = lieuxDe(fd).join(",");
   return v;
+}
+
+/** Lieux cochés (slugs valides, sans doublon), dans l'ordre du formulaire. */
+function lieuxDe(fd: FormData): string[] {
+  const slugs = fd
+    .getAll("lieu")
+    .flatMap((x) => String(x).split(","))
+    .map((x) => x.trim())
+    .filter((x) => x && getVenue(x));
+  return [...new Set(slugs)].slice(0, 20);
 }
 
 export async function envoyerDemande(
@@ -36,11 +48,11 @@ export async function envoyerDemande(
 
   const donnees = {
     occasion: texte(fd, "occasion", 40),
-    date_evenement: texte(fd, "date", 10),
+    date_evenement: fd.get("date_inconnue") === "on" ? null : texte(fd, "date", 10),
     date_flexible: fd.get("date_flexible") === "on",
     invites: Number.parseInt(texte(fd, "invites", 5), 10),
     budget: texte(fd, "budget", 20),
-    lieu: texte(fd, "lieu", 60) || null,
+    lieu: lieuxDe(fd).join(",") || null,
     envies: texte(fd, "envies", 2000) || null,
     prenom: texte(fd, "prenom", 80),
     nom: texte(fd, "nom", 80),
@@ -53,8 +65,10 @@ export async function envoyerDemande(
   const erreurs: Record<string, string> = {};
   const occasionsValides = [...OCCASIONS.map((o) => o.slug), OCCASION_AUTRE.slug];
   if (!occasionsValides.includes(donnees.occasion)) erreurs.occasion = "Choisissez une occasion.";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(donnees.date_evenement)) {
-    erreurs.date = "Indiquez une date.";
+  if (donnees.date_evenement === null) {
+    // « Je ne sais pas encore » : pas de date.
+  } else if (!/^\d{4}-\d{2}-\d{2}$/.test(donnees.date_evenement)) {
+    erreurs.date = "Indiquez une date ou cochez « Je ne sais pas encore ».";
   } else if (donnees.date_evenement < new Date().toISOString().slice(0, 10)) {
     erreurs.date = "La date est déjà passée.";
   }
@@ -62,7 +76,6 @@ export async function envoyerDemande(
     erreurs.invites = "Indiquez un nombre d'invités (2 minimum).";
   }
   if (!BUDGETS.some((b) => b.value === donnees.budget)) erreurs.budget = "Choisissez un budget.";
-  if (donnees.lieu && !getVenue(donnees.lieu)) donnees.lieu = null;
   if (!donnees.prenom) erreurs.prenom = "Indiquez votre prénom.";
   if (!donnees.nom) erreurs.nom = "Indiquez votre nom.";
   if (!EMAIL.test(donnees.email)) erreurs.email = "Indiquez un e-mail valide.";
