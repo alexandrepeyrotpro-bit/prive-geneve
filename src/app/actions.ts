@@ -3,6 +3,7 @@
 import { enregistrer } from "@/lib/leads";
 import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
 import { getVenue } from "@/lib/venues";
+import { dateMinimaleEvenement } from "@/lib/dates";
 
 export type EtatFormulaire = {
   statut: "initial" | "succes" | "erreur";
@@ -86,8 +87,8 @@ export async function envoyerDemande(
     // « Je ne sais pas encore » : pas de date.
   } else if (!/^\d{4}-\d{2}-\d{2}$/.test(donnees.date_evenement)) {
     erreurs.date = "Indiquez une date ou cochez « Je ne sais pas encore ».";
-  } else if (donnees.date_evenement < new Date().toISOString().slice(0, 10)) {
-    erreurs.date = "La date est déjà passée.";
+  } else if (donnees.date_evenement < dateMinimaleEvenement()) {
+    erreurs.date = "Prévoyez au moins 48 h : les lieux ont besoin d'un peu de temps pour mettre les petits plats dans les grands.";
   }
   if (!Number.isFinite(donnees.invites) || donnees.invites < 2 || donnees.invites > 2000) {
     erreurs.invites = "Indiquez un nombre d'invités (2 minimum).";

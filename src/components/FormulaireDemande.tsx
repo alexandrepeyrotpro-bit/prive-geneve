@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { dateMinimaleEvenement } from "@/lib/dates";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
 import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
@@ -43,7 +44,7 @@ export function FormulaireDemande({
 
   const v = { ...initial, ...etat.valeurs } as Record<string, string | undefined>;
   const e = etat.erreurs ?? {};
-  const aujourdHui = new Date().toISOString().slice(0, 10);
+  const dateMin = dateMinimaleEvenement();
   const lieuxChoisis = (v.lieu ?? "").split(",").filter(Boolean);
   /** Demande venue de la fiche d'un lieu : le lieu est fixé, pas d'autre choix de lieu. */
   const lieuFixe = lieuxChoisis.length > 0;
@@ -90,7 +91,7 @@ export function FormulaireDemande({
             id="date"
             name="date"
             type="date"
-            min={aujourdHui}
+            min={dateMin}
             defaultValue={v.date}
             disabled={dateInconnue}
             className={`${classeSaisie} disabled:opacity-40`}
