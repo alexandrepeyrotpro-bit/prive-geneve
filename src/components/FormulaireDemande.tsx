@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
-import { BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
+import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
 import { BoutonEnvoi, Champ, ChampPiege, classeSaisie } from "./champs";
 import { MARQUE } from "@/lib/marque";
 
@@ -45,6 +45,7 @@ export function FormulaireDemande({
   const lieuxChoisis = (v.lieu ?? "").split(",").filter(Boolean);
   const cuisinesChoisies = (v.cuisines ?? "").split(",").filter(Boolean);
   const typesChoisis = (v.types_etablissement ?? "").split(",").filter(Boolean);
+  const animationsChoisies = (v.animations ?? "").split(",").filter(Boolean);
   const invalide = (nom: string) =>
     e[nom] ? { "aria-invalid": true, "aria-describedby": `${nom}-erreur` } : {};
 
@@ -131,6 +132,12 @@ export function FormulaireDemande({
           nom="cuisines"
           options={CUISINES_DEMANDE}
           choisis={cuisinesChoisies}
+        />
+        <ChoixMultiples
+          legende="Animations et services (facultatif, plusieurs choix possibles)"
+          nom="animations"
+          options={ANIMATIONS}
+          choisis={animationsChoisies}
         />
         <ChoixMultiples
           legende="Type d'établissement (facultatif, plusieurs choix possibles)"

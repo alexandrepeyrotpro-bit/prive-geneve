@@ -1,7 +1,7 @@
 "use server";
 
 import { enregistrer } from "@/lib/leads";
-import { BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
+import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
 import { getVenue } from "@/lib/venues";
 
 export type EtatFormulaire = {
@@ -28,6 +28,7 @@ function valeursDe(fd: FormData): Record<string, string> {
   v.lieu = lieuxDe(fd).join(",");
   v.cuisines = choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",");
   v.types_etablissement = choixDe(fd, "types_etablissement", TYPES_ETABLISSEMENT).join(",");
+  v.animations = choixDe(fd, "animations", ANIMATIONS).join(",");
   return v;
 }
 
@@ -68,6 +69,7 @@ export async function envoyerDemande(
     lieu: lieuxDe(fd).join(",") || null,
     cuisines: choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",") || null,
     types_etablissement: choixDe(fd, "types_etablissement", TYPES_ETABLISSEMENT).join(",") || null,
+    animations: choixDe(fd, "animations", ANIMATIONS).join(",") || null,
     envies: texte(fd, "envies", 2000) || null,
     prenom: texte(fd, "prenom", 80),
     nom: texte(fd, "nom", 80),

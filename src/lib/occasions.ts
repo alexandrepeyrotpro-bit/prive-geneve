@@ -58,3 +58,19 @@ export const TYPES_ETABLISSEMENT = [
   { value: "terrasse", label: "Terrasse / plein air" },
   { value: "atypique", label: "Lieu atypique" },
 ];
+
+/** Animations et services souhaités, proposés dans le formulaire de demande (plusieurs choix possibles). */
+export const ANIMATIONS = [
+  { value: "dj", label: "DJ" },
+  { value: "musicien", label: "Musicien / groupe live" },
+  { value: "magicien", label: "Magicien" },
+  { value: "ecran", label: "Diffusion sur écran (match, projection)" },
+  { value: "karaoke", label: "Karaoké" },
+  { value: "photographe", label: "Photographe / vidéaste" },
+  { value: "photobooth", label: "Photobooth" },
+  { value: "decoration", label: "Décoration" },
+  { value: "gateau", label: "Gâteau d'anniversaire" },
+  { value: "micro", label: "Micro / sono pour discours" },
+  { value: "vestiaire", label: "Vestiaire" },
+  { value: "animation-enfants", label: "Animation enfants" },
+];
