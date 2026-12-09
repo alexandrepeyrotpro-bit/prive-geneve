@@ -19,34 +19,34 @@ const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 const AVANTAGES = [
   {
     titre: "Shooting photo inclus",
-    texte: "L'agence Akesso photographie votre lieu dressé pour un événement (1 h, 5 photos livrées pour votre communication). Votre fiche donne envie dès la première image.",
+    texte: "L'agence Akesso photographie votre lieu dressé pour un événement (1 h, 5 photos livrées pour votre communication). Votre fiche donne faim dès la première image (on décline toute responsabilité).",
   },
   {
     titre: "Des demandes qualifiées",
-    texte: "Occasion, date, nombre d'invités, budget : chaque demande arrive complète, directement dans votre boîte. Vous répondez avec votre offre.",
+    texte: "Occasion, date, nombre d'invités, budget : chaque demande arrive complète, directement dans votre boîte. Vous répondez avec votre offre. Fini les « on serait une trentaine, c'est combien ? ».",
   },
   {
     titre: "Zéro commission",
-    texte: "Un abonnement mensuel fixe. Ce que vous facturez à vos clients vous revient entièrement.",
+    texte: "Un abonnement mensuel fixe. Ce que vous facturez à vos clients vous revient entièrement. Oui, jusqu'au dernier centime.",
   },
   {
     titre: "Une sélection, pas un annuaire",
-    texte: "Nous choisissons les lieux avec soin. Vous n'êtes pas noyé parmi des centaines d'établissements.",
+    texte: "Nous choisissons les lieux avec soin. Vous n'êtes pas noyé parmi des centaines d'établissements, ni perdu à la page 37 d'un annuaire.",
   },
 ];
 
 const FAQ = [
   {
     q: "Combien de demandes vais-je recevoir ?",
-    r: "Cela dépend de votre capacité, de vos prix et de la saison. Nous comptons chaque demande qui passe par notre formulaire et vous partageons ces chiffres.",
+    r: "Cela dépend de votre capacité, de vos prix et de la saison (décembre, accrochez-vous). Nous comptons chaque demande qui passe par notre formulaire et vous partageons ces chiffres.",
   },
   {
     q: "Que se passe-t-il après les mois offerts ?",
-    r: "L'abonnement mensuel démarre ensuite. Nous vous prévenons avant la fin de la période offerte.",
+    r: "L'abonnement mensuel démarre ensuite. Nous vous prévenons avant la fin de la période offerte : pas de mauvaise surprise, ce n'est pas notre genre.",
   },
   {
     q: "Qui répond aux clients ?",
-    r: "Vous. Nous vous transmettons la demande, vous faites votre offre au client et gérez l'événement comme d'habitude.",
+    r: "Vous. Nous vous transmettons la demande, vous faites votre offre au client et gérez l'événement comme d'habitude. Nous, on se contente d'applaudir.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function PageRestaurants() {
             Offre de lancement
           </p>
           <h1 className="max-w-[900px] text-[38px] leading-tight font-bold text-white sm:text-[52px]">
-            Remplissez vos soirées privées avec des clients qui ont déjà choisi.
+            Remplissez vos soirées privées avec des clients qui ont déjà choisi. Et qui ont faim.
           </h1>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <p className="max-w-[560px] text-[18px] text-creme-texte lg:text-[20px]">
@@ -91,7 +91,7 @@ export default function PageRestaurants() {
 
       <section className="bg-creme">
         <div className={`${conteneur} flex flex-col gap-10 py-20`}>
-          <h2 className="text-[28px] font-bold text-brun sm:text-[36px]">Ce que vous y gagnez</h2>
+          <h2 className="text-[28px] font-bold text-brun sm:text-[36px]">Ce que vous y gagnez (à part des clients)</h2>
           <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {AVANTAGES.map((a, i) => (
               <li key={a.titre} className="flex flex-col gap-3">
@@ -107,10 +107,10 @@ export default function PageRestaurants() {
       <section className="bg-white">
         <div className={`${conteneur} grid grid-cols-1 items-center gap-10 py-20 lg:grid-cols-2`}>
           <div className="flex flex-col gap-4">
-            <h2 className="text-[28px] font-bold text-brun sm:text-[36px]">Un tarif simple</h2>
+            <h2 className="text-[28px] font-bold text-brun sm:text-[36px]">Un tarif simple, sans astérisque</h2>
             <p className="max-w-[520px] text-[17px] text-texte-doux">
-              Pas de commission sur vos événements, pas de frais cachés. Un abonnement mensuel qui
-              comprend votre fiche, le shooting Akesso et toutes les demandes reçues.
+              Pas de commission sur vos événements, pas de frais cachés au fond d&apos;un tiroir. Un
+              abonnement mensuel qui comprend votre fiche, le shooting Akesso et toutes les demandes reçues.
             </p>
           </div>
           <div className="flex flex-col gap-5 rounded-[24px] bg-brun p-8 text-white">
@@ -144,7 +144,7 @@ export default function PageRestaurants() {
             <h2 className="text-[30px] font-bold text-white sm:text-[40px]">Rejoindre la sélection</h2>
             <p className="max-w-[460px] text-[17px] text-creme-texte">
               Laissez-nous vos coordonnées : nous vous rappelons pour présenter la plateforme et
-              planifier le shooting.
+              planifier le shooting. Promis, on ne vous vendra pas de cuisine équipée.
             </p>
             <dl className="mt-6 flex flex-col gap-5">
               {FAQ.map((f) => (
