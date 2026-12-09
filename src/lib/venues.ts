@@ -205,7 +205,7 @@ export const VENUES: Venue[] = [
     prixDes: 80,
     accroche: "Pierre apparente, bar à cocktails et un salon privé.",
     description:
-      "Murs de pierre, lustres de verre, fauteuils vert sapin et un grand bar à cocktails : le restaurant se privatise en entier pour les grandes soirées, et le Private, son salon privé, accueille les tablées plus intimes.",
+      "Murs de pierre, lustres de verre, fauteuils vert sapin et un grand bar à cocktails : le restaurant se privatise en entier pour les grandes soirées, et le Private, salon bleu nuit avec sa cave à vin et sa cheminée, accueille les tablées plus intimes.",
     espaces: [
       { nom: "Le restaurant", assis: 40, debout: 70 },
       { nom: "Le Private", assis: 20, debout: 30 },
@@ -219,6 +219,10 @@ export const VENUES: Venue[] = [
     photos: [
       { src: "/lieux/le-patio/salle-2.jpg", alt: "Le bar et la salle du Patio, fauteuils verts et suspensions" },
       { src: "/lieux/le-patio/salle.jpg", alt: "La salle du Patio dressée, murs de pierre et lustre en verre" },
+      { src: "/lieux/le-patio/private-1.jpg", alt: "Le Private du Patio : tablée dressée, fauteuils bleu nuit et fleurs blanches" },
+      { src: "/lieux/le-patio/private-2.jpg", alt: "Le Private du Patio : table ronde et vaisselle bleue" },
+      { src: "/lieux/le-patio/private-3.jpg", alt: "Le salon du Private, cheminée, bougies et fauteuil en velours" },
+      { src: "/lieux/le-patio/private-4.jpg", alt: "Le salon du Private et sa cave à vin vitrée" },
       { src: "/lieux/le-patio/plat-1.jpg", alt: "Sauce versée à table sur une volaille rôtie au Patio" },
       { src: "/lieux/le-patio/plat-2.jpg", alt: "Écrevisses et légumes nappés de sauce au Patio" },
       { src: "/lieux/le-patio/plat-3.jpg", alt: "Assiette à la truffe et émulsion au Patio" },
