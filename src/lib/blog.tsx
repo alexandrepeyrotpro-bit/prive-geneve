@@ -15,8 +15,10 @@ export type Article = {
   /** Date de publication, AAAA-MM-JJ. */
   date: string;
   resume: string;
-  /** Lieu concerné (slug de src/lib/venues.ts). */
+  /** Lieu concerné (slug de src/lib/venues.ts), vide si l'adresse n'est pas sur le site. */
   lieu: string;
+  /** Nom affiché quand l'adresse n'a pas de fiche (ex. un traiteur). */
+  nomLieu?: string;
   /** Photo paysage pour les cartes et le haut de l'article. */
   couverture: Image;
   /** Visuels de la publication (affiches, stories), montrés en grille dans leur format. */
@@ -38,6 +40,53 @@ export type Evenement = {
 const lien = "font-semibold text-brun underline decoration-or decoration-2 underline-offset-4 hover:text-or";
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "fouad-traiteur-fetes",
+    titre: "Fouad cuisine, vous prenez les compliments",
+    date: "2026-12-09",
+    resume:
+      "Un dîner de fêtes à la maison ou au bureau, sans passer la soirée en cuisine ? Le buffet libanais de Fouad Traiteur s'invite à table. Promis, on ne dira rien.",
+    lieu: "",
+    nomLieu: "Fouad Traiteur",
+    couverture: { src: "/blog/fouad-traiteur/buffet.jpg", alt: "Buffet libanais de Fouad Traiteur : houmous, falafels, chawarma, taboulé" },
+    visuels: [
+      { src: "/blog/fouad-traiteur/compliments.jpg", alt: "On cuisine, vous prenez les compliments. Promis, on ne dira rien" },
+      { src: "/blog/fouad-traiteur/mezze.jpg", alt: "Kebbés, falafels, fatayers et baklavas de Fouad Traiteur" },
+      { src: "/blog/fouad-traiteur/fetes.jpg", alt: "Fêtes de fin d'année, pensez au service traiteur de Fouad" },
+    ],
+    contenu: (
+      <>
+        <p>
+          Vous recevez quinze personnes le 23 et votre seule recette fiable, ce sont les pâtes au beurre ?
+          Respirez. Fouad Traiteur prépare un buffet libanais complet, vous n&apos;avez plus qu&apos;à
+          dresser la table et à accepter les compliments. On ne dira à personne que ce n&apos;est pas
+          vous qui avez roulé les falafels.
+        </p>
+        <h2>Ce qui arrive sur la table</h2>
+        <ul>
+          <li>Houmous, moutabal et taboulé, les incontournables</li>
+          <li>Falafels croustillants et kebbés</li>
+          <li>Chawarma et grillades</li>
+          <li>Fatayers et pains tout chauds</li>
+          <li>Baklavas pour finir en douceur</li>
+        </ul>
+        <h2>Parfait pour les fêtes</h2>
+        <p>
+          Repas de fin d&apos;année avec l&apos;équipe, réveillon entre amis, apéro de Noël qui
+          s&apos;éternise : un buffet à partager met tout le monde d&apos;accord, et personne ne reste
+          coincé en cuisine. Le meilleur cadeau à vous faire cette année.
+        </p>
+        <h2>Infos pratiques</h2>
+        <p>
+          Fouad Traiteur, chemin Bizot 4, 1208 Genève. Commandes au 022 346 36 60.
+        </p>
+        <p>
+          Et si vous préférez faire la fête ailleurs que dans votre salon,{" "}
+          <Link href="/lieux" className={lien}>trouvez un lieu à privatiser</Link>.
+        </p>
+      </>
+    ),
+  },
   {
     slug: "wynwood-soiree-pull-moche",
     titre: "Ton pull de Noël est affreux ? Le Wynwood t'attend",
