@@ -5,7 +5,7 @@ import { getVenue, VENUES } from "@/lib/venues";
 
 export const metadata: Metadata = {
   title: "Demander un devis",
-  description: "Décrivez votre fête et recevez des offres de lieux genevois sous 48 h.",
+  description: "Décrivez votre événement et recevez des offres de lieux genevois sous 48 h.",
   // Formulaire pré-rempli par des paramètres d'URL : une seule version à indexer, aucune.
   robots: { index: false, follow: true },
 };
@@ -44,7 +44,7 @@ export default function PageDemande({ searchParams }: PageProps<"/demande">) {
   return (
     <section className="bg-creme">
       <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 px-4 py-16 sm:px-8 lg:py-20">
-        <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">Décrivez votre fête</h1>
+        <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">Décrivez votre événement</h1>
         <p className="max-w-[640px] text-[17px] text-texte-doux">
           Deux minutes suffisent. Les lieux disponibles vous répondent avec une offre sous 48 h.
         </p>

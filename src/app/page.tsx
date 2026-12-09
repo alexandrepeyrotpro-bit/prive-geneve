@@ -13,7 +13,7 @@ const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 const titreSection = "text-[36px] text-brun sm:text-[52px]";
 
 const ETAPES = [
-  { n: "1", titre: "Décrivez votre fête", texte: "Occasion, date, nombre d'invités, budget." },
+  { n: "1", titre: "Décrivez votre événement", texte: "Occasion, date, nombre d'invités, budget." },
   { n: "2", titre: "Recevez vos offres", texte: "Les lieux disponibles vous répondent sous 48 h." },
   { n: "3", titre: "Célébrez", texte: "Vous choisissez, on s'occupe du reste." },
 ];
@@ -95,7 +95,7 @@ export default function Accueil() {
       {/* Formulaire de demande, directement sur l'accueil */}
       <section id="formulaire" className="scroll-mt-20 bg-white">
         <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 px-4 py-20 sm:px-8">
-          <h2 className={titreSection}>Décrivez votre fête</h2>
+          <h2 className={titreSection}>Décrivez votre événement</h2>
           <p className="max-w-[640px] text-[17px] text-texte-doux">
             Deux minutes suffisent. Les lieux disponibles vous répondent avec une offre sous 48 h.
           </p>

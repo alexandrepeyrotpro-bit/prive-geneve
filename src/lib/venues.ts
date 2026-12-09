@@ -10,7 +10,8 @@
  * ont été ajoutés le 8 déc. 2026 (capacités des deux Ciro données par Alexandre le 9 déc.) (clients Akesso) : descriptions, capacités et cuisines inventées.
  * 9 déc. 2026 : Alma, Fresha et Les Trois Verres sont partenaires confirmés ; adresse, cuisine et
  * description viennent de leurs sites. Fresha : espaces et menus réels (fresha-restaurant.ch/evenements-prives).
- * Alma et Trois Verres : capacités et menus encore à valider.
+ * Alma : menus et Cobá (20 pers.) d'après sa brochure événements (9 déc.) ; capacité de la grande salle à confirmer.
+ * Trois Verres : capacités et menus encore à valider.
  * Tant que `fictif` vaut true, le site affiche un bandeau « Contenu d'exemple ».
  * Les photos de L'Odéon, La Chaumière, Alma et MÙ sont de vraies photos Akesso
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
@@ -134,14 +135,18 @@ export const VENUES: Venue[] = [
     quartier: "Eaux-Vives",
     capaciteMax: 80,
     prixDes: 85,
-    accroche: "Cuisine péruvienne à partager, ambiance latine.",
+    accroche: "Cuisine péruvienne à partager, long bar à pisco et speakeasy secret.",
     description:
-      "Rue Henri-Blanvalet, le chef Cesar Ortiz signe une cuisine péruvienne et latino-américaine pensée pour le partage : ceviche, tiradito, pulpo anticuchero, lomo saltado, et un pisco sour maison. Un cadre ethno-chic, chaleureux, parfois en musique live, idéal pour un anniversaire ou une soirée entre amis.",
+      "Rue Henri-Blanvalet, aux Eaux-Vives, le chef César Ortiz signe une cuisine péruvienne aux influences sud-américaines et japonaises : ceviches, tiraditos, lomo saltado, servis à partager au centre de la table. Un long bar dédié au pisco sour et aux spiritueux d'Amérique du Sud, une terrasse, et derrière une porte secrète Cobá, un speakeasy mezcal et tequila privatisable avec son barman. À l'Alma, il se passe toujours quelque chose.",
     espaces: [
-      { nom: "Salle entière", assis: 70, debout: 80 },
+      { nom: "Restaurant et bar", assis: 70, debout: 80 },
+      { nom: "Cobá, speakeasy mezcal et tequila", assis: 20, debout: 20 },
     ],
     menus: [
-      { nom: "Menu à partager", prix: 85, detail: "Ceviches, plats à partager, desserts" },
+      { nom: "Menu déjeuner", prix: 45, detail: "Empanadas, guacamole, ceviche clásico, lomo saltado, dessert, à partager" },
+      { nom: "Cocktail dînatoire", prix: 65, detail: "Bols et pièces à picorer, servis sur plateaux ou en buffet" },
+      { nom: "Menus groupe", prix: 65, detail: "Trois menus à partager, des ceviches au tiradito de hamachi" },
+      { nom: "Menus tout compris", prix: 150, detail: "Cocktail signature, forfait vins, eaux et café inclus" },
     ],
     occasions: ["entreprise", "anniversaire", "evjf-evg"],
     teinte: "#c9b394",
@@ -314,8 +319,8 @@ export const VENUES: Venue[] = [
       { nom: "Coffee shop (80 m²)", assis: 30, debout: 60 },
     ],
     menus: [
-      { nom: "Cocktail dînatoire", prix: 55, detail: "Dès 20 personnes : bouchées, plats à partager, live cooking (midi dès 55, soir dès 75 CHF)" },
-      { nom: "Repas assis", prix: 60, detail: "Dès 13 personnes : menu 3, 4 ou 5 plats et gâteau d'anniversaire (midi dès 60, soir dès 80 CHF)" },
+      { nom: "Cocktail dînatoire", prix: 55, detail: "Dès 20 personnes : bouchées, plats à partager, live cooking" },
+      { nom: "Repas assis", prix: 60, detail: "Dès 13 personnes : menu 3, 4 ou 5 plats et gâteau d'anniversaire" },
     ],
     occasions: ["entreprise", "anniversaire"],
     teinte: "#dccbb2",
