@@ -109,6 +109,7 @@ export const VENUES: Venue[] = [
     occasions: ["fiancailles", "anniversaire", "entreprise"],
     teinte: "#d5c2a6",
     photos: [
+      { src: "/lieux/mu/salle-tables.jpg", alt: "La salle de MÙ, tables dressées et fauteuils orange" },
       { src: "/lieux/mu/salle.jpg", alt: "La salle de MÙ, orchidées et fauteuils orange" },
       { src: "/lieux/mu/couverture.jpg", alt: "Grande tablée dressée aux chandelles chez MÙ" },
       { src: "/lieux/mu/plat.jpg", alt: "Pièce de bœuf dressée à l'assiette chez MÙ" },
