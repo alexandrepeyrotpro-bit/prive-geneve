@@ -39,6 +39,11 @@ h2 {
   line-height: 1.02;
 }
 
+/* Titre de l'accueil : un peu plus d'interligne pour que les accents (GENÈVE) ne touchent pas la ligne du dessus. */
+.titre-hero {
+  line-height: 1.14;
+}
+
 /* Boutons : bordure nette, sans ombre portée (demande d'Alexandre, 8 déc. 2026). */
 @utility bouton-pop {
   border: 2px solid var(--color-brun);

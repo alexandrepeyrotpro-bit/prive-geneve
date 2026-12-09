@@ -58,7 +58,7 @@ export default function Accueil() {
         </video>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-moyen/75 to-brun-nuit/40" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[140px]`}>
-          <h1 className="max-w-[900px] text-[52px] text-white sm:text-[72px] lg:text-[104px]">
+          <h1 className="max-w-[900px] text-[52px] titre-hero text-white sm:text-[72px] lg:text-[104px]">
             Privatisez votre restaurant et bar à Genève.
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
