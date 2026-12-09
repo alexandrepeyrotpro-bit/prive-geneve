@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
-import { BUDGETS, OCCASIONS, OCCASION_AUTRE } from "@/lib/occasions";
+import { BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
 import { BoutonEnvoi, Champ, ChampPiege, classeSaisie } from "./champs";
 import { MARQUE } from "@/lib/marque";
 
@@ -15,10 +15,10 @@ const ETAT_INITIAL: EtatFormulaire = { statut: "initial" };
 
 export function FormulaireDemande({
   initial,
-  lieux,
 }: {
   initial: ValeursDemande;
-  lieux: { slug: string; nom: string }[];
+  /** Ancienne liste des lieux, plus affichée depuis le 9 déc. 2026. */
+  lieux?: { slug: string; nom: string }[];
 }) {
   const [etat, action, enCours] = useActionState(envoyerDemande, ETAT_INITIAL);
   const [dateInconnue, setDateInconnue] = useState(false);
@@ -43,6 +43,8 @@ export function FormulaireDemande({
   const e = etat.erreurs ?? {};
   const aujourdHui = new Date().toISOString().slice(0, 10);
   const lieuxChoisis = (v.lieu ?? "").split(",").filter(Boolean);
+  const cuisinesChoisies = (v.cuisines ?? "").split(",").filter(Boolean);
+  const typesChoisis = (v.types_etablissement ?? "").split(",").filter(Boolean);
   const invalide = (nom: string) =>
     e[nom] ? { "aria-invalid": true, "aria-describedby": `${nom}-erreur` } : {};
 
@@ -120,26 +122,22 @@ export function FormulaireDemande({
             ))}
           </select>
         </Champ>
-        <fieldset className="flex flex-col gap-2 sm:col-span-2">
-          <legend className="mb-2 text-[14px] font-semibold text-brun">
-            Des lieux en tête ? (facultatif, plusieurs choix possibles)
-          </legend>
-          <div className="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-            {lieux.map((l) => (
-              <label key={l.slug} className="flex items-center gap-2 text-[15px] text-brun">
-                <input
-                  type="checkbox"
-                  name="lieu"
-                  value={l.slug}
-                  defaultChecked={lieuxChoisis.includes(l.slug)}
-                  className="size-4 accent-[#c9a876]"
-                />
-                {l.nom}
-              </label>
-            ))}
-          </div>
-          <p className="text-[13px] text-texte-doux">Sans choix, nous vous proposons des lieux adaptés.</p>
-        </fieldset>
+        {/* Lieu venu d'une fiche (?lieu=…) : gardé, sans afficher la liste des lieux. */}
+        {lieuxChoisis.map((slug) => (
+          <input key={slug} type="hidden" name="lieu" value={slug} />
+        ))}
+        <ChoixMultiples
+          legende="Type de cuisine (facultatif, plusieurs choix possibles)"
+          nom="cuisines"
+          options={CUISINES_DEMANDE}
+          choisis={cuisinesChoisies}
+        />
+        <ChoixMultiples
+          legende="Type d'établissement (facultatif, plusieurs choix possibles)"
+          nom="types_etablissement"
+          options={TYPES_ETABLISSEMENT}
+          choisis={typesChoisis}
+        />
         <Champ
           libelle="Vos envies (facultatif)"
           nom="envies"
@@ -180,5 +178,34 @@ export function FormulaireDemande({
         <p className="text-[13px] text-texte-doux">Gratuit et sans engagement.</p>
       </div>
     </form>
+  );
+}
+
+function ChoixMultiples({
+  legende,
+  nom,
+  options,
+  choisis,
+}: {
+  legende: string;
+  nom: string;
+  options: { value: string; label: string }[];
+  choisis: string[];
+}) {
+  return (
+    <fieldset className="flex flex-col gap-2 sm:col-span-2">
+      <legend className="mb-2 text-[14px] font-semibold text-brun">{legende}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label
+            key={o.value}
+            className="cursor-pointer rounded-full border border-brun/20 px-4 py-2 text-[14px] text-brun transition-colors has-[:checked]:border-brun has-[:checked]:bg-brun has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-or"
+          >
+            <input type="checkbox" name={nom} value={o.value} defaultChecked={choisis.includes(o.value)} className="sr-only" />
+            {o.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }

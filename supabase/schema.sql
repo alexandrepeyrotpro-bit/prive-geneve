@@ -10,6 +10,8 @@ create table if not exists public.demandes (
   invites integer not null check (invites > 0),
   budget text not null,
   lieu text,               -- slugs des lieux choisis, séparés par des virgules
+  cuisines text,           -- types de cuisine cochés, séparés par des virgules (9 déc. 2026)
+  types_etablissement text, -- types d'établissement cochés, séparés par des virgules (9 déc. 2026)
   envies text,
   prenom text not null,
   nom text not null,
