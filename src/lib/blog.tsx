@@ -39,6 +39,45 @@ const lien = "font-semibold text-brun underline decoration-or decoration-2 under
 
 export const ARTICLES: Article[] = [
   {
+    slug: "odeon-menu-de-noel",
+    titre: "L'Odéon se met sur son 31… le 18 décembre",
+    date: "2026-12-09",
+    resume:
+      "Le 18 décembre à 19 h 30, la brasserie du boulevard de Saint-Georges sert son menu de Noël : tarama, plateau de fruits de mer, volaille façon Rossini et omelette norvégienne.",
+    lieu: "l-odeon",
+    couverture: { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée, mur de pierre et affiches anciennes" },
+    visuels: [
+      { src: "/lieux/l-odeon/tablee.jpg", alt: "Convives autour d'une grande table à L'Odéon, vin et entrées à partager" },
+      { src: "/lieux/l-odeon/tablee-2.jpg", alt: "Repas partagé entre amis à L'Odéon, verres de vin blanc" },
+    ],
+    contenu: (
+      <>
+        <p>
+          Les fêtes approchent et <Link href="/lieux/l-odeon" className={lien}>L&apos;Odéon</Link> vous
+          garde une place à table. Le 18 décembre à 19 h 30, la brasserie genevoise (depuis 1903, tout de
+          même) se met en fête autour d&apos;un menu de fin d&apos;année. Nappes blanches, verres qui
+          tintent, et ce petit air de réveillon avant l&apos;heure.
+        </p>
+        <h2>Le menu de Noël</h2>
+        <ul>
+          <li>Tarama aux œufs de truite</li>
+          <li>Plateau de fruits de mer : huîtres, crevettes, carpaccio de Saint-Jacques, sashimi de daurade et condiments</li>
+          <li>Volaille de Miéral comme un Rossini, pommes dauphine à la truffe</li>
+          <li>Omelette norvégienne</li>
+        </ul>
+        <h2>Infos pratiques</h2>
+        <p>
+          Le 18 décembre à 19 h 30, uniquement sur réservation. Brasserie l&apos;Odéon, boulevard de
+          Saint-Georges 60, 1205 Genève. Réservation au 022 328 55 98.
+        </p>
+        <p>
+          Plutôt envie de la brasserie rien que pour votre équipe ou vos proches ?{" "}
+          <Link href="/lieux/l-odeon" className={lien}>L&apos;Odéon se privatise</Link> aussi.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "patio-soiree-de-noel",
     titre: "Le Patio fête Noël en grand (et avec de grands vins)",
     date: "2026-12-09",
@@ -147,6 +186,15 @@ export const ARTICLES: Article[] = [
 ];
 
 export const EVENEMENTS: Evenement[] = [
+  {
+    titre: "Menu de Noël à L'Odéon",
+    lieu: "l-odeon",
+    dates: ["2026-12-18"],
+    horaire: "19 h 30, sur réservation",
+    resume: "Tarama, plateau de fruits de mer, volaille façon Rossini, omelette norvégienne.",
+    article: "odeon-menu-de-noel",
+    visuel: { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée" },
+  },
   {
     titre: "Christmas Eve au Boléro",
     lieu: "le-bolero",
