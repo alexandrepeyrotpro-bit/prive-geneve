@@ -409,7 +409,7 @@ export const VENUES: Venue[] = [
 ];
 
 /** Les quatre lieux de la section « Lieux à la une » de la maquette. */
-export const VENUES_A_LA_UNE = ["l-odeon", "mu", "alma", "la-chaumiere"]
+export const VENUES_A_LA_UNE = ["l-odeon", "ciro-trattoria", "alma", "la-chaumiere"]
   .map((slug) => VENUES.find((v) => v.slug === slug))
   .filter((v): v is Venue => Boolean(v));
 
