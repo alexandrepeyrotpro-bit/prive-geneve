@@ -79,7 +79,7 @@ export default function Accueil() {
               Voir tous les lieux
             </Link>
           </div>
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {VENUES_A_LA_UNE.map((v) => (
               <li key={v.slug}>
                 <VenueCard venue={v} />

@@ -98,11 +98,6 @@ export default function PageLieux({ searchParams }: PageProps<"/lieux">) {
           Une sélection choisie avec soin, photographiée et filmée par nos
           équipes. Ce que vous voyez, c&apos;est ce que vous aurez.
         </p>
-        <p className="rounded-xl border border-or/60 bg-or/15 px-4 py-3 text-[13px] text-brun">
-          <strong>Contenu d&apos;exemple.</strong> Ces établissements sont des
-          partenaires pressentis : aucun n&apos;a encore rejoint la sélection,
-          et leurs informations sont fictives.
-        </p>
         <Suspense fallback={<Grille lieux={VENUES} />}>
           <LieuxFiltres searchParams={searchParams} />
         </Suspense>

@@ -12,7 +12,6 @@
  * description viennent de leurs sites. Fresha : espaces et menus réels (fresha-restaurant.ch/evenements-prives).
  * Alma : menus et Cobá (20 pers.) d'après sa brochure événements (9 déc.) ; capacité de la grande salle à confirmer.
  * Trois Verres : capacités et menus encore à valider.
- * Tant que `fictif` vaut true, le site affiche un bandeau « Contenu d'exemple ».
  * Les photos de L'Odéon, La Chaumière, Alma et MÙ sont de vraies photos Akesso
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
  */
@@ -445,8 +444,8 @@ export const VENUES: Venue[] = [
   },
 ];
 
-/** Les quatre lieux de la section « Lieux à la une » de la maquette. */
-export const VENUES_A_LA_UNE = ["l-odeon", "ciro-trattoria", "alma", "la-chaumiere"]
+/** Les cinq lieux de la section « Lieux à la une » de l'accueil. */
+export const VENUES_A_LA_UNE = ["silex", "l-odeon", "ciro-trattoria", "alma", "la-chaumiere"]
   .map((slug) => VENUES.find((v) => v.slug === slug))
   .filter((v): v is Venue => Boolean(v));
 
