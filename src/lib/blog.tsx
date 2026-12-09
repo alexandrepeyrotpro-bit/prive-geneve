@@ -1,0 +1,193 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+/**
+ * Blog et agenda (ajoutés le 9 déc. 2026 à la demande d'Alexandre).
+ * Infos et visuels tirés des publications préparées par Akesso pour chaque lieu (monday.com).
+ * Pas de prix affichés sur le site, y compris pour les soirées.
+ */
+
+export type Image = { src: string; alt: string };
+
+export type Article = {
+  slug: string;
+  titre: string;
+  /** Date de publication, AAAA-MM-JJ. */
+  date: string;
+  resume: string;
+  /** Lieu concerné (slug de src/lib/venues.ts). */
+  lieu: string;
+  /** Photo paysage pour les cartes et le haut de l'article. */
+  couverture: Image;
+  /** Visuels de la publication (affiches, stories), montrés en grille dans leur format. */
+  visuels?: Image[];
+  contenu: ReactNode;
+};
+
+export type Evenement = {
+  titre: string;
+  lieu: string;
+  /** Dates AAAA-MM-JJ. */
+  dates: string[];
+  horaire: string;
+  resume: string;
+  article: string;
+  visuel: Image;
+};
+
+const lien = "font-semibold text-brun underline decoration-or decoration-2 underline-offset-4 hover:text-or";
+
+export const ARTICLES: Article[] = [
+  {
+    slug: "patio-soiree-de-noel",
+    titre: "Le Patio fête Noël en grand (et avec de grands vins)",
+    date: "2026-12-09",
+    resume:
+      "Jeudi 17 décembre dès 19 h, Le Patio Rive Gauche sort le grand jeu : menu de Noël en sept temps, DJ Dolce Vita et votre plus belle bouteille à partager.",
+    lieu: "le-patio",
+    couverture: { src: "/lieux/le-patio/salle.jpg", alt: "La salle du Patio dressée, murs de pierre et lustre en verre" },
+    visuels: [
+      { src: "/blog/patio-noel/annonce.jpg", alt: "Affiche : Soirée de Noël du Patio et grands vins, jeudi 17 décembre dès 19 h" },
+      { src: "/blog/patio-noel/bouteille.jpg", alt: "Affiche : apportez votre plus belle bouteille à partager" },
+      { src: "/blog/patio-noel/c-est-ce-soir.jpg", alt: "Affiche : c'est ce soir, soirée de Noël du Patio, DJ Dolce Vita, 17 décembre" },
+    ],
+    contenu: (
+      <>
+        <p>
+          Gastronomie, grands vins et musique : le jeudi 17 décembre, dès 19 h,{" "}
+          <Link href="/lieux/le-patio" className={lien}>Le Patio</Link> organise sa soirée de Noël.
+          Aux platines, DJ Dolce Vita. Dans votre sac, votre plus belle bouteille : ici, on la partage.
+        </p>
+        <h2>Au menu</h2>
+        <ul>
+          <li><strong>Apéritif :</strong> sélection d&apos;huîtres du chef</li>
+          <li><strong>Amuse-bouche :</strong> caillette d&apos;escargot de Bourgogne</li>
+          <li><strong>Entrée :</strong> foie gras au coing, pain aux noisettes et aux fruits</li>
+          <li><strong>Deuxième entrée :</strong> noix de Saint-Jacques gratinées, sabayon au champagne</li>
+          <li><strong>Plat :</strong> autour de la pintade, légumes de Noël, écrasé de pommes de terre au diamant noir</li>
+          <li><strong>Fromage :</strong> vacherin et truffe noire</li>
+          <li><strong>Dessert :</strong> omelette norvégienne chocolat-mandarine flambée au Grand Marnier</li>
+        </ul>
+        <h2>Infos pratiques</h2>
+        <p>
+          Jeudi 17 décembre, dès 19 h. Le Patio Rive Gauche, boulevard Helvétique 19, 1207 Genève.
+          Réservation au +41 22 736 66 75.
+        </p>
+        <p>
+          Envie d&apos;une soirée rien qu&apos;à vous ? Le salon du{" "}
+          <Link href="/lieux/le-patio-private" className={lien}>Patio Private</Link> se privatise pour vos
+          dîners de fin d&apos;année.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "bolero-ouvert-le-samedi",
+    titre: "Le Boléro ouvre ses portes le samedi (mais pas pour longtemps)",
+    date: "2026-12-09",
+    resume:
+      "Exceptionnellement, Le Boléro ouvre trois samedis de décembre : cocktails de Noël, DJ et tapas méditerranéennes de 17 h à minuit.",
+    lieu: "le-bolero",
+    couverture: { src: "/lieux/le-bolero/salle.jpg", alt: "La salle du Boléro, grandes tables hautes, suspensions et fleurs" },
+    visuels: [
+      { src: "/blog/bolero-samedis/christmas-eve.jpg", alt: "Affiche Christmas Eve au Boléro, les samedis 5, 12 et 19 décembre 2026, de 17 h à minuit" },
+      { src: "/blog/bolero-samedis/programme.jpg", alt: "Programme : cocktails signatures de Noël, DJ lounge puis funky, disco et house, tapas à partager" },
+      { src: "/blog/bolero-samedis/infos.jpg", alt: "De 17 h à minuit, chemin Jean-Baptiste Vandelle 8, Versoix" },
+    ],
+    contenu: (
+      <>
+        <p>
+          D&apos;habitude, le samedi, <Link href="/lieux/le-bolero" className={lien}>Le Boléro</Link> fait
+          relâche. Pas en décembre : pour finir l&apos;année en beauté, il ouvre exceptionnellement les
+          samedis 5, 12 et 19 décembre, de 17 h à minuit. Le premier est passé, il en reste deux.
+        </p>
+        <h2>Christmas Eve au Boléro</h2>
+        <ul>
+          <li><strong>Au bar :</strong> cocktails signatures de Noël et grands classiques.</li>
+          <li><strong>Aux platines :</strong> DJ lounge dès 17 h, puis funky, disco et house dès 20 h.</li>
+          <li><strong>À table :</strong> une carte courte de tapas méditerranéennes, faite pour partager.</li>
+        </ul>
+        <p>Un verre en afterwork, une piste en fin de soirée. Vous venez avec qui ?</p>
+        <h2>Infos pratiques</h2>
+        <p>
+          Samedis 12 et 19 décembre, de 17 h à minuit. Chemin Jean-Baptiste Vandelle 8, 1290 Versoix.
+          Réservation au 022 755 16 54.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "ciro-trattoria-ouvre-son-cafe",
+    titre: "Ciro Trattoria ouvre son café (et ses ciabatte vont faire parler)",
+    date: "2026-12-09",
+    resume:
+      "Nouveau chez Ciro Trattoria : un café et une carte sur le pouce. La star, c'est la ciabatta.",
+    lieu: "ciro-trattoria",
+    couverture: { src: "/blog/ciro-cafe/ciabatte-trio.jpg", alt: "Trois ciabatte garnies sur des plats en métal, table en bois" },
+    contenu: (
+      <>
+        <p>
+          On connaissait <Link href="/lieux/ciro-trattoria" className={lien}>Ciro Trattoria</Link> pour
+          ses grandes tablées et ses pâtes fraîches. Voici sa version express : la trattoria ouvre son café,
+          avec une nouvelle carte sur le pouce. Petite restauration, snacking, de quoi faire une vraie pause
+          sans y passer l&apos;après-midi.
+        </p>
+        <h2>La grande nouveauté : les ciabatte</h2>
+        <p>
+          Pain croustillant dehors, moelleux dedans, généreusement garni : la ciabatta est la star de la
+          nouvelle carte. À croquer seul ou à deux, avec un verre de rouge si l&apos;envie vous prend.
+        </p>
+      </>
+    ),
+    visuels: [
+      { src: "/blog/ciro-cafe/ciabatta-vin-rouge.jpg", alt: "Une ciabatta garnie et un verre de vin rouge chez Ciro Trattoria" },
+      { src: "/blog/ciro-cafe/ciabatta.jpg", alt: "Ciabatta coupée en deux, roquette et garniture fondante" },
+    ],
+  },
+];
+
+export const EVENEMENTS: Evenement[] = [
+  {
+    titre: "Christmas Eve au Boléro",
+    lieu: "le-bolero",
+    dates: ["2026-12-05", "2026-12-12", "2026-12-19"],
+    horaire: "17 h à minuit",
+    resume: "Cocktails de Noël, DJ lounge puis funky, disco et house, tapas à partager.",
+    article: "bolero-ouvert-le-samedi",
+    visuel: { src: "/blog/bolero-samedis/christmas-eve.jpg", alt: "Affiche Christmas Eve au Boléro" },
+  },
+  {
+    titre: "Soirée de Noël du Patio et grands vins",
+    lieu: "le-patio",
+    dates: ["2026-12-17"],
+    horaire: "dès 19 h",
+    resume: "Menu de Noël en sept temps, DJ Dolce Vita, votre plus belle bouteille à partager.",
+    article: "patio-soiree-de-noel",
+    visuel: { src: "/blog/patio-noel/annonce.jpg", alt: "Affiche de la soirée de Noël du Patio" },
+  },
+];
+
+export function getArticle(slug: string) {
+  return ARTICLES.find((a) => a.slug === slug);
+}
+
+export function articlesTries() {
+  return [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** « 9 décembre 2026 » à partir de AAAA-MM-JJ, sans décalage de fuseau. */
+export function dateLongue(iso: string, avecJour = false) {
+  const [a, m, j] = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat("fr-CH", {
+    weekday: avecJour ? "long" : undefined,
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(a, m - 1, j)));
+}
+
+/** Date du jour à Genève, AAAA-MM-JJ. */
+export function aujourdhui() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(new Date());
+}

@@ -2,9 +2,12 @@ import Link from "next/link";
 import { LienLogo } from "./LienLogo";
 import { Logo } from "./Logo";
 
-const LIENS = [
+const LIENS: { href: string; label: string; large?: boolean }[] = [
   { href: "/lieux", label: "Lieux" },
-  { href: "/#comment-ca-marche", label: "Comment ça marche" },
+  { href: "/agenda", label: "Agenda" },
+  { href: "/blog", label: "Blog" },
+  // Masqué entre 1024 et 1280 px pour que le menu tienne sur une ligne.
+  { href: "/#comment-ca-marche", label: "Comment ça marche", large: true },
   { href: "/restaurants", label: "Espace restaurants" },
 ];
 
@@ -28,20 +31,20 @@ export function Header() {
 
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-9 lg:flex"
+          className="hidden items-center gap-5 lg:flex xl:gap-9"
         >
           {LIENS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-[15px] text-brun hover:text-texte-doux"
+              className={`whitespace-nowrap text-[15px] text-brun hover:text-texte-doux ${l.large ? "hidden xl:inline" : ""}`}
             >
               {l.label}
             </Link>
           ))}
           <Link
             href="/demande"
-            className="rounded-[24px] bg-white px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
+            className="whitespace-nowrap rounded-[24px] bg-white px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
           >
             Demander un devis
           </Link>

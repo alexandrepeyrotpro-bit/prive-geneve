@@ -10,6 +10,12 @@ export function Footer() {
         </Link>
         <div className="flex flex-col gap-2 text-[14px] text-etiquette sm:items-end">
           <span>Un projet Akesso</span>
+          <Link href="/agenda" className="hover:text-creme-texte">
+            Agenda
+          </Link>
+          <Link href="/blog" className="hover:text-creme-texte">
+            Blog
+          </Link>
           <Link href="/restaurants" className="hover:text-creme-texte">
             Espace restaurants
           </Link>
