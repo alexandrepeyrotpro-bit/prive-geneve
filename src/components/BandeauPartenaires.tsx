@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { PARTENAIRES } from "@/lib/partenaires";
 
 const HAUTEUR = 160;
@@ -7,7 +8,7 @@ const HAUTEUR = 160;
  * Bandeau des restaurants partenaires, sous la recherche de l'accueil :
  * logos à la craie blanche (comme le logo Tchin ! Tchin !).
  * La liste est dupliquée pour un défilement sans couture ; il s'arrête au survol
- * et ne bouge pas si l'utilisateur limite les animations.
+ * et ne bouge pas si l'utilisateur limite les animations. Chaque logo mène à la fiche du lieu.
  */
 export function BandeauPartenaires() {
   return (
@@ -26,15 +27,21 @@ export function BandeauPartenaires() {
                 aria-hidden={doublon ? true : undefined}
                 className="flex shrink-0 items-center [--h-logo:44px] lg:[--h-logo:56px]"
               >
-                <Image
-                  src={p.logo}
-                  alt={doublon ? "" : p.nom}
-                  width={p.largeur}
-                  height={HAUTEUR}
-                  unoptimized
-                  className="w-auto max-w-none opacity-90"
-                  style={{ height: hauteur }}
-                />
+                <Link
+                  href={`/lieux/${p.slug}`}
+                  tabIndex={doublon ? -1 : undefined}
+                  className="block transition-opacity hover:opacity-100 [&>img]:opacity-90 hover:[&>img]:opacity-100"
+                >
+                  <Image
+                    src={p.logo}
+                    alt={doublon ? "" : p.nom}
+                    width={p.largeur}
+                    height={HAUTEUR}
+                    unoptimized
+                    className="w-auto max-w-none opacity-90"
+                    style={{ height: hauteur }}
+                  />
+                </Link>
               </li>
             );
           })}
