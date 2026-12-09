@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
 import { BUDGETS, OCCASIONS, OCCASION_AUTRE } from "@/lib/occasions";
@@ -21,6 +21,7 @@ export function FormulaireDemande({
   lieux: { slug: string; nom: string }[];
 }) {
   const [etat, action, enCours] = useActionState(envoyerDemande, ETAT_INITIAL);
+  const [dateInconnue, setDateInconnue] = useState(false);
 
   if (etat.statut === "succes") {
     return (
@@ -41,6 +42,7 @@ export function FormulaireDemande({
   const v = { ...initial, ...etat.valeurs } as Record<string, string | undefined>;
   const e = etat.erreurs ?? {};
   const aujourdHui = new Date().toISOString().slice(0, 10);
+  const lieuxChoisis = (v.lieu ?? "").split(",").filter(Boolean);
   const invalide = (nom: string) =>
     e[nom] ? { "aria-invalid": true, "aria-describedby": `${nom}-erreur` } : {};
 
@@ -76,11 +78,32 @@ export function FormulaireDemande({
           </select>
         </Champ>
         <Champ libelle="Date" nom="date" erreur={e.date}>
-          <input id="date" name="date" type="date" min={aujourdHui} defaultValue={v.date} className={classeSaisie} {...invalide("date")} />
-          <label className="flex items-center gap-2 text-[14px] text-texte-doux">
-            <input type="checkbox" name="date_flexible" defaultChecked={v.date_flexible === "on"} className="size-4 accent-[#c9a876]" />
-            Mes dates sont flexibles
-          </label>
+          <input
+            id="date"
+            name="date"
+            type="date"
+            min={aujourdHui}
+            defaultValue={v.date}
+            disabled={dateInconnue}
+            className={`${classeSaisie} disabled:opacity-40`}
+            {...invalide("date")}
+          />
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            <label className="flex items-center gap-2 text-[14px] text-texte-doux">
+              <input
+                type="checkbox"
+                name="date_inconnue"
+                checked={dateInconnue}
+                onChange={(ev) => setDateInconnue(ev.target.checked)}
+                className="size-4 accent-[#c9a876]"
+              />
+              Je ne sais pas encore
+            </label>
+            <label className="flex items-center gap-2 text-[14px] text-texte-doux">
+              <input type="checkbox" name="date_flexible" defaultChecked={v.date_flexible === "on"} className="size-4 accent-[#c9a876]" />
+              Mes dates sont flexibles
+            </label>
+          </div>
         </Champ>
         <Champ libelle="Nombre d'invités" nom="invites" erreur={e.invites}>
           <input id="invites" name="invites" type="number" min={2} max={2000} inputMode="numeric" placeholder="40" defaultValue={v.invites} className={classeSaisie} {...invalide("invites")} />
@@ -97,16 +120,26 @@ export function FormulaireDemande({
             ))}
           </select>
         </Champ>
-        <Champ libelle="Un lieu en tête ? (facultatif)" nom="lieu" className="sm:col-span-2">
-          <select id="lieu" name="lieu" defaultValue={v.lieu ?? ""} className={classeSaisie}>
-            <option value="">Pas de préférence : proposez-moi des lieux</option>
+        <fieldset className="flex flex-col gap-2 sm:col-span-2">
+          <legend className="mb-2 text-[14px] font-semibold text-brun">
+            Des lieux en tête ? (facultatif, plusieurs choix possibles)
+          </legend>
+          <div className="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
             {lieux.map((l) => (
-              <option key={l.slug} value={l.slug}>
+              <label key={l.slug} className="flex items-center gap-2 text-[15px] text-brun">
+                <input
+                  type="checkbox"
+                  name="lieu"
+                  value={l.slug}
+                  defaultChecked={lieuxChoisis.includes(l.slug)}
+                  className="size-4 accent-[#c9a876]"
+                />
                 {l.nom}
-              </option>
+              </label>
             ))}
-          </select>
-        </Champ>
+          </div>
+          <p className="text-[13px] text-texte-doux">Sans choix, nous vous proposons des lieux adaptés.</p>
+        </fieldset>
         <Champ
           libelle="Vos envies (facultatif)"
           nom="envies"
