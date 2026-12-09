@@ -130,7 +130,7 @@ export default function Accueil() {
             Vous avez un lieu à privatiser ?
           </h2>
           <p className="max-w-[700px] text-[18px] text-creme-texte">
-            Rejoignez la sélection : shooting photo et vidéo inclus, demandes qualifiées directement
+            Rejoignez la sélection : shooting photo inclus, demandes qualifiées directement
             dans votre boîte.
           </p>
           <Link
