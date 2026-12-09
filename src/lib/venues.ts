@@ -244,6 +244,11 @@ export const VENUES: Venue[] = [
       { nom: "Menu de fête", prix: 60, detail: "Antipasti, pâtes signature, tiramisù maison" },
     ],
     occasions: ["entreprise", "anniversaire"],
+    photos: [
+      { src: "/lieux/les-trois-verres/table.jpg", alt: "Table dressée aux Trois Verres, plats et verres de vin" },
+      { src: "/lieux/les-trois-verres/oeufs-truffe.jpg", alt: "Truffe râpée sur des œufs au plat aux Trois Verres" },
+      { src: "/lieux/les-trois-verres/dessert.jpg", alt: "Moelleux au chocolat, crème et cerises aux Trois Verres" },
+    ],
     teinte: "#d2bf9f",
     fictif: true,
     partenaire: true,
