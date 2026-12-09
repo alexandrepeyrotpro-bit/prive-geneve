@@ -12,6 +12,7 @@ export type VenueEn = {
   /** Textes alternatifs des photos, dans l'ordre de `photos`. */
   photos: string[];
   couverture?: string;
+  horaires?: string;
 };
 
 export const VENUES_EN: Record<string, VenueEn> = {
@@ -126,9 +127,13 @@ export const VENUES_EN: Record<string, VenueEn> = {
     type: "Restaurant",
     accroche: "Refined Italian food and a 240-wine cellar, a stone's throw from Victoria Hall.",
     description:
-      "On rue Hornung, an Italian restaurant with stone walls and Murano glass chandeliers. Chef Daniele Piccinini cooks with seasonal produce, Angelo Ruggeri looks after the dining room, and the wine library holds more than 240 labels from Italy, France and Switzerland. Birthdays, business dinners and private parties on request.",
-    espaces: ["Whole restaurant"],
-    menus: [{ nom: "Party menu", detail: "Antipasti, signature pasta, homemade tiramisù" }],
+      "On rue Hornung, between the banking district and the theatres, a smart Italian bistro with its own wine library. Exposed stone, parquet floors, big bay windows and three Murano glass chandeliers, including a one-off piece with 2,000 hand-blown ornaments. Chef Daniele Piccinini cooks seasonal bistronomy, and the cellar lines up more than 240 wines from Italy, Switzerland and France. Seated lunch or dinner, cocktail party with or without a dance floor: the events team looks after you until the last guest leaves.",
+    espaces: ["Main dining room", "Bar", "Terrace, open all year round"],
+    menus: [
+      { nom: "Cocktail party", detail: "From 20 people: hot and cold bites, savoury and sweet, plus a selection of drinks" },
+      { nom: "Sit-down meal", detail: "From 16 people: 3, 4 or 5-course or bespoke menu, birthday cake and drinks" },
+    ],
+    horaires: "Monday to Wednesday 8 am to midnight, Thursday until 1 am, Friday and Saturday until 2 am",
     photos: [
       "Les Trois Verres' dining room, chandelier, stone walls and a large logo fresco",
       "Table set at Les Trois Verres, dishes and glasses of wine",
@@ -187,7 +192,7 @@ export const VENUES_EN: Record<string, VenueEn> = {
     type: "Restaurant",
     accroche: "Restaurant, pizzeria, bar and coffee shop: six spaces to book.",
     description:
-      "On route de Saint-Julien, a big, bright venue bringing together a restaurant, pizzeria, bar, counter and coffee shop, with two terraces. Six spaces can be booked from 20 people, with a dedicated events team, from team lunches to seated dinners and dance parties.",
+      "On route de Saint-Julien, a big, bright venue bringing together a restaurant, pizzeria, bar, healthy counter and coffee shop, with two terraces. 390 m² indoors, 350 m² outside, up to 550 guests. The six spaces can be booked together or separately, from 20 people: a private lounge for a meeting, a terrace for a walking buffet, the bar and its lounge corner for drinks, the main room for a seated dinner or a cocktail party with a dance floor. An events team handles everything, from set design to entertainment.",
     espaces: [
       "Restaurant dining room (130 m²)",
       "Large terrace (260 m²)",
@@ -197,9 +202,10 @@ export const VENUES_EN: Record<string, VenueEn> = {
       "Coffee shop (80 m²)",
     ],
     menus: [
-      { nom: "Cocktail dinner", detail: "From 20 people: bites, sharing plates, live cooking" },
-      { nom: "Seated dinner", detail: "From 13 people: 3, 4 or 5-course menu and birthday cake" },
+      { nom: "Cocktail party", detail: "From 20 people: savoury and sweet bites, sharing plates and drinks" },
+      { nom: "Sit-down meal", detail: "From 15 people: 3, 4 or 5-course or bespoke menu, with drinks" },
     ],
+    horaires: "Every day from 8 am to midnight, hours can be adjusted on request",
     photos: [
       "Fresha's big, bright dining room, set tables and bay windows",
       "Fresha's dining room, blue banquettes and a bonsai by the bay windows",
