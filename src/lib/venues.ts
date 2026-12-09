@@ -6,7 +6,7 @@
  * à remplacer par les informations validées avec chaque lieu.
  * Les chiffres de L'Odéon, MÙ, Alma et La Chaumière reprennent ceux
  * de la maquette Figma ; ceux du Patio et des Trois Verres sont inventés.
- * Ciro Trattoria, Ciro Pizzeria, Le Boléro, Fresha, Silex, Café Cuba et le Kiosque des Bastions
+ * Ciro Trattoria, Ciro Pizzeria, Le Boléro, Fresha, Silex, Café Cuba (retiré le 9 déc. à la demande d'Alexandre, voir l'historique git) et le Kiosque des Bastions
  * ont été ajoutés le 8 déc. 2026 (capacités des deux Ciro données par Alexandre le 9 déc.) (clients Akesso) : descriptions, capacités et cuisines inventées.
  * 9 déc. 2026 : Alma, Fresha et Les Trois Verres sont partenaires confirmés ; adresse, cuisine et
  * description viennent de leurs sites. Fresha : espaces et menus réels (fresha-restaurant.ch/evenements-prives).
@@ -397,27 +397,6 @@ export const VENUES: Venue[] = [
       { src: "/lieux/silex/couteau.jpg", alt: "Couteau sur la planche gravée au nom de Silex" },
     ],
     teinte: "#c8b190",
-    fictif: true,
-  },
-  {
-    slug: "cafe-cuba",
-    nom: "Café Cuba",
-    type: "Bar",
-    cuisine: "latino",
-    quartier: "Genève",
-    capaciteMax: 70,
-    prixDes: 50,
-    accroche: "Rhum, musique et soirées latines.",
-    description:
-      "Une ambiance festive pour les EVJF, EVG et anniversaires qui finissent en dansant.",
-    espaces: [
-      { nom: "Bar entier", assis: 40, debout: 90 },
-    ],
-    menus: [
-      { nom: "Soirée latina", prix: 50, detail: "Tapas, cocktails, musique" },
-    ],
-    occasions: ["entreprise", "anniversaire", "evjf-evg"],
-    teinte: "#d9c09c",
     fictif: true,
   },
   {

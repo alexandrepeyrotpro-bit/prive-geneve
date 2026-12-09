@@ -26,6 +26,5 @@ export const PARTENAIRES: Partenaire[] = [
   { nom: "Les Trois Verres", logo: "/partenaires/trois-verres.png", slug: "les-trois-verres", largeur: 399 },
   { nom: "Le Boléro", logo: "/partenaires/bolero.png", slug: "le-bolero", largeur: 334 },
   { nom: "Silex", logo: "/partenaires/silex.png", slug: "silex", largeur: 278 },
-  { nom: "Café Cuba", logo: "/partenaires/cafe-cuba.png", slug: "cafe-cuba", largeur: 160, echelle: 1.25 },
   { nom: "Kiosque des Bastions", logo: "/partenaires/kiosque-des-bastions.png", slug: "kiosque-des-bastions", largeur: 471 },
 ];
