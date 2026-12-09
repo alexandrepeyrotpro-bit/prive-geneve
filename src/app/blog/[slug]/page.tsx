@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARTICLES, dateLongue, getArticle } from "@/lib/blog";
 import { getVenue } from "@/lib/venues";
+import { EtiquetteNouveau } from "@/components/Nouveau";
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
@@ -47,7 +48,8 @@ export default async function PageArticle({
         </nav>
 
         <header className="flex flex-col gap-4">
-          <span className="text-[14px] text-etiquette">
+          <span className="flex items-center gap-2 text-[14px] text-etiquette">
+            <EtiquetteNouveau date={article.date} />
             {venue?.nom} · <time dateTime={article.date}>{dateLongue(article.date)}</time>
           </span>
           <h1 className="text-[36px] font-bold text-brun sm:text-[48px]">{article.titre}</h1>
