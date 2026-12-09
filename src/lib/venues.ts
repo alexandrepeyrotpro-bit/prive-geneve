@@ -219,6 +219,9 @@ export const VENUES: Venue[] = [
     photos: [
       { src: "/lieux/le-patio/salle-2.jpg", alt: "Le bar et la salle du Patio, fauteuils verts et suspensions" },
       { src: "/lieux/le-patio/salle.jpg", alt: "La salle du Patio dressée, murs de pierre et lustre en verre" },
+      { src: "/lieux/le-patio/plat-1.jpg", alt: "Sauce versée à table sur une volaille rôtie au Patio" },
+      { src: "/lieux/le-patio/plat-2.jpg", alt: "Écrevisses et légumes nappés de sauce au Patio" },
+      { src: "/lieux/le-patio/plat-3.jpg", alt: "Assiette à la truffe et émulsion au Patio" },
     ],
     fictif: true,
   },
