@@ -46,14 +46,22 @@ export function ChampPiege() {
   );
 }
 
-export function BoutonEnvoi({ enCours, children }: { enCours: boolean; children: ReactNode }) {
+export function BoutonEnvoi({
+  enCours,
+  children,
+  texteEnCours = "Envoi en cours…",
+}: {
+  enCours: boolean;
+  children: ReactNode;
+  texteEnCours?: string;
+}) {
   return (
     <button
       type="submit"
       disabled={enCours}
       className="rounded-[32px] bg-white px-8 py-4 text-[16px] font-semibold text-brun transition-colors hover:bg-sable bouton-pop disabled:opacity-60"
     >
-      {enCours ? "Envoi en cours…" : children}
+      {enCours ? texteEnCours : children}
     </button>
   );
 }

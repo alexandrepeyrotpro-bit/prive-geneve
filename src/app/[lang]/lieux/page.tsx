@@ -3,24 +3,33 @@ import { VenueCard } from "@/components/VenueCard";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CUISINES, VENUES, estALaUne, libelleCuisine, lieuxALaUneDabord } from "@/lib/venues";
+import { getLangue } from "@/lib/langue";
+import { alternates, lien, tr, type Langue } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Lieux à privatiser à Genève",
-  description:
-    "Restaurants, brasseries et bars à privatiser à Genève pour vos événements privés.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const langue = await getLangue();
+  return {
+    title: tr(langue, "Lieux à privatiser à Genève", "Venues to book for private events in Geneva"),
+    description: tr(
+      langue,
+      "Restaurants, brasseries et bars à privatiser à Genève pour vos événements privés.",
+      "Restaurants, brasseries and bars in Geneva you can book for your private events.",
+    ),
+    alternates: alternates(langue, "/lieux"),
+  };
+}
 
 const pastille =
   "rounded-full border-2 border-brun px-4 py-2 text-[14px] font-semibold transition-colors";
 const pastilleActive = `${pastille} bg-brun text-white`;
 const pastilleInactive = `${pastille} bg-white text-brun hover:bg-sable`;
 
-function Grille({ lieux }: { lieux: typeof VENUES }) {
+function Grille({ lieux, langue }: { lieux: typeof VENUES; langue: Langue }) {
   return (
     <ul className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
       {lieuxALaUneDabord(lieux).map((v) => (
         <li key={v.slug}>
-          <VenueCard venue={v} coeur={estALaUne(v)} />
+          <VenueCard venue={v} coeur={estALaUne(v)} langue={langue} />
         </li>
       ))}
     </ul>
@@ -29,7 +38,9 @@ function Grille({ lieux }: { lieux: typeof VENUES }) {
 
 async function LieuxFiltres({
   searchParams,
-}: Pick<PageProps<"/lieux">, "searchParams">) {
+  langue,
+}: Pick<PageProps<"/[lang]/lieux">, "searchParams"> & { langue: Langue }) {
+  const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
   const { cuisine: brut } = await searchParams;
   const cuisine =
     typeof brut === "string" && libelleCuisine(brut) ? brut : undefined;
@@ -42,64 +53,67 @@ async function LieuxFiltres({
   return (
     <>
       <nav
-        aria-label="Filtrer par type de cuisine"
+        aria-label={t("Filtrer par type de cuisine", "Filter by type of cuisine")}
         className="flex flex-col gap-3"
       >
         <span className="text-[13px] font-semibold text-etiquette">
-          Type de cuisine
+          {t("Type de cuisine", "Type of cuisine")}
         </span>
         <ul className="flex flex-wrap gap-2">
           <li>
             <Link
-              href="/lieux"
+              href={lien(langue, "/lieux")}
               scroll={false}
               aria-current={cuisine ? undefined : "page"}
               className={cuisine ? pastilleInactive : pastilleActive}
             >
-              Toutes
+              {t("Toutes", "All")}
             </Link>
           </li>
           {cuisines.map((c) => (
             <li key={c.slug}>
               <Link
-                href={`/lieux?cuisine=${c.slug}`}
+                href={lien(langue, `/lieux?cuisine=${c.slug}`)}
                 scroll={false}
                 aria-current={cuisine === c.slug ? "page" : undefined}
                 className={
                   cuisine === c.slug ? pastilleActive : pastilleInactive
                 }
               >
-                {c.label}
+                {langue === "en" ? c.en : c.label}
               </Link>
             </li>
           ))}
         </ul>
         <p className="text-[13px] text-texte-doux" aria-live="polite">
-          {lieux.length} lieu{lieux.length > 1 ? "x" : ""}
-          {cuisine
-            ? ` · cuisine ${libelleCuisine(cuisine)?.toLowerCase()}`
-            : ""}
+          {langue === "en"
+            ? `${lieux.length} venue${lieux.length > 1 ? "s" : ""}${cuisine ? ` · ${libelleCuisine(cuisine, "en")}` : ""}`
+            : `${lieux.length} lieu${lieux.length > 1 ? "x" : ""}${cuisine ? ` · cuisine ${libelleCuisine(cuisine)?.toLowerCase()}` : ""}`}
         </p>
       </nav>
 
-      <Grille lieux={lieux} />
+      <Grille lieux={lieux} langue={langue} />
     </>
   );
 }
 
-export default function PageLieux({ searchParams }: PageProps<"/lieux">) {
+export default async function PageLieux({ searchParams }: PageProps<"/[lang]/lieux">) {
+  const langue = await getLangue();
   return (
     <section className="bg-white">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-16 sm:px-8 lg:px-[120px] lg:py-20">
         <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">
-          Les lieux
+          {tr(langue, "Les lieux", "The venues")}
         </h1>
         <p className="max-w-[800px] text-[17px] text-texte-doux">
-          On les a testés, photographiés, et parfois on y est restés un peu
-          trop tard.
+          {tr(
+            langue,
+            "On les a testés, photographiés, et parfois on y est restés un peu trop tard.",
+            "We've tried them, photographed them, and sometimes stayed a little too late.",
+          )}
         </p>
-        <Suspense fallback={<Grille lieux={VENUES} />}>
-          <LieuxFiltres searchParams={searchParams} />
+        <Suspense fallback={<Grille lieux={VENUES} langue={langue} />}>
+          <LieuxFiltres searchParams={searchParams} langue={langue} />
         </Suspense>
       </div>
     </section>

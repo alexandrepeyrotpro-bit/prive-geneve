@@ -6,19 +6,35 @@ import { BarreRecherche } from "@/components/BarreRecherche";
 import { VenueCard } from "@/components/VenueCard";
 import { FormulaireDemande } from "@/components/FormulaireDemande";
 import { VENUES, VENUES_A_LA_UNE } from "@/lib/venues";
+import type { Metadata } from "next";
+import { getLangue } from "@/lib/langue";
+import { alternates, lien, tr } from "@/lib/i18n";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { alternates: alternates(await getLangue(), "/") };
+}
 
 const LIEUX = VENUES.map((v) => ({ slug: v.slug, nom: v.nom }));
 
 const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 const titreSection = "text-[36px] text-brun sm:text-[52px]";
 
-const ETAPES = [
-  { n: "1", titre: "Racontez-nous la fête", texte: "Occasion, date, nombre d'invités, budget." },
-  { n: "2", titre: "Les lieux se battent pour vous (gentiment)", texte: "Les lieux disponibles vous répondent directement." },
-  { n: "3", titre: "Trinquez, on s'occupe du reste", texte: "Vous choisissez, vous levez votre verre." },
-];
+const ETAPES = {
+  fr: [
+    { n: "1", titre: "Racontez-nous la fête", texte: "Occasion, date, nombre d'invités, budget." },
+    { n: "2", titre: "Les lieux se battent pour vous (gentiment)", texte: "Les lieux disponibles vous répondent directement." },
+    { n: "3", titre: "Trinquez, on s'occupe du reste", texte: "Vous choisissez, vous levez votre verre." },
+  ],
+  en: [
+    { n: "1", titre: "Tell us about the party", texte: "Occasion, date, number of guests, budget." },
+    { n: "2", titre: "Venues compete for you (nicely)", texte: "Available venues reply to you directly." },
+    { n: "3", titre: "Cheers, we'll handle the rest", texte: "You pick one, you raise your glass." },
+  ],
+};
 
-export default function Accueil() {
+export default async function Accueil() {
+  const langue = await getLangue();
+  const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
   const {
     props: { srcSet: srcSetLarge },
   } = getImageProps({ src: "/video/banniere-large-poster.jpg", alt: "", fill: true, sizes: "100vw" });
@@ -59,10 +75,13 @@ export default function Accueil() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-moyen/75 to-brun-nuit/40" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[140px]`}>
           <h1 className="max-w-[900px] text-[52px] titre-hero text-white sm:text-[72px] lg:text-[104px]">
-            Privatisez votre restaurant et bar à Genève.
+            {t("Privatisez votre restaurant et bar à Genève.", "Book a restaurant or bar all to yourselves in Geneva.")}
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
-            Pot de départ, 40 ans de Julie ou EVJF qui promet : trouvez le lieu en 2 minutes.
+            {t(
+              "Pot de départ, 40 ans de Julie ou EVJF qui promet : trouvez le lieu en 2 minutes.",
+              "Leaving drinks, Julie's 40th or a hen party with big plans: find the venue in 2 minutes.",
+            )}
           </p>
           <BarreRecherche />
           <BandeauPartenaires />
@@ -73,20 +92,23 @@ export default function Accueil() {
       <section id="lieux" className="scroll-mt-20 bg-creme">
         <div className={`${conteneur} flex flex-col gap-8 py-20`}>
           <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className={titreSection}>Lieux à la une</h2>
-            <Link href="/lieux" className="text-[15px] font-semibold text-brun underline-offset-4 hover:underline">
-              Voir tous les lieux
+            <h2 className={titreSection}>{t("Lieux à la une", "Featured venues")}</h2>
+            <Link href={lien(langue, "/lieux")} className="text-[15px] font-semibold text-brun underline-offset-4 hover:underline">
+              {t("Voir tous les lieux", "See all venues")}
             </Link>
           </div>
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {VENUES_A_LA_UNE.map((v) => (
               <li key={v.slug}>
-                <VenueCard venue={v} />
+                <VenueCard venue={v} langue={langue} />
               </li>
             ))}
           </ul>
           <p className="text-[12px] text-etiquette">
-            Lieux pressentis, présentés à titre d&apos;exemple : informations non contractuelles.
+            {t(
+              "Lieux pressentis, présentés à titre d'exemple : informations non contractuelles.",
+              "Prospective venues, shown as examples: details are not binding.",
+            )}
           </p>
         </div>
       </section>
@@ -94,12 +116,15 @@ export default function Accueil() {
       {/* Formulaire de demande, directement sur l'accueil */}
       <section id="formulaire" className="scroll-mt-20 bg-white">
         <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 px-4 py-20 sm:px-8">
-          <h2 className={titreSection}>Décrivez votre événement</h2>
+          <h2 className={titreSection}>{t("Décrivez votre événement", "Tell us about your event")}</h2>
           <p className="max-w-[640px] text-[17px] text-texte-doux">
-            Deux minutes suffisent. Les lieux disponibles vous répondent avec une offre.
+            {t(
+              "Deux minutes suffisent. Les lieux disponibles vous répondent avec une offre.",
+              "Two minutes is all it takes. Available venues reply with an offer.",
+            )}
           </p>
           <Suspense fallback={<div className="h-[900px] rounded-[24px] bg-creme" />}>
-            <FormulaireDemande initial={{ source: "accueil-formulaire" }} lieux={LIEUX} />
+            <FormulaireDemande initial={{ source: "accueil-formulaire" }} lieux={LIEUX} langue={langue} />
           </Suspense>
         </div>
       </section>
@@ -107,9 +132,9 @@ export default function Accueil() {
       {/* Comment ça marche */}
       <section id="comment-ca-marche" className="scroll-mt-20 bg-creme">
         <div className={`${conteneur} flex flex-col gap-8 py-20`}>
-          <h2 className={titreSection}>Comment ça marche</h2>
+          <h2 className={titreSection}>{t("Comment ça marche", "How it works")}</h2>
           <ol className="grid grid-cols-1 gap-10 md:grid-cols-3">
-            {ETAPES.map((e) => (
+            {ETAPES[langue].map((e) => (
               <li key={e.n} className="flex max-w-[370px] flex-col gap-3">
                 <span className="cadre-pop flex size-16 -rotate-6 items-center justify-center rounded-full bg-white font-logo text-[36px] text-brun">
                   {e.n}
@@ -126,17 +151,19 @@ export default function Accueil() {
       <section className="bg-brun">
         <div className={`${conteneur} flex flex-col items-center gap-8 py-[100px] text-center`}>
           <h2 className="text-[40px] text-white sm:text-[64px]">
-            Votre salle s&apos;ennuie le mardi soir ?
+            {t("Votre salle s'ennuie le mardi soir ?", "Is your dining room bored on Tuesday nights?")}
           </h2>
           <p className="max-w-[700px] text-[18px] text-creme-texte">
-            Rejoignez la sélection : shooting photo inclus, demandes qualifiées directement
-            dans votre boîte.
+            {t(
+              "Rejoignez la sélection : shooting photo inclus, demandes qualifiées directement dans votre boîte.",
+              "Join the selection: photo shoot included, qualified requests straight to your inbox.",
+            )}
           </p>
           <Link
-            href="/restaurants"
+            href={lien(langue, "/restaurants")}
             className="rounded-[32px] bg-white px-8 py-4 text-[16px] font-semibold text-brun bouton-pop-sombre"
           >
-            Devenir partenaire
+            {t("Devenir partenaire", "Become a partner")}
           </Link>
         </div>
       </section>

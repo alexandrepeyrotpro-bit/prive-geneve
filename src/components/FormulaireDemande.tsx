@@ -4,7 +4,8 @@ import { useActionState, useState } from "react";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
-import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
+import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, libelle } from "@/lib/occasions";
+import { lien, tr, type Langue } from "@/lib/i18n";
 import { BoutonEnvoi, Champ, ChampPiege, classeSaisie } from "./champs";
 import { MARQUE } from "@/lib/marque";
 
@@ -17,26 +18,30 @@ const ETAT_INITIAL: EtatFormulaire = { statut: "initial" };
 export function FormulaireDemande({
   initial,
   lieux,
+  langue = "fr",
 }: {
   initial: ValeursDemande;
+  langue?: Langue;
   /** Noms des lieux, pour afficher le lieu fixé quand on vient d'une fiche. */
   lieux?: { slug: string; nom: string }[];
 }) {
   const [etat, action, enCours] = useActionState(envoyerDemande, ETAT_INITIAL);
   const [dateInconnue, setDateInconnue] = useState(false);
+  const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
 
   if (etat.statut === "succes") {
     return (
       <div className="flex flex-col items-start gap-4 rounded-[24px] bg-white p-8 shadow-sm">
         <span className="text-[48px] font-bold text-or">✓</span>
-        <h2 className="text-[26px] font-bold text-brun">C&apos;est parti !</h2>
+        <h2 className="text-[26px] font-bold text-brun">{t("C'est parti !", "Here we go!")}</h2>
         <p className="max-w-[560px] text-[16px] text-texte-doux">
-          Les lieux sont en train de dresser la table (dans leur tête, pour l&apos;instant). Nous
-          transmettons votre demande à ceux qui correspondent à votre événement, et vous recevez leurs
-          offres par e-mail ou par téléphone.
+          {t(
+            "Les lieux sont en train de dresser la table (dans leur tête, pour l'instant). Nous transmettons votre demande à ceux qui correspondent à votre événement, et vous recevez leurs offres par e-mail ou par téléphone.",
+            "The venues are already setting the table (in their heads, for now). We pass your request on to the ones that fit your event, and their offers reach you by email or phone.",
+          )}
         </p>
-        <Link href="/lieux" className="text-[15px] font-semibold text-brun underline underline-offset-4">
-          Découvrir les lieux en attendant
+        <Link href={lien(langue, "/lieux")} className="text-[15px] font-semibold text-brun underline underline-offset-4">
+          {t("Découvrir les lieux en attendant", "Browse the venues while you wait")}
         </Link>
       </div>
     );
@@ -64,6 +69,7 @@ export function FormulaireDemande({
     >
       <ChampPiege />
       <input type="hidden" name="source" value={v.source ?? "page-demande"} />
+      <input type="hidden" name="langue" value={langue} />
 
       {etat.message ? (
         <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-900">
@@ -72,21 +78,21 @@ export function FormulaireDemande({
       ) : null}
 
       <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <legend className="mb-5 text-[20px] font-bold text-brun">Votre événement</legend>
-        <Champ libelle="Occasion" nom="occasion" erreur={e.occasion}>
+        <legend className="mb-5 text-[20px] font-bold text-brun">{t("Votre événement", "Your event")}</legend>
+        <Champ libelle={t("Occasion", "Occasion")} nom="occasion" erreur={e.occasion}>
           <select id="occasion" name="occasion" defaultValue={v.occasion ?? ""} className={classeSaisie} {...invalide("occasion")}>
             <option value="" disabled>
-              Choisir…
+              {t("Choisir…", "Choose…")}
             </option>
             {OCCASIONS.map((o) => (
               <option key={o.slug} value={o.slug}>
-                {o.label}
+                {libelle(o, langue)}
               </option>
             ))}
-            <option value={OCCASION_AUTRE.slug}>{OCCASION_AUTRE.label}</option>
+            <option value={OCCASION_AUTRE.slug}>{libelle(OCCASION_AUTRE, langue)}</option>
           </select>
         </Champ>
-        <Champ libelle="Date" nom="date" erreur={e.date}>
+        <Champ libelle={t("Date", "Date")} nom="date" erreur={e.date}>
           <input
             id="date"
             name="date"
@@ -106,25 +112,25 @@ export function FormulaireDemande({
                 onChange={(ev) => setDateInconnue(ev.target.checked)}
                 className="size-4 accent-[#c9a876]"
               />
-              Je ne sais pas encore
+              {t("Je ne sais pas encore", "Not sure yet")}
             </label>
             <label className="flex items-center gap-2 text-[14px] text-texte-doux">
               <input type="checkbox" name="date_flexible" defaultChecked={v.date_flexible === "on"} className="size-4 accent-[#c9a876]" />
-              Mes dates sont flexibles
+              {t("Mes dates sont flexibles", "My dates are flexible")}
             </label>
           </div>
         </Champ>
-        <Champ libelle="Nombre d'invités" nom="invites" erreur={e.invites}>
+        <Champ libelle={t("Nombre d'invités", "Number of guests")} nom="invites" erreur={e.invites}>
           <input id="invites" name="invites" type="number" min={2} max={2000} inputMode="numeric" placeholder="40" defaultValue={v.invites} className={classeSaisie} {...invalide("invites")} />
         </Champ>
-        <Champ libelle="Budget par personne" nom="budget" erreur={e.budget}>
+        <Champ libelle={t("Budget par personne", "Budget per person")} nom="budget" erreur={e.budget}>
           <select id="budget" name="budget" defaultValue={v.budget ?? ""} className={classeSaisie} {...invalide("budget")}>
             <option value="" disabled>
-              Choisir…
+              {t("Choisir…", "Choose…")}
             </option>
             {BUDGETS.map((b) => (
               <option key={b.value} value={b.value}>
-                {b.label}
+                {libelle(b, langue)}
               </option>
             ))}
           </select>
@@ -135,54 +141,60 @@ export function FormulaireDemande({
         ))}
         {lieuFixe ? (
           <div className="flex flex-col gap-1 sm:col-span-2">
-            <span className="text-[14px] font-semibold text-brun">Lieu</span>
+            <span className="text-[14px] font-semibold text-brun">{t("Lieu", "Venue")}</span>
             <p className="rounded-xl bg-creme px-4 py-3 text-[16px] font-semibold text-brun">{nomsLieux.join(", ")}</p>
           </div>
         ) : null}
         {lieuFixe ? null : (
         <ChoixMultiples
-            legende="Type de cuisine (facultatif, plusieurs choix possibles)"
+            legende={t("Type de cuisine (facultatif, plusieurs choix possibles)", "Type of cuisine (optional, pick as many as you like)")}
             nom="cuisines"
             options={CUISINES_DEMANDE}
+            langue={langue}
             choisis={cuisinesChoisies}
           />
         )}
         <ChoixMultiples
-          legende="Animations et services (facultatif, plusieurs choix possibles)"
+          legende={t("Animations et services (facultatif, plusieurs choix possibles)", "Entertainment and extras (optional, pick as many as you like)")}
           nom="animations"
           options={ANIMATIONS}
+          langue={langue}
           choisis={animationsChoisies}
         />
         {lieuFixe ? null : (
         <ChoixMultiples
-            legende="Type d'établissement (facultatif, plusieurs choix possibles)"
+            legende={t("Type d'établissement (facultatif, plusieurs choix possibles)", "Type of venue (optional, pick as many as you like)")}
             nom="types_etablissement"
             options={TYPES_ETABLISSEMENT}
+            langue={langue}
             choisis={typesChoisis}
           />
         )}
         <Champ
-          libelle="Votre événement en quelques mots (facultatif)"
+          libelle={t("Votre événement en quelques mots (facultatif)", "Your event in a few words (optional)")}
           nom="envies"
-          aide="Racontez-nous la fête : l'ambiance rêvée, le menu, la playlist, le dress code, les surprises…"
+          aide={t(
+            "Racontez-nous la fête : l'ambiance rêvée, le menu, la playlist, le dress code, les surprises…",
+            "Tell us about the party: the dream vibe, the menu, the playlist, the dress code, the surprises…",
+          )}
           className="sm:col-span-2"
         >
-          <textarea id="envies" name="envies" rows={4} maxLength={2000} defaultValue={v.envies} placeholder="Ex. : les 40 ans de Julie, apéro qui s'éternise, DJ à partir de 22 h et gâteau surprise au dessert." className={classeSaisie} />
+          <textarea id="envies" name="envies" rows={4} maxLength={2000} defaultValue={v.envies} placeholder={t("Ex. : les 40 ans de Julie, apéro qui s'éternise, DJ à partir de 22 h et gâteau surprise au dessert.", "E.g. Julie's 40th, drinks that go on forever, a DJ from 10 pm and a surprise cake for dessert.")} className={classeSaisie} />
         </Champ>
       </fieldset>
 
       <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <legend className="mb-5 text-[20px] font-bold text-brun">Vos coordonnées</legend>
-        <Champ libelle="Prénom" nom="prenom" erreur={e.prenom}>
+        <legend className="mb-5 text-[20px] font-bold text-brun">{t("Vos coordonnées", "Your details")}</legend>
+        <Champ libelle={t("Prénom", "First name")} nom="prenom" erreur={e.prenom}>
           <input id="prenom" name="prenom" autoComplete="given-name" defaultValue={v.prenom} className={classeSaisie} {...invalide("prenom")} />
         </Champ>
-        <Champ libelle="Nom" nom="nom" erreur={e.nom}>
+        <Champ libelle={t("Nom", "Last name")} nom="nom" erreur={e.nom}>
           <input id="nom" name="nom" autoComplete="family-name" defaultValue={v.nom} className={classeSaisie} {...invalide("nom")} />
         </Champ>
-        <Champ libelle="E-mail" nom="email" erreur={e.email}>
+        <Champ libelle={t("E-mail", "Email")} nom="email" erreur={e.email}>
           <input id="email" name="email" type="email" autoComplete="email" defaultValue={v.email} className={classeSaisie} {...invalide("email")} />
         </Champ>
-        <Champ libelle="Téléphone" nom="telephone" erreur={e.telephone}>
+        <Champ libelle={t("Téléphone", "Phone")} nom="telephone" erreur={e.telephone}>
           <input id="telephone" name="telephone" type="tel" autoComplete="tel" placeholder="+41 79 000 00 00" defaultValue={v.telephone} className={classeSaisie} {...invalide("telephone")} />
         </Champ>
       </fieldset>
@@ -190,15 +202,21 @@ export function FormulaireDemande({
       <div className="flex flex-col gap-2">
         <label className="flex items-start gap-3 text-[14px] text-texte-doux">
           <input type="checkbox" name="consentement" defaultChecked={v.consentement === "on"} className="mt-0.5 size-4 shrink-0 accent-[#c9a876]" />
-          J&apos;accepte que {MARQUE} transmette ma demande et mes coordonnées aux lieux
-          sélectionnés pour qu&apos;ils me fassent une offre.
+          {t(
+            `J'accepte que ${MARQUE} transmette ma demande et mes coordonnées aux lieux sélectionnés pour qu'ils me fassent une offre.`,
+            `I agree that ${MARQUE} may pass my request and contact details on to the selected venues so they can send me an offer.`,
+          )}
         </label>
         {e.consentement ? <p className="text-[13px] text-red-800">{e.consentement}</p> : null}
       </div>
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
-        <BoutonEnvoi enCours={enCours}>Envoyer, et que la fête commence !</BoutonEnvoi>
-        <p className="text-[13px] text-texte-doux">Gratuit, sans engagement et sans mal de crâne.</p>
+        <BoutonEnvoi enCours={enCours} texteEnCours={t("Envoi en cours…", "Sending…")}>
+          {t("Envoyer, et que la fête commence !", "Send it, and let the party begin!")}
+        </BoutonEnvoi>
+        <p className="text-[13px] text-texte-doux">
+          {t("Gratuit, sans engagement et sans mal de crâne.", "Free, no strings attached and no hangover.")}
+        </p>
       </div>
     </form>
   );
@@ -209,11 +227,13 @@ function ChoixMultiples({
   nom,
   options,
   choisis,
+  langue,
 }: {
   legende: string;
   nom: string;
-  options: { value: string; label: string }[];
+  options: { value: string; label: string; en: string }[];
   choisis: string[];
+  langue: Langue;
 }) {
   return (
     <fieldset className="flex flex-col gap-2 sm:col-span-2">
@@ -225,7 +245,7 @@ function ChoixMultiples({
             className="cursor-pointer rounded-full border border-brun/20 px-4 py-2 text-[14px] text-brun transition-colors has-[:checked]:border-brun has-[:checked]:bg-brun has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-or"
           >
             <input type="checkbox" name={nom} value={o.value} defaultChecked={choisis.includes(o.value)} className="sr-only" />
-            {o.label}
+            {libelle(o, langue)}
           </label>
         ))}
       </div>

@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Galerie } from "@/components/Galerie";
 import { occasionLabel } from "@/lib/occasions";
-import { AFFICHER_CAPACITES, getVenue, VENUES } from "@/lib/venues";
+import { AFFICHER_CAPACITES, getVenue, localiser, VENUES } from "@/lib/venues";
+import { getLangue } from "@/lib/langue";
+import { alternates, lien, tr } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return VENUES.map((v) => ({ slug: v.slug }));
@@ -11,13 +13,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/lieux/[slug]">): Promise<Metadata> {
+}: PageProps<"/[lang]/lieux/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const venue = getVenue(slug);
-  if (!venue) return {};
+  const langue = await getLangue();
+  const brut = getVenue(slug);
+  if (!brut) return {};
+  const venue = localiser(brut, langue);
   return {
-    title: `Privatiser ${venue.nom}`,
-    description: `${venue.accroche} Offre sur demande.`,
+    title: tr(langue, `Privatiser ${venue.nom}`, `Book ${venue.nom} for a private event`),
+    description: tr(langue, `${venue.accroche} Offre sur demande.`, `${venue.accroche} Offer on request.`),
+    alternates: alternates(langue, `/lieux/${venue.slug}`),
     // Contenu d'exemple : on ne l'expose pas aux moteurs de recherche.
     robots: venue.fictif ? { index: false, follow: true } : undefined,
     openGraph: venue.photos?.[0]
@@ -28,24 +33,27 @@ export async function generateMetadata({
 
 export default async function FicheLieu({
   params,
-}: PageProps<"/lieux/[slug]">) {
+}: PageProps<"/[lang]/lieux/[slug]">) {
   const { slug } = await params;
-  const venue = getVenue(slug);
-  if (!venue) notFound();
+  const langue = await getLangue();
+  const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
+  const brut = getVenue(slug);
+  if (!brut) notFound();
+  const venue = localiser(brut, langue);
 
-  const lienDemande = `/demande?lieu=${venue.slug}&source=fiche-${venue.slug}`;
+  const lienDemande = lien(langue, `/demande?lieu=${venue.slug}&source=fiche-${venue.slug}`);
 
   return (
     <article className="bg-white">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 py-12 sm:px-8 lg:px-[120px] lg:py-16">
         <nav className="text-[14px] text-texte-doux">
-          <Link href="/lieux" className="hover:text-brun">
-            Lieux
+          <Link href={lien(langue, "/lieux")} className="hover:text-brun">
+            {t("Lieux", "Venues")}
           </Link>{" "}
           / <span className="text-brun">{venue.nom}</span>
         </nav>
 
-        <Galerie venue={venue} />
+        <Galerie venue={venue} langue={langue} />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_380px]">
           <div className="flex flex-col gap-10">
@@ -65,7 +73,7 @@ export default async function FicheLieu({
                     key={o}
                     className="rounded-full bg-sable px-3 py-1 text-[13px] text-brun"
                   >
-                    {occasionLabel(o)}
+                    {occasionLabel(o, langue)}
                   </li>
                 ))}
               </ul>
@@ -73,7 +81,7 @@ export default async function FicheLieu({
 
             <section className="flex flex-col gap-4">
               <h2 className="text-[24px] font-bold text-brun">
-                Espaces privatisables
+                {t("Espaces privatisables", "Spaces you can book")}
               </h2>
               <ul className="divide-y divide-brun/10 rounded-[16px] bg-creme">
                 {venue.espaces.map((e) => (
@@ -84,8 +92,8 @@ export default async function FicheLieu({
                     <span className="font-semibold text-brun">{e.nom}</span>
                     {AFFICHER_CAPACITES ? (
                       <span className="text-[14px] text-texte-doux">
-                        {e.assis ? `${e.assis} assis · ` : ""}
-                        {e.debout} debout
+                        {e.assis ? `${e.assis} ${t("assis", "seated")} · ` : ""}
+                        {e.debout} {t("debout", "standing")}
                       </span>
                     ) : null}
                   </li>
@@ -96,7 +104,7 @@ export default async function FicheLieu({
             {venue.menus.length > 0 ? (
               <section className="flex flex-col gap-4">
                 <h2 className="text-[24px] font-bold text-brun">
-                  Exemples de menus
+                  {t("Exemples de menus", "Sample menus")}
                 </h2>
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {venue.menus.map((m) => (
@@ -115,31 +123,34 @@ export default async function FicheLieu({
             ) : null}
 
             <section className="flex flex-col gap-2">
-              <h2 className="text-[24px] font-bold text-brun">Avis</h2>
+              <h2 className="text-[24px] font-bold text-brun">{t("Avis", "Reviews")}</h2>
               <p className="text-[15px] text-texte-doux">
-                Les avis des premiers événements apparaîtront ici.
+                {t("Les avis des premiers événements apparaîtront ici.", "Reviews from the first events will appear here.")}
               </p>
             </section>
           </div>
 
           <aside className="h-fit rounded-[24px] bg-brun p-7 text-white lg:sticky lg:top-28">
             <p className="text-[13px] font-semibold text-or">
-              Privatiser {venue.nom}
+              {t(`Privatiser ${venue.nom}`, `Book ${venue.nom}`)}
             </p>
-            <p className="mt-3 text-[28px] font-bold">Prix sur demande</p>
+            <p className="mt-3 text-[28px] font-bold">{t("Prix sur demande", "Price on request")}</p>
             {AFFICHER_CAPACITES ? (
               <p className="mt-1 text-[15px] text-creme-texte">
-                Jusqu&apos;à {venue.capaciteMax} invités
+                {t(`Jusqu'à ${venue.capaciteMax} invités`, `Up to ${venue.capaciteMax} guests`)}
               </p>
             ) : null}
             <Link
               href={lienDemande}
               className="mt-6 block rounded-[32px] bg-white px-8 py-4 text-center text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
             >
-              Demander une offre
+              {t("Demander une offre", "Request an offer")}
             </Link>
             <p className="mt-4 text-[13px] text-creme-texte">
-              Réponse directe du lieu. Gratuit, sans engagement et sans mal de crâne.
+              {t(
+                "Réponse directe du lieu. Gratuit, sans engagement et sans mal de crâne.",
+                "Straight answer from the venue. Free, no strings attached and no hangover.",
+              )}
             </p>
           </aside>
         </div>
@@ -150,17 +161,17 @@ export default async function FicheLieu({
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col">
             <span className="text-[16px] font-bold text-brun">
-              Prix sur demande
+              {t("Prix sur demande", "Price on request")}
             </span>
             <span className="text-[13px] text-texte-doux">
-              Gratuit et sans engagement
+              {t("Gratuit et sans engagement", "Free, no strings attached")}
             </span>
           </div>
           <Link
             href={lienDemande}
             className="rounded-[32px] bg-white px-6 py-3 text-[15px] font-semibold text-brun hover:bg-sable bouton-pop"
           >
-            Demander une offre
+            {t("Demander une offre", "Request an offer")}
           </Link>
         </div>
       </div>

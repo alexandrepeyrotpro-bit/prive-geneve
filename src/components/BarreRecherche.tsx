@@ -1,5 +1,7 @@
 import Form from "next/form";
-import { BUDGETS, OCCASIONS } from "@/lib/occasions";
+import { BUDGETS, OCCASIONS, libelle } from "@/lib/occasions";
+import { getLangue } from "@/lib/langue";
+import { lien, tr } from "@/lib/i18n";
 import { ChampDate } from "./ChampDate";
 
 const champ =
@@ -9,20 +11,21 @@ const saisie =
   "w-full bg-transparent text-[16px] text-brun outline-none placeholder:text-brun/70 appearance-none";
 
 /** Barre de recherche du hero : envoie vers le formulaire de demande, pré-rempli. */
-export function BarreRecherche() {
+export async function BarreRecherche() {
+  const langue = await getLangue();
   return (
     <Form
-      action="/demande"
+      action={lien(langue, "/demande")}
       className="grid w-full max-w-[940px] grid-cols-1 gap-1 rounded-[28px] border-2 border-brun bg-white p-2 shadow-[6px_6px_0_var(--color-brun-nuit)] sm:grid-cols-2 lg:flex lg:items-center lg:rounded-[40px]"
     >
       <input type="hidden" name="source" value="accueil-recherche" />
       <label className={`${champ} lg:w-[172px]`}>
-        <span className={etiquette}>Occasion</span>
+        <span className={etiquette}>{tr(langue, "Occasion", "Occasion")}</span>
         <select name="occasion" defaultValue="" className={saisie}>
-          <option value="">Choisir l&apos;occasion…</option>
+          <option value="">{tr(langue, "Choisir l'occasion…", "Pick the occasion…")}</option>
           {OCCASIONS.map((o) => (
             <option key={o.slug} value={o.slug}>
-              {o.label}
+              {libelle(o, langue)}
             </option>
           ))}
         </select>
@@ -32,7 +35,7 @@ export function BarreRecherche() {
         <ChampDate className={saisie} />
       </label>
       <label className={`${champ} lg:w-[166px]`}>
-        <span className={etiquette}>Invités</span>
+        <span className={etiquette}>{tr(langue, "Invités", "Guests")}</span>
         <input
           type="number"
           name="invites"
@@ -46,10 +49,10 @@ export function BarreRecherche() {
       <label className={`${champ} lg:w-[214px]`}>
         <span className={etiquette}>Budget</span>
         <select name="budget" defaultValue="" className={saisie}>
-          <option value="">80–120 CHF / pers.</option>
+          <option value="">{tr(langue, "80–120 CHF / pers.", "CHF 80–120 pp")}</option>
           {BUDGETS.map((b) => (
             <option key={b.value} value={b.value}>
-              {b.label}
+              {libelle(b, langue)}
             </option>
           ))}
         </select>
@@ -58,7 +61,7 @@ export function BarreRecherche() {
         type="submit"
         className="rounded-[32px] bg-white px-8 py-[18px] text-[16px] font-semibold whitespace-nowrap text-brun hover:bg-sable bouton-pop sm:col-span-2 lg:ml-auto"
       >
-        Trouver mon lieu
+        {tr(langue, "Trouver mon lieu", "Find my venue")}
       </button>
     </Form>
   );

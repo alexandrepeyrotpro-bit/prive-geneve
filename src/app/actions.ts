@@ -4,6 +4,7 @@ import { enregistrer } from "@/lib/leads";
 import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
 import { getVenue } from "@/lib/venues";
 import { dateMinimaleEvenement } from "@/lib/dates";
+import { estLangue, type Langue } from "@/lib/i18n";
 
 export type EtatFormulaire = {
   statut: "initial" | "succes" | "erreur";
@@ -19,6 +20,55 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function texte(fd: FormData, cle: string, max = 500) {
   return String(fd.get(cle) ?? "").trim().slice(0, max);
 }
+
+/** Langue du formulaire (champ caché), pour répondre dans la bonne langue. */
+function langueDe(fd: FormData): Langue {
+  const l = fd.get("langue");
+  return estLangue(l) ? l : "fr";
+}
+
+/** Demandes venues du site anglais : la source est préfixée « en- » pour les compter à part. */
+function sourceAvecLangue(source: string | null, langue: Langue) {
+  if (langue === "fr") return source;
+  return `en-${source ?? "page-demande"}`;
+}
+
+const MESSAGES = {
+  fr: {
+    occasion: "Choisissez une occasion.",
+    dateManquante: "Indiquez une date ou cochez « Je ne sais pas encore ».",
+    date48h: "Prévoyez au moins 48 h : les lieux ont besoin d'un peu de temps pour mettre les petits plats dans les grands.",
+    invites: "Indiquez un nombre d'invités (2 minimum).",
+    budget: "Choisissez un budget.",
+    prenom: "Indiquez votre prénom.",
+    nom: "Indiquez votre nom.",
+    email: "Indiquez un e-mail valide.",
+    telephone: "Indiquez un numéro de téléphone.",
+    consentement: "Votre accord est nécessaire pour transmettre la demande aux lieux.",
+    incomplet: "Quelques champs sont à compléter.",
+    echecDemande: "La demande n'a pas pu être envoyée. Réessayez dans un instant.",
+    etablissement: "Indiquez le nom de l'établissement.",
+    contact: "Indiquez votre nom.",
+    echecCandidature: "L'envoi n'a pas pu aboutir. Réessayez dans un instant.",
+  },
+  en: {
+    occasion: "Pick an occasion.",
+    dateManquante: "Pick a date or tick “Not sure yet”.",
+    date48h: "Give the venues at least 48 hours: they need a little time to roll out the red carpet.",
+    invites: "Enter a number of guests (2 minimum).",
+    budget: "Pick a budget.",
+    prenom: "Enter your first name.",
+    nom: "Enter your last name.",
+    email: "Enter a valid email address.",
+    telephone: "Enter a phone number.",
+    consentement: "We need your consent to pass your request on to the venues.",
+    incomplet: "A few fields still need filling in.",
+    echecDemande: "Your request couldn't be sent. Please try again in a moment.",
+    etablissement: "Enter the name of your venue.",
+    contact: "Enter your name.",
+    echecCandidature: "That didn't go through. Please try again in a moment.",
+  },
+};
 
 function valeursDe(fd: FormData): Record<string, string> {
   const v: Record<string, string> = {};
@@ -60,6 +110,8 @@ export async function envoyerDemande(
 ): Promise<EtatFormulaire> {
   // Champ piège anti-robots : invisible pour les humains.
   if (texte(fd, "site_web")) return { statut: "succes" };
+  const langue = langueDe(fd);
+  const m = MESSAGES[langue];
 
   const donnees = {
     occasion: texte(fd, "occasion", 40),
@@ -77,35 +129,35 @@ export async function envoyerDemande(
     email: texte(fd, "email", 160).toLowerCase(),
     telephone: texte(fd, "telephone", 40),
     consentement: fd.get("consentement") === "on",
-    source: texte(fd, "source", 80) || null,
+    source: sourceAvecLangue(texte(fd, "source", 80) || null, langue),
   };
 
   const erreurs: Record<string, string> = {};
   const occasionsValides = [...OCCASIONS.map((o) => o.slug), OCCASION_AUTRE.slug];
-  if (!occasionsValides.includes(donnees.occasion)) erreurs.occasion = "Choisissez une occasion.";
+  if (!occasionsValides.includes(donnees.occasion)) erreurs.occasion = m.occasion;
   if (donnees.date_evenement === null) {
     // « Je ne sais pas encore » : pas de date.
   } else if (!/^\d{4}-\d{2}-\d{2}$/.test(donnees.date_evenement)) {
-    erreurs.date = "Indiquez une date ou cochez « Je ne sais pas encore ».";
+    erreurs.date = m.dateManquante;
   } else if (donnees.date_evenement < dateMinimaleEvenement()) {
-    erreurs.date = "Prévoyez au moins 48 h : les lieux ont besoin d'un peu de temps pour mettre les petits plats dans les grands.";
+    erreurs.date = m.date48h;
   }
   if (!Number.isFinite(donnees.invites) || donnees.invites < 2 || donnees.invites > 2000) {
-    erreurs.invites = "Indiquez un nombre d'invités (2 minimum).";
+    erreurs.invites = m.invites;
   }
-  if (!BUDGETS.some((b) => b.value === donnees.budget)) erreurs.budget = "Choisissez un budget.";
-  if (!donnees.prenom) erreurs.prenom = "Indiquez votre prénom.";
-  if (!donnees.nom) erreurs.nom = "Indiquez votre nom.";
-  if (!EMAIL.test(donnees.email)) erreurs.email = "Indiquez un e-mail valide.";
+  if (!BUDGETS.some((b) => b.value === donnees.budget)) erreurs.budget = m.budget;
+  if (!donnees.prenom) erreurs.prenom = m.prenom;
+  if (!donnees.nom) erreurs.nom = m.nom;
+  if (!EMAIL.test(donnees.email)) erreurs.email = m.email;
   if (donnees.telephone.replace(/\D/g, "").length < 9) {
-    erreurs.telephone = "Indiquez un numéro de téléphone.";
+    erreurs.telephone = m.telephone;
   }
   if (!donnees.consentement) {
-    erreurs.consentement = "Votre accord est nécessaire pour transmettre la demande aux lieux.";
+    erreurs.consentement = m.consentement;
   }
 
   if (Object.keys(erreurs).length > 0) {
-    return { statut: "erreur", erreurs, valeurs: valeursDe(fd), cle: Date.now(), message: "Quelques champs sont à compléter." };
+    return { statut: "erreur", erreurs, valeurs: valeursDe(fd), cle: Date.now(), message: m.incomplet };
   }
 
   try {
@@ -116,7 +168,7 @@ export async function envoyerDemande(
       statut: "erreur",
       valeurs: valeursDe(fd),
       cle: Date.now(),
-      message: "La demande n'a pas pu être envoyée. Réessayez dans un instant.",
+      message: m.echecDemande,
     };
   }
   return { statut: "succes" };
@@ -127,6 +179,8 @@ export async function envoyerCandidature(
   fd: FormData,
 ): Promise<EtatFormulaire> {
   if (texte(fd, "site_web")) return { statut: "succes" };
+  const langue = langueDe(fd);
+  const m = MESSAGES[langue];
 
   const donnees = {
     etablissement: texte(fd, "etablissement", 120),
@@ -135,19 +189,20 @@ export async function envoyerCandidature(
     telephone: texte(fd, "telephone", 40),
     quartier: texte(fd, "quartier", 80) || null,
     capacite: Number.parseInt(texte(fd, "capacite", 5), 10) || null,
-    message: texte(fd, "message", 2000) || null,
+    // Pas de colonne langue dans Supabase : les candidatures du site anglais sont marquées [EN].
+    message: langue === "en" ? `[EN] ${texte(fd, "message", 2000)}`.trim() : texte(fd, "message", 2000) || null,
   };
 
   const erreurs: Record<string, string> = {};
-  if (!donnees.etablissement) erreurs.etablissement = "Indiquez le nom de l'établissement.";
-  if (!donnees.contact) erreurs.contact = "Indiquez votre nom.";
-  if (!EMAIL.test(donnees.email)) erreurs.email = "Indiquez un e-mail valide.";
+  if (!donnees.etablissement) erreurs.etablissement = m.etablissement;
+  if (!donnees.contact) erreurs.contact = m.contact;
+  if (!EMAIL.test(donnees.email)) erreurs.email = m.email;
   if (donnees.telephone.replace(/\D/g, "").length < 9) {
-    erreurs.telephone = "Indiquez un numéro de téléphone.";
+    erreurs.telephone = m.telephone;
   }
 
   if (Object.keys(erreurs).length > 0) {
-    return { statut: "erreur", erreurs, valeurs: valeursDe(fd), cle: Date.now(), message: "Quelques champs sont à compléter." };
+    return { statut: "erreur", erreurs, valeurs: valeursDe(fd), cle: Date.now(), message: m.incomplet };
   }
 
   try {
@@ -158,7 +213,7 @@ export async function envoyerCandidature(
       statut: "erreur",
       valeurs: valeursDe(fd),
       cle: Date.now(),
-      message: "L'envoi n'a pas pu aboutir. Réessayez dans un instant.",
+      message: m.echecCandidature,
     };
   }
   return { statut: "succes" };

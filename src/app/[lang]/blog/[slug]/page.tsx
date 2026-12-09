@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ARTICLES, dateLongue, getArticle } from "@/lib/blog";
+import { ARTICLES, dateLongue, getArticle, localiserArticle } from "@/lib/blog";
+import { getLangue } from "@/lib/langue";
+import { alternates, lien, tr } from "@/lib/i18n";
 import { getVenue } from "@/lib/venues";
 import { EtiquetteNouveau } from "@/components/Nouveau";
 
@@ -12,14 +14,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/blog/[slug]">): Promise<Metadata> {
+}: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticle(slug);
-  if (!article) return {};
+  const langue = await getLangue();
+  const brut = getArticle(slug);
+  if (!brut) return {};
+  const article = localiserArticle(brut, langue);
   return {
     title: article.titre,
     description: article.resume,
-    alternates: { canonical: `/blog/${article.slug}` },
+    alternates: alternates(langue, `/blog/${article.slug}`),
     openGraph: {
       type: "article",
       publishedTime: article.date,
@@ -30,18 +34,23 @@ export async function generateMetadata({
 
 export default async function PageArticle({
   params,
-}: PageProps<"/blog/[slug]">) {
+}: PageProps<"/[lang]/blog/[slug]">) {
   const { slug } = await params;
-  const article = getArticle(slug);
-  if (!article) notFound();
+  const langue = await getLangue();
+  const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
+  const brut = getArticle(slug);
+  if (!brut) notFound();
+  const article = localiserArticle(brut, langue);
   const venue = getVenue(article.lieu);
-  const autres = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const autres = ARTICLES.filter((a) => a.slug !== article.slug)
+    .slice(0, 3)
+    .map((a) => localiserArticle(a, langue));
 
   return (
     <article className="bg-white">
       <div className="mx-auto flex w-full max-w-[880px] flex-col gap-8 px-4 py-12 sm:px-8 lg:py-16">
         <nav className="text-[14px] text-texte-doux">
-          <Link href="/blog" className="hover:text-brun">
+          <Link href={lien(langue, "/blog")} className="hover:text-brun">
             Blog
           </Link>{" "}
           / <span className="text-brun">{venue?.nom ?? article.nomLieu}</span>
@@ -50,7 +59,7 @@ export default async function PageArticle({
         <header className="flex flex-col gap-4">
           <span className="flex items-center gap-2 text-[14px] text-etiquette">
             <EtiquetteNouveau date={article.date} />
-            {venue?.nom ?? article.nomLieu} · <time dateTime={article.date}>{dateLongue(article.date)}</time>
+            {venue?.nom ?? article.nomLieu} · <time dateTime={article.date}>{dateLongue(article.date, false, langue)}</time>
           </span>
           <h1 className="text-[36px] font-bold text-brun sm:text-[48px]">{article.titre}</h1>
           <p className="text-[19px] text-texte-doux">{article.resume}</p>
@@ -90,20 +99,28 @@ export default async function PageArticle({
         {venue && (
           <div className="flex flex-col gap-4 rounded-2xl bg-creme p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[16px] text-brun">
-              Envie de privatiser <strong>{venue.nom}</strong> pour votre événement ?
+              {langue === "en" ? (
+                <>
+                  Fancy booking <strong>{venue.nom}</strong> for your event?
+                </>
+              ) : (
+                <>
+                  Envie de privatiser <strong>{venue.nom}</strong> pour votre événement ?
+                </>
+              )}
             </p>
             <div className="flex gap-3">
               <Link
-                href={`/lieux/${venue.slug}`}
+                href={lien(langue, `/lieux/${venue.slug}`)}
                 className="rounded-[24px] bg-white px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
               >
-                Voir la fiche
+                {t("Voir la fiche", "See the venue")}
               </Link>
               <Link
-                href={`/demande?lieu=${venue.slug}&source=blog-${article.slug}`}
+                href={lien(langue, `/demande?lieu=${venue.slug}&source=blog-${article.slug}`)}
                 className="rounded-[24px] bg-brun px-5 py-3 text-[14px] font-semibold text-white bouton-pop"
               >
-                Demander un devis
+                {t("Demander un devis", "Get a quote")}
               </Link>
             </div>
           </div>
@@ -111,11 +128,11 @@ export default async function PageArticle({
 
         {autres.length > 0 && (
           <aside className="flex flex-col gap-4 border-t-2 border-brun pt-8">
-            <h2 className="text-[26px] text-brun">À lire aussi</h2>
+            <h2 className="text-[26px] text-brun">{t("À lire aussi", "Read next")}</h2>
             <ul className="flex flex-col gap-3">
               {autres.map((a) => (
                 <li key={a.slug}>
-                  <Link href={`/blog/${a.slug}`} className="text-[17px] font-semibold text-brun hover:text-or">
+                  <Link href={lien(langue, `/blog/${a.slug}`)} className="text-[17px] font-semibold text-brun hover:text-or">
                     {a.titre}
                   </Link>
                 </li>
