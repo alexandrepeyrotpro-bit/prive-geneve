@@ -91,6 +91,10 @@ export default async function Accueil() {
           >
             {t("Trouver mon lieu", "Find my venue")}
           </a>
+          {/* Sur mobile, les logos défilent juste sous le bouton (Alexandre, 9 déc. 2026). */}
+          <div className="w-full sm:hidden">
+            <BandeauPartenaires />
+          </div>
         </div>
       </section>
 
@@ -136,7 +140,7 @@ export default async function Accueil() {
       </section>
 
       {/* Bandeau des partenaires qui défilent, sous le formulaire */}
-      <section aria-label={t("Nos partenaires", "Our partners")} className="bg-brun-nuit">
+      <section aria-label={t("Nos partenaires", "Our partners")} className="hidden bg-brun-nuit sm:block">
         <div className={`${conteneur} pb-12 pt-8`}>
           <BandeauPartenaires />
         </div>
