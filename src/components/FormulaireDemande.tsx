@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
@@ -222,6 +222,10 @@ export function FormulaireDemande({
   );
 }
 
+/**
+ * Choix multiples : pastilles sur ordinateur ; sur mobile, menu déroulant replié
+ * qui affiche les choix faits (un seul jeu de cases, pour un envoi identique).
+ */
 function ChoixMultiples({
   legende,
   nom,
@@ -235,10 +239,56 @@ function ChoixMultiples({
   choisis: string[];
   langue: Langue;
 }) {
+  const [ouvert, setOuvert] = useState(false);
+  const [selection, setSelection] = useState<string[]>(choisis);
+  const racine = useRef<HTMLFieldSetElement>(null);
+  const idListe = useId();
+
+  useEffect(() => {
+    if (!ouvert) return;
+    const fermer = (e: Event) => {
+      if (racine.current && !racine.current.contains(e.target as Node)) setOuvert(false);
+    };
+    const echap = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOuvert(false);
+    };
+    document.addEventListener("pointerdown", fermer);
+    document.addEventListener("keydown", echap);
+    return () => {
+      document.removeEventListener("pointerdown", fermer);
+      document.removeEventListener("keydown", echap);
+    };
+  }, [ouvert]);
+
+  const noms = options.filter((o) => selection.includes(o.value)).map((o) => libelle(o, langue));
+  const resume =
+    noms.length === 0
+      ? tr(langue, "Choisir…", "Choose…")
+      : noms.length <= 2
+        ? noms.join(", ")
+        : tr(langue, `${noms.length} choix : ${noms.slice(0, 2).join(", ")}…`, `${noms.length} picked: ${noms.slice(0, 2).join(", ")}…`);
+
   return (
-    <fieldset className="flex flex-col gap-2 sm:col-span-2">
+    <fieldset ref={racine} className="relative flex min-w-0 flex-col gap-2 sm:col-span-2">
       <legend className="mb-2 text-[14px] font-semibold text-brun">{legende}</legend>
-      <div className="flex flex-wrap gap-2">
+      <button
+        type="button"
+        aria-expanded={ouvert}
+        aria-controls={idListe}
+        onClick={() => setOuvert((o) => !o)}
+        className={`${classeSaisie} flex items-center justify-between gap-3 text-left sm:hidden`}
+      >
+        <span className={`min-w-0 truncate ${noms.length === 0 ? "text-texte-doux" : ""}`}>{resume}</span>
+        <span aria-hidden="true" className={`shrink-0 transition-transform ${ouvert ? "rotate-180" : ""}`}>▾</span>
+      </button>
+      <div
+        id={idListe}
+        onChange={(e) => {
+          const c = e.target as HTMLInputElement;
+          setSelection((s) => (c.checked ? [...s, c.value] : s.filter((x) => x !== c.value)));
+        }}
+        className={`${ouvert ? "flex" : "hidden"} flex-wrap gap-2 rounded-2xl border border-brun/15 bg-white p-3 sm:flex sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0`}
+      >
         {options.map((o) => (
           <label
             key={o.value}
@@ -248,6 +298,13 @@ function ChoixMultiples({
             {libelle(o, langue)}
           </label>
         ))}
+        <button
+          type="button"
+          onClick={() => setOuvert(false)}
+          className="ml-auto mt-1 rounded-full px-4 py-2 text-[14px] font-semibold text-brun underline underline-offset-4 sm:hidden"
+        >
+          {tr(langue, "Valider", "Done")}
+        </button>
       </div>
     </fieldset>
   );
