@@ -13,7 +13,8 @@
  * Alma : menus et Cobá (20 pers.) d'après sa brochure événements (9 déc.) ; capacité de la grande salle à confirmer.
  * Trois Verres : capacités et menus encore à valider.
  * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités, adresse et menus inconnus.
- * Les photos de L'Odéon, La Chaumière, Alma et MÙ sont de vraies photos Akesso
+ * Les photos de L'Odéon, La Chaumière et Alma sont de vraies photos Akesso (pas celles de MÙ,
+ * du Kiosque des Bastions ni des Trois Verres : champ photosAkesso: false)
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
  */
 /** Capacités masquées sur le site tant qu'elles ne sont pas validées avec les lieux (Alexandre, 9 déc. 2026). */
@@ -67,6 +68,8 @@ export type Venue = {
   /** Photo des cartes (accueil, /lieux) si elle diffère de la 1re de la galerie. */
   couverture?: Photo;
   fictif: boolean;
+  /** false si les photos ne viennent pas d'Akesso : pas de mention « Photo Akesso » (9 déc. 2026). */
+  photosAkesso?: boolean;
   /** Partenaire confirmé par Alexandre (infos publiques reprises de son site, le reste à valider). */
   partenaire?: boolean;
 };
@@ -129,6 +132,7 @@ export const VENUES: Venue[] = [
       { src: "/lieux/mu/chef.jpg", alt: "Le chef de MÙ en cuisine" },
       { src: "/lieux/mu/entree.jpg", alt: "Saint-Jacques et fleurs comestibles chez MÙ" },
     ],
+    photosAkesso: false,
     fictif: true,
   },
   {
@@ -254,6 +258,7 @@ export const VENUES: Venue[] = [
       { src: "/lieux/les-trois-verres/bar.jpg", alt: "Le bar et les lustres des Trois Verres" },
     ],
     teinte: "#d2bf9f",
+    photosAkesso: false,
     fictif: true,
     partenaire: true,
   },
@@ -436,6 +441,7 @@ export const VENUES: Venue[] = [
       { src: "/lieux/kiosque-des-bastions/parc.jpg", alt: "L'allée du parc des Bastions en automne" },
     ],
     teinte: "#d4c6ad",
+    photosAkesso: false,
     fictif: true,
   },
   {

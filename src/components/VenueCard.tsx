@@ -24,9 +24,14 @@ export function VenueCard({ venue }: { venue: Venue }) {
           legende="Photos à venir"
         />
       )}
-      <span className="text-[11px] font-semibold text-etiquette">
-        {couverture ? "Photo Akesso" : "Shooting Akesso à venir"}
-      </span>
+      {couverture && venue.photosAkesso === false ? (
+        // Garde la hauteur de la ligne pour aligner les cartes entre elles.
+        <span aria-hidden className="invisible text-[11px]">&nbsp;</span>
+      ) : (
+        <span className="text-[11px] font-semibold text-etiquette">
+          {couverture ? "Photo Akesso" : "Shooting Akesso à venir"}
+        </span>
+      )}
       <span className="font-logo text-[26px] leading-none text-brun uppercase group-hover:text-or">{venue.nom}</span>
       <span className="text-[14px] text-texte-doux">
         {venue.type} · {libelleCuisine(venue.cuisine)} · {venue.quartier}
