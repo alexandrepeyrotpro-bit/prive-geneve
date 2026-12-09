@@ -13,9 +13,9 @@ export function FormulaireCandidature() {
     return (
       <div className="flex flex-col gap-3 rounded-[24px] bg-white p-8 text-brun">
         <span className="text-[40px] font-bold text-or">✓</span>
-        <h3 className="text-[24px] font-bold">Merci, nous vous rappelons.</h3>
+        <h3 className="text-[24px] font-bold">Merci ! Gardez votre téléphone à portée de main.</h3>
         <p className="text-[16px] text-texte-doux">
-          Nous prenons contact avec vous pour présenter la sélection et organiser le shooting.
+          Nous vous rappelons pour présenter la sélection et organiser le shooting. Pensez à faire briller les verres.
         </p>
       </div>
     );
