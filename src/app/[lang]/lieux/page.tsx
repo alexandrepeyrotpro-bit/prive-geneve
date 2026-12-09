@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { CUISINES, VENUES, estALaUne, libelleCuisine, lieuxALaUneDabord } from "@/lib/venues";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr, type Langue } from "@/lib/i18n";
+import { JsonLd, listeLieux, openGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const langue = await getLangue();
@@ -16,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Restaurants, brasseries and bars in Geneva you can book for your private events.",
     ),
     alternates: alternates(langue, "/lieux"),
+    openGraph: openGraph(langue, "/lieux"),
   };
 }
 
@@ -101,6 +103,7 @@ export default async function PageLieux({ searchParams }: PageProps<"/[lang]/lie
   const langue = await getLangue();
   return (
     <section className="bg-white">
+      <JsonLd data={listeLieux(langue, lieuxALaUneDabord(VENUES))} />
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-16 sm:px-8 lg:px-[120px] lg:py-20">
         <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">
           {tr(langue, "Les lieux", "The venues")}

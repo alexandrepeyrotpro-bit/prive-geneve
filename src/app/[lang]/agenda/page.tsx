@@ -6,6 +6,7 @@ import { aujourdhui, dateLongue, EVENEMENTS, localiserEvenement } from "@/lib/bl
 import { getVenue } from "@/lib/venues";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
+import { evenements, JsonLd, openGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const langue = await getLangue();
@@ -17,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Christmas parties, one-off openings, DJ sets: what's on at the restaurants and bars in our Geneva selection.",
     ),
     alternates: alternates(langue, "/agenda"),
+    openGraph: openGraph(langue, "/agenda"),
   };
 }
 
@@ -55,6 +57,12 @@ async function ListeAgenda() {
             {tr(langue, "Rien de prévu pour l'instant… mais ça ne saurait tarder.", "Nothing planned yet… but watch this space.")}
           </p>
         ) : (
+          <>
+            <JsonLd
+              data={lignes.flatMap((e) =>
+                evenements(langue, { ...e, dates: [e.date] }, getVenue(e.lieu)?.nom ?? e.titre),
+              )}
+            />
           <ul className="flex flex-col gap-6">
             {lignes.map((e) => {
               const venue = getVenue(e.lieu);
@@ -93,5 +101,6 @@ async function ListeAgenda() {
               );
             })}
           </ul>
+          </>
         );
 }

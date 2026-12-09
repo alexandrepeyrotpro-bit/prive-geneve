@@ -6,6 +6,7 @@ import { VENUES } from "@/lib/venues";
 import { getLangue } from "@/lib/langue";
 import { alternates, tr, type Langue } from "@/lib/i18n";
 import { EMAIL_CONTACT } from "@/lib/marque";
+import { openGraph } from "@/lib/seo";
 
 /** Places d'inscription gratuite restantes : 30 moins les restaurants et bars présents sur la page Lieux. */
 const inscrits = VENUES.length;
@@ -21,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Get qualified private event requests in Geneva. Monthly subscription, no commission, photo shoot included.",
     ),
     alternates: alternates(langue, "/restaurants"),
+    openGraph: openGraph(langue, "/restaurants"),
   };
 }
 

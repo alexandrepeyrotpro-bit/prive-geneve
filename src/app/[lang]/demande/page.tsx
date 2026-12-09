@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { FormulaireDemande, type ValeursDemande } from "@/components/FormulaireDemande";
 import { getVenue, VENUES } from "@/lib/venues";
 import { getLangue } from "@/lib/langue";
-import { tr, type Langue } from "@/lib/i18n";
+import { alternates, tr, type Langue } from "@/lib/i18n";
+import { openGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const langue = await getLangue();
@@ -16,6 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
     ),
     // Formulaire pré-rempli par des paramètres d'URL : une seule version à indexer, aucune.
     robots: { index: false, follow: true },
+    alternates: alternates(langue, "/demande"),
+    openGraph: openGraph(langue, "/demande"),
   };
 }
 

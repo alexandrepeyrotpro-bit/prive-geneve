@@ -6,6 +6,7 @@ import { getVenue } from "@/lib/venues";
 import { EtiquetteNouveau } from "@/components/Nouveau";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
+import { openGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const langue = await getLangue();
@@ -17,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Openings, new menus, party nights: news from the restaurants and bars in our Geneva selection.",
     ),
     alternates: alternates(langue, "/blog"),
+    openGraph: openGraph(langue, "/blog"),
   };
 }
 

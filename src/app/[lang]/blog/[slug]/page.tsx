@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ARTICLES, dateLongue, getArticle, localiserArticle } from "@/lib/blog";
+import { ARTICLES, dateLongue, EVENEMENTS, getArticle, localiserArticle, localiserEvenement } from "@/lib/blog";
+import { MARQUE } from "@/lib/marque";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
 import { getVenue } from "@/lib/venues";
 import { EtiquetteNouveau } from "@/components/Nouveau";
+import { articleBlog, evenements, filAriane, JsonLd, openGraph } from "@/lib/seo";
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
@@ -24,11 +26,11 @@ export async function generateMetadata({
     title: article.titre,
     description: article.resume,
     alternates: alternates(langue, `/blog/${article.slug}`),
-    openGraph: {
+    openGraph: openGraph(langue, `/blog/${article.slug}`, {
       type: "article",
       publishedTime: article.date,
-      images: [article.couverture.src],
-    },
+      images: [{ url: article.couverture.src, alt: article.couverture.alt }],
+    }),
   };
 }
 
@@ -48,6 +50,19 @@ export default async function PageArticle({
 
   return (
     <article className="bg-white">
+      <JsonLd
+        data={[
+          articleBlog(langue, article),
+          filAriane(langue, [
+            [MARQUE, "/"],
+            ["Blog", "/blog"],
+            [article.titre, `/blog/${article.slug}`],
+          ]),
+          ...EVENEMENTS.filter((e) => e.article === article.slug).flatMap((e) =>
+            evenements(langue, localiserEvenement(e, langue), venue?.nom ?? article.nomLieu ?? MARQUE),
+          ),
+        ]}
+      />
       <div className="mx-auto flex w-full max-w-[880px] flex-col gap-8 px-4 py-12 sm:px-8 lg:py-16">
         <nav className="text-[14px] text-texte-doux">
           <Link href={lien(langue, "/blog")} className="hover:text-brun">
