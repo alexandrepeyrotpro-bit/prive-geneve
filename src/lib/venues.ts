@@ -8,6 +8,9 @@
  * de la maquette Figma ; ceux du Patio et des Trois Verres sont inventés.
  * Ciro Trattoria, Ciro Pizzeria, Le Boléro, Fresha, Silex, Café Cuba et le Kiosque des Bastions
  * ont été ajoutés le 8 déc. 2026 (clients Akesso) : descriptions, capacités et cuisines inventées.
+ * 9 déc. 2026 : Alma, Fresha et Les Trois Verres sont partenaires confirmés ; adresse, cuisine et
+ * description viennent de leurs sites. Fresha : espaces et menus réels (fresha-restaurant.ch/evenements-prives).
+ * Alma et Trois Verres : capacités et menus encore à valider.
  * Tant que `fictif` vaut true, le site affiche un bandeau « Contenu d'exemple ».
  * Les photos de L'Odéon, La Chaumière, Alma et MÙ sont de vraies photos Akesso
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
@@ -59,6 +62,8 @@ export type Venue = {
   /** Photo des cartes (accueil, /lieux) si elle diffère de la 1re de la galerie. */
   couverture?: Photo;
   fictif: boolean;
+  /** Partenaire confirmé par Alexandre (infos publiques reprises de son site, le reste à valider). */
+  partenaire?: boolean;
 };
 
 export const VENUES: Venue[] = [
@@ -125,22 +130,20 @@ export const VENUES: Venue[] = [
     slug: "alma",
     nom: "Alma",
     type: "Restaurant",
-    cuisine: "fusion",
-    quartier: "Genève",
+    cuisine: "latino",
+    quartier: "Eaux-Vives",
     capaciteMax: 80,
     prixDes: 85,
-    accroche: "Chaleureux et lumineux, pour les fêtes de famille.",
+    accroche: "Cuisine péruvienne à partager, ambiance latine.",
     description:
-      "Grandes tablées et ambiance chaleureuse : un lieu pensé pour les baptêmes, bar et bat-mitzvahs et déjeuners de famille.",
+      "Rue Henri-Blanvalet, le chef Cesar Ortiz signe une cuisine péruvienne et latino-américaine pensée pour le partage : ceviche, tiradito, pulpo anticuchero, lomo saltado, et un pisco sour maison. Un cadre ethno-chic, chaleureux, parfois en musique live, idéal pour un anniversaire ou une soirée entre amis.",
     espaces: [
       { nom: "Salle entière", assis: 70, debout: 80 },
-      { nom: "Terrasse (saison)", assis: 30, debout: 50 },
     ],
     menus: [
-      { nom: "Menu famille", prix: 85, detail: "Plats à partager, menu enfant possible" },
-      { nom: "Brunch privé", prix: 65, detail: "Buffet sucré et salé, boissons chaudes" },
+      { nom: "Menu à partager", prix: 85, detail: "Ceviches, plats à partager, desserts" },
     ],
-    occasions: ["bapteme", "bar-bat-mitzvah", "anniversaire"],
+    occasions: ["anniversaire", "evjf-evg", "entreprise"],
     teinte: "#c9b394",
     photos: [
       { src: "/lieux/alma/salle.jpg", alt: "La salle d'Alma : bar éclairé, suspensions dorées et chaises en rotin" },
@@ -151,6 +154,7 @@ export const VENUES: Venue[] = [
       { src: "/lieux/alma/table.jpg", alt: "Table partagée vue du dessus, plats et cocktails chez Alma" },
     ],
     fictif: true,
+    partenaire: true,
   },
   {
     slug: "la-chaumiere",
@@ -208,21 +212,22 @@ export const VENUES: Venue[] = [
   {
     slug: "les-trois-verres",
     nom: "Les Trois Verres",
-    type: "Bar à vins",
-    cuisine: "tapas-vins",
-    quartier: "Genève",
+    type: "Restaurant",
+    cuisine: "italienne",
+    quartier: "Plainpalais",
     capaciteMax: 50,
     prixDes: 60,
-    accroche: "Un bar à vins pour les soirées entre amis.",
+    accroche: "Italien raffiné et cave de 240 vins, à deux pas du Victoria Hall.",
     description:
-      "Comptoir, caves et planches à partager : l'adresse pour un EVG, un afterwork privé ou un anniversaire décontracté.",
-    espaces: [{ nom: "Bar entier", assis: 30, debout: 50 }],
+      "Rue Hornung, un restaurant italien aux murs de pierre et lustres en verre de Murano. Le chef Daniele Piccinini cuisine les produits de saison, Angelo Ruggeri accueille en salle, et l'œnothèque compte plus de 240 références d'Italie, de France et de Suisse. Anniversaires, repas d'affaires et fêtes privées sur demande.",
+    espaces: [{ nom: "Salle entière", assis: 40, debout: 50 }],
     menus: [
-      { nom: "Soirée dégustation", prix: 60, detail: "Quatre vins commentés, planches" },
+      { nom: "Menu de fête", prix: 60, detail: "Antipasti, pâtes signature, tiramisù maison" },
     ],
-    occasions: ["evjf-evg", "entreprise", "anniversaire"],
+    occasions: ["anniversaire", "entreprise", "fiancailles"],
     teinte: "#d2bf9f",
     fictif: true,
+    partenaire: true,
   },
   {
     slug: "ciro-trattoria",
@@ -291,23 +296,30 @@ export const VENUES: Venue[] = [
   {
     slug: "fresha",
     nom: "Fresha",
-    type: "Café",
-    cuisine: "cafe-brunch",
-    quartier: "Genève",
-    capaciteMax: 40,
-    prixDes: 45,
-    accroche: "Brunchs et déjeuners lumineux.",
+    type: "Restaurant",
+    cuisine: "italienne",
+    quartier: "Plan-les-Ouates",
+    capaciteMax: 250,
+    prixDes: 55,
+    accroche: "Restaurant, pizzeria, bar et coffee shop : six espaces à privatiser.",
     description:
-      "Un café pour les brunchs privés, baptêmes et anniversaires de jour.",
+      "Route de Saint-Julien, un grand lieu de vie lumineux qui réunit restaurant, pizzeria, bar, comptoir et coffee shop, avec deux terrasses. Six espaces privatisables dès 20 personnes, une équipe dédiée aux événements, du déjeuner d'équipe au dîner assis et à la soirée dansante.",
     espaces: [
-      { nom: "Salle entière", assis: 40, debout: 50 },
+      { nom: "Salle du restaurant (130 m²)", assis: 120, debout: 250 },
+      { nom: "Grande terrasse (260 m²)", assis: 130, debout: 240 },
+      { nom: "Salon Fresha (88 m²)", assis: 60, debout: 80 },
+      { nom: "Bar (90 m²)", assis: 0, debout: 70 },
+      { nom: "Petite terrasse (89 m²)", assis: 40, debout: 70 },
+      { nom: "Coffee shop (80 m²)", assis: 30, debout: 60 },
     ],
     menus: [
-      { nom: "Brunch privé", prix: 45, detail: "Sucré, salé, boissons chaudes" },
+      { nom: "Cocktail dînatoire", prix: 55, detail: "Dès 20 personnes : bouchées, plats à partager, live cooking (midi dès 55, soir dès 75 CHF)" },
+      { nom: "Repas assis", prix: 60, detail: "Dès 13 personnes : menu 3, 4 ou 5 plats et gâteau d'anniversaire (midi dès 60, soir dès 80 CHF)" },
     ],
-    occasions: ["bapteme", "anniversaire"],
+    occasions: ["entreprise", "anniversaire", "bapteme"],
     teinte: "#dccbb2",
-    fictif: true,
+    fictif: false,
+    partenaire: true,
   },
   {
     slug: "silex",

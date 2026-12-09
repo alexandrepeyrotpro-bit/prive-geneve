@@ -40,7 +40,7 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
           / <span className="text-brun">{venue.nom}</span>
         </nav>
 
-        {venue.fictif ? <BandeauFictif photosReelles={Boolean(venue.photos?.length)} /> : null}
+        {venue.fictif ? <BandeauFictif photosReelles={Boolean(venue.photos?.length)} partenaire={venue.partenaire} /> : null}
 
         <Galerie venue={venue} />
 
@@ -68,7 +68,7 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
                   <li key={e.nom} className="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
                     <span className="font-semibold text-brun">{e.nom}</span>
                     <span className="text-[14px] text-texte-doux">
-                      {e.assis} assis · {e.debout} debout
+                      {e.assis ? `${e.assis} assis · ` : ""}{e.debout} debout
                     </span>
                   </li>
                 ))}
