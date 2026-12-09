@@ -58,14 +58,11 @@ export default function Accueil() {
         </video>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-moyen/75 to-brun-nuit/40" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[140px]`}>
-          <p className="-rotate-2 rounded-full bg-white px-4 py-1.5 text-[13px] font-bold tracking-wide text-brun uppercase">
-            Événements privés à Genève
-          </p>
           <h1 className="max-w-[900px] text-[52px] text-white sm:text-[72px] lg:text-[104px]">
-            Privatisez votre restaurant à Genève.
+            Privatisez votre restaurant et bar à Genève.
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
-            Repas d&apos;entreprise, anniversaires, baptêmes, sortie entre amis. Trouvez le lieu
+            Repas et sorties d&apos;entreprise, anniversaires, soirées entre amis. Trouvez le lieu
             parfait en 2 minutes, recevez une offre en 48 h.
           </p>
           <BarreRecherche />

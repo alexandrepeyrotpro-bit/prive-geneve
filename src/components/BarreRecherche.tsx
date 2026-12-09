@@ -18,7 +18,7 @@ export function BarreRecherche() {
       <label className={`${champ} lg:w-[172px]`}>
         <span className={etiquette}>Occasion</span>
         <select name="occasion" defaultValue="" className={saisie}>
-          <option value="">Anniversaire…</option>
+          <option value="">Choisir l&apos;occasion…</option>
           {OCCASIONS.map((o) => (
             <option key={o.slug} value={o.slug}>
               {o.label}

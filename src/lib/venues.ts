@@ -86,7 +86,7 @@ export const VENUES: Venue[] = [
       { nom: "Menu brasserie", prix: 75, detail: "Entrée, plat, dessert, apéritif inclus" },
       { nom: "Menu prestige", prix: 110, detail: "Quatre plats, accord mets et vins" },
     ],
-    occasions: ["anniversaire", "entreprise", "fiancailles"],
+    occasions: ["entreprise", "anniversaire"],
     teinte: "#cdb89a",
     couverture: { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée, mur de pierre et affiches anciennes" },
     photos: [
@@ -108,13 +108,13 @@ export const VENUES: Venue[] = [
     prixDes: 95,
     accroche: "Une table de chef pour des dîners privés plus intimes.",
     description:
-      "Une salle à taille humaine et une cuisine de saison. Idéal pour des fiançailles, un dîner d'équipe ou un anniversaire en petit comité.",
+      "Une salle à taille humaine et une cuisine de saison. Idéal pour un dîner d'équipe ou un anniversaire en petit comité.",
     espaces: [{ nom: "Salle entière", assis: 45, debout: 60 }],
     menus: [
       { nom: "Menu dégustation", prix: 95, detail: "Cinq services, servi à toute la table" },
       { nom: "Cocktail dînatoire", prix: 70, detail: "Douze pièces par personne" },
     ],
-    occasions: ["fiancailles", "anniversaire", "entreprise"],
+    occasions: ["entreprise", "anniversaire"],
     teinte: "#d5c2a6",
     photos: [
       { src: "/lieux/mu/salle-tables.jpg", alt: "La salle de MÙ, tables dressées et fauteuils orange" },
@@ -143,7 +143,7 @@ export const VENUES: Venue[] = [
     menus: [
       { nom: "Menu à partager", prix: 85, detail: "Ceviches, plats à partager, desserts" },
     ],
-    occasions: ["anniversaire", "evjf-evg", "entreprise"],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
     teinte: "#c9b394",
     photos: [
       { src: "/lieux/alma/salle.jpg", alt: "La salle d'Alma : bar éclairé, suspensions dorées et chaises en rotin" },
@@ -166,7 +166,7 @@ export const VENUES: Venue[] = [
     prixDes: 90,
     accroche: "Un cadre de campagne pour les grandes réceptions.",
     description:
-      "Le lieu des grandes occasions : jardin, plusieurs salles et une équipe habituée aux réceptions. Pour les bar et bat-mitzvahs, fiançailles et soirées d'entreprise.",
+      "Le lieu des grandes occasions : jardin, plusieurs salles et une équipe habituée aux réceptions. Pour les repas d'entreprise, anniversaires et grandes fêtes.",
     espaces: [
       { nom: "Grande salle", assis: 120, debout: 150 },
       { nom: "Jardin (saison)", assis: 80, debout: 150 },
@@ -175,7 +175,7 @@ export const VENUES: Venue[] = [
       { nom: "Menu réception", prix: 90, detail: "Apéritif, trois plats, dessert" },
       { nom: "Buffet de fête", prix: 110, detail: "Stations chaudes et froides, desserts" },
     ],
-    occasions: ["bar-bat-mitzvah", "fiancailles", "entreprise"],
+    occasions: ["entreprise", "anniversaire"],
     teinte: "#d9c9b2",
     photos: [
       { src: "/lieux/la-chaumiere/salle-tables.jpg", alt: "La salle lumineuse de La Chaumière, tables dressées face au jardin" },
@@ -205,7 +205,7 @@ export const VENUES: Venue[] = [
     menus: [
       { nom: "Apéritif dînatoire", prix: 80, detail: "Pièces salées et sucrées, deux boissons" },
     ],
-    occasions: ["evjf-evg", "anniversaire"],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
     teinte: "#cbb698",
     fictif: true,
   },
@@ -224,7 +224,7 @@ export const VENUES: Venue[] = [
     menus: [
       { nom: "Menu de fête", prix: 60, detail: "Antipasti, pâtes signature, tiramisù maison" },
     ],
-    occasions: ["anniversaire", "entreprise", "fiancailles"],
+    occasions: ["entreprise", "anniversaire"],
     teinte: "#d2bf9f",
     fictif: true,
     partenaire: true,
@@ -239,14 +239,14 @@ export const VENUES: Venue[] = [
     prixDes: 80,
     accroche: "Une trattoria pour les grandes tablées à l'italienne.",
     description:
-      "Pâtes fraîches, antipasti à partager et ambiance familiale : un lieu pour les anniversaires, les baptêmes et les repas d'entreprise.",
+      "Pâtes fraîches, antipasti à partager et ambiance familiale : un lieu pour les anniversaires et les repas d'entreprise.",
     espaces: [
       { nom: "Salle entière", assis: 60, debout: 80 },
     ],
     menus: [
       { nom: "Menu de la trattoria", prix: 80, detail: "Antipasti à partager, pâtes, dessert" },
     ],
-    occasions: ["anniversaire", "bapteme", "entreprise"],
+    occasions: ["entreprise", "anniversaire"],
     teinte: "#d3bfa3",
     fictif: true,
   },
@@ -267,7 +267,7 @@ export const VENUES: Venue[] = [
     menus: [
       { nom: "Soirée pizza", prix: 55, detail: "Antipasti, pizzas à volonté, dessert" },
     ],
-    occasions: ["anniversaire", "evjf-evg", "entreprise"],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
     teinte: "#cfb99c",
     fictif: true,
   },
@@ -289,7 +289,7 @@ export const VENUES: Venue[] = [
     menus: [
       { nom: "Apéritif méditerranéen", prix: 75, detail: "Tapas, tartares, ceviches à partager" },
     ],
-    occasions: ["anniversaire", "fiancailles", "evjf-evg"],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
     teinte: "#d6c4a8",
     fictif: true,
   },
@@ -316,7 +316,7 @@ export const VENUES: Venue[] = [
       { nom: "Cocktail dînatoire", prix: 55, detail: "Dès 20 personnes : bouchées, plats à partager, live cooking (midi dès 55, soir dès 75 CHF)" },
       { nom: "Repas assis", prix: 60, detail: "Dès 13 personnes : menu 3, 4 ou 5 plats et gâteau d'anniversaire (midi dès 60, soir dès 80 CHF)" },
     ],
-    occasions: ["entreprise", "anniversaire", "bapteme"],
+    occasions: ["entreprise", "anniversaire"],
     teinte: "#dccbb2",
     fictif: false,
     partenaire: true,
@@ -331,14 +331,14 @@ export const VENUES: Venue[] = [
     prixDes: 110,
     accroche: "Une table soignée pour les dîners qui comptent.",
     description:
-      "Une salle intime pour les fiançailles, les dîners d'affaires et les anniversaires en petit comité.",
+      "Une salle intime pour les dîners d'affaires et les anniversaires en petit comité.",
     espaces: [
       { nom: "Salle entière", assis: 40, debout: 50 },
     ],
     menus: [
       { nom: "Menu dégustation", prix: 110, detail: "Cinq services, accords en option" },
     ],
-    occasions: ["fiancailles", "entreprise", "anniversaire"],
+    occasions: ["entreprise", "anniversaire"],
     teinte: "#c8b190",
     fictif: true,
   },
@@ -359,7 +359,7 @@ export const VENUES: Venue[] = [
     menus: [
       { nom: "Soirée latina", prix: 50, detail: "Tapas, cocktails, musique" },
     ],
-    occasions: ["evjf-evg", "anniversaire"],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
     teinte: "#d9c09c",
     fictif: true,
   },
@@ -373,7 +373,7 @@ export const VENUES: Venue[] = [
     prixDes: 50,
     accroche: "Un kiosque au cœur du parc des Bastions.",
     description:
-      "Terrasse sous les arbres et salle vitrée : pour les brunchs, baptêmes et apéritifs d'entreprise.",
+      "Terrasse sous les arbres et salle vitrée : pour les brunchs, anniversaires et apéritifs d'entreprise.",
     espaces: [
       { nom: "Salle", assis: 50, debout: 70 },
       { nom: "Terrasse (saison)", assis: 60, debout: 120 },
@@ -381,7 +381,7 @@ export const VENUES: Venue[] = [
     menus: [
       { nom: "Apéritif au parc", prix: 50, detail: "Planches, pièces salées, boissons" },
     ],
-    occasions: ["bapteme", "entreprise", "anniversaire"],
+    occasions: ["entreprise", "anniversaire"],
     teinte: "#d4c6ad",
     fictif: true,
   },
