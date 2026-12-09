@@ -28,10 +28,11 @@ export function FormulaireDemande({
     return (
       <div className="flex flex-col items-start gap-4 rounded-[24px] bg-white p-8 shadow-sm">
         <span className="text-[48px] font-bold text-or">✓</span>
-        <h2 className="text-[26px] font-bold text-brun">Votre demande est envoyée.</h2>
+        <h2 className="text-[26px] font-bold text-brun">C&apos;est parti !</h2>
         <p className="max-w-[560px] text-[16px] text-texte-doux">
-          Nous la transmettons aux lieux qui correspondent à votre événement. Vous recevez leurs offres
-          par e-mail ou par téléphone.
+          Les lieux sont en train de dresser la table (dans leur tête, pour l&apos;instant). Nous
+          transmettons votre demande à ceux qui correspondent à votre événement, et vous recevez leurs
+          offres par e-mail ou par téléphone.
         </p>
         <Link href="/lieux" className="text-[15px] font-semibold text-brun underline underline-offset-4">
           Découvrir les lieux en attendant
@@ -195,8 +196,8 @@ export function FormulaireDemande({
       </div>
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
-        <BoutonEnvoi enCours={enCours}>Recevoir mes offres</BoutonEnvoi>
-        <p className="text-[13px] text-texte-doux">Gratuit et sans engagement.</p>
+        <BoutonEnvoi enCours={enCours}>Envoyer, et que la fête commence !</BoutonEnvoi>
+        <p className="text-[13px] text-texte-doux">Gratuit, sans engagement et sans mal de crâne.</p>
       </div>
     </form>
   );

@@ -95,8 +95,8 @@ export default function PageLieux({ searchParams }: PageProps<"/lieux">) {
           Les lieux
         </h1>
         <p className="max-w-[800px] text-[17px] text-texte-doux">
-          Une sélection choisie avec soin, photographiée par nos
-          équipes.
+          On les a testés, photographiés, et parfois on y est restés un peu
+          trop tard.
         </p>
         <Suspense fallback={<Grille lieux={VENUES} />}>
           <LieuxFiltres searchParams={searchParams} />
