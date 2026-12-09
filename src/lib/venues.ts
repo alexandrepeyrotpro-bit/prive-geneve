@@ -56,6 +56,8 @@ export type Venue = {
   teinte: string;
   /** Photos Akesso (dans public/lieux/<slug>/). La première sert de couverture. */
   photos?: Photo[];
+  /** Photo des cartes (accueil, /lieux) si elle diffère de la 1re de la galerie. */
+  couverture?: Photo;
   fictif: boolean;
 };
 
@@ -81,12 +83,13 @@ export const VENUES: Venue[] = [
     ],
     occasions: ["anniversaire", "entreprise", "fiancailles"],
     teinte: "#cdb89a",
+    couverture: { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée, mur de pierre et affiches anciennes" },
     photos: [
-      { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée, mur de pierre et affiches anciennes" },
-      { src: "/lieux/l-odeon/couverture.jpg", alt: "Convives attablés à L'Odéon, nappes blanches et bouquets" },
-      { src: "/lieux/l-odeon/plat.jpg", alt: "Sauce nappée sur une pièce de viande à L'Odéon" },
-      { src: "/lieux/l-odeon/salon.jpg", alt: "Tables dressées dans le salon vert de L'Odéon" },
-      { src: "/lieux/l-odeon/table.jpg", alt: "Service à table pendant un repas à L'Odéon" },
+      { src: "/lieux/l-odeon/tablee.jpg", alt: "Convives autour d'une grande table à L'Odéon, vin et entrées à partager" },
+      { src: "/lieux/l-odeon/raviolis.jpg", alt: "Raviolis en bouillon, ciboulette fraîche, à L'Odéon" },
+      { src: "/lieux/l-odeon/pate-en-croute.jpg", alt: "Pâté en croûte maison et pickles à L'Odéon" },
+      { src: "/lieux/l-odeon/asperges.jpg", alt: "Asperges vertes et pousses sur ardoise à L'Odéon" },
+      { src: "/lieux/l-odeon/tablee-2.jpg", alt: "Repas partagé entre amis à L'Odéon, verres de vin blanc" },
     ],
     fictif: true,
   },

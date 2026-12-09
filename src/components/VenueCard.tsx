@@ -4,7 +4,7 @@ import { libelleCuisine, type Venue } from "@/lib/venues";
 import { PhotoProvisoire } from "./PhotoProvisoire";
 
 export function VenueCard({ venue }: { venue: Venue }) {
-  const couverture = venue.photos?.[0];
+  const couverture = venue.couverture ?? venue.photos?.[0];
   return (
     <Link href={`/lieux/${venue.slug}`} className="group flex flex-col gap-[10px]">
       {couverture ? (
