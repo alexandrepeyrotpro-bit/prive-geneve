@@ -426,7 +426,7 @@ export const VENUES: Venue[] = [
     ],
     occasions: ["entreprise", "anniversaire"],
     photos: [
-      { src: "/lieux/kiosque-des-bastions/pavillon.jpg", alt: "Le pavillon du Kiosque des Bastions et ses lustres, au cœur du parc" },
+      { src: "/lieux/kiosque-des-bastions/pavillon-v2.jpg", alt: "Le pavillon du Kiosque des Bastions et ses lustres, au cœur du parc" },
       { src: "/lieux/kiosque-des-bastions/tablee.jpg", alt: "Table de partage au Kiosque des Bastions, plats et verre de blanc" },
       { src: "/lieux/kiosque-des-bastions/betterave.jpg", alt: "Assiette de betteraves, agrumes et fenouil au Kiosque des Bastions" },
       { src: "/lieux/kiosque-des-bastions/carpaccio.jpg", alt: "Carpaccio de Saint-Jacques au Kiosque des Bastions" },
