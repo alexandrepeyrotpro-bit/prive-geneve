@@ -13,9 +13,9 @@ const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 const titreSection = "text-[36px] text-brun sm:text-[52px]";
 
 const ETAPES = [
-  { n: "1", titre: "Décrivez votre événement", texte: "Occasion, date, nombre d'invités, budget." },
-  { n: "2", titre: "Recevez vos offres", texte: "Les lieux disponibles vous répondent directement." },
-  { n: "3", titre: "Célébrez", texte: "Vous choisissez, on s'occupe du reste." },
+  { n: "1", titre: "Racontez-nous la fête", texte: "Occasion, date, nombre d'invités, budget." },
+  { n: "2", titre: "Les lieux se battent pour vous (gentiment)", texte: "Les lieux disponibles vous répondent directement." },
+  { n: "3", titre: "Trinquez, on s'occupe du reste", texte: "Vous choisissez, vous levez votre verre." },
 ];
 
 export default function Accueil() {
@@ -62,8 +62,8 @@ export default function Accueil() {
             Privatisez votre restaurant et bar à Genève.
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
-            Repas et sorties d&apos;entreprise, anniversaires, soirées entre amis. Trouvez le lieu
-            parfait en 2 minutes et recevez des offres sur mesure.
+            Pot de départ, 40 ans de Julie ou EVJF qui promet : trouvez le lieu en 2 minutes,
+            la gueule de bois reste à votre charge.
           </p>
           <BarreRecherche />
           <BandeauPartenaires />
@@ -127,7 +127,7 @@ export default function Accueil() {
       <section className="bg-brun">
         <div className={`${conteneur} flex flex-col items-center gap-8 py-[100px] text-center`}>
           <h2 className="text-[40px] text-white sm:text-[64px]">
-            Vous avez un lieu à privatiser ?
+            Votre salle s&apos;ennuie le mardi soir ?
           </h2>
           <p className="max-w-[700px] text-[18px] text-creme-texte">
             Rejoignez la sélection : shooting photo inclus, demandes qualifiées directement

@@ -139,7 +139,7 @@ export default async function FicheLieu({
               Demander une offre
             </Link>
             <p className="mt-4 text-[13px] text-creme-texte">
-              Réponse directe du lieu. Gratuit et sans engagement.
+              Réponse directe du lieu. Gratuit, sans engagement et sans mal de crâne.
             </p>
           </aside>
         </div>
