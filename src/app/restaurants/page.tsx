@@ -42,7 +42,7 @@ const FAQ = [
   },
   {
     q: "Que se passe-t-il après les mois offerts ?",
-    r: `L'abonnement passe à ${OFFRE.prixMensuelCHF} CHF par mois. Nous vous prévenons avant la fin de la période offerte.`,
+    r: "L'abonnement mensuel démarre ensuite. Nous vous prévenons avant la fin de la période offerte.",
   },
   {
     q: "Qui répond aux clients ?",
@@ -116,7 +116,11 @@ export default function PageRestaurants() {
           <div className="flex flex-col gap-5 rounded-[24px] bg-brun p-8 text-white">
             <p className="text-[13px] font-semibold text-or">Abonnement partenaire</p>
             <p>
-              <span className="text-[48px] font-bold">{OFFRE.prixMensuelCHF} CHF</span>
+              {/* Prix masqué pour l'instant (Alexandre, 9 déc. 2026) : faux chiffre flouté, le vrai n'est pas dans le HTML. */}
+              <span className="sr-only">Prix communiqué prochainement</span>
+              <span aria-hidden className="select-none text-[48px] font-bold blur-[10px]">
+                000 CHF
+              </span>
               <span className="text-[18px] text-creme-texte"> / mois</span>
             </p>
             <ul className="flex flex-col gap-2 text-[15px] text-creme-texte">
