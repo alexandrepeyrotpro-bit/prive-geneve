@@ -17,7 +17,7 @@ export async function generateMetadata({
   if (!venue) return {};
   return {
     title: `Privatiser ${venue.nom}`,
-    description: `${venue.accroche} Offre sur demande sous 48 h.`,
+    description: `${venue.accroche} Offre sur demande.`,
     // Contenu d'exemple : on ne l'expose pas aux moteurs de recherche.
     robots: venue.fictif ? { index: false, follow: true } : undefined,
     openGraph: venue.photos?.[0]
@@ -139,7 +139,7 @@ export default async function FicheLieu({
               Demander une offre
             </Link>
             <p className="mt-4 text-[13px] text-creme-texte">
-              Réponse du lieu sous 48 h. Gratuit et sans engagement.
+              Réponse directe du lieu. Gratuit et sans engagement.
             </p>
           </aside>
         </div>
@@ -153,7 +153,7 @@ export default async function FicheLieu({
               Prix sur demande
             </span>
             <span className="text-[13px] text-texte-doux">
-              Réponse sous 48 h
+              Gratuit et sans engagement
             </span>
           </div>
           <Link

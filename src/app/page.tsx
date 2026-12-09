@@ -14,7 +14,7 @@ const titreSection = "text-[36px] text-brun sm:text-[52px]";
 
 const ETAPES = [
   { n: "1", titre: "Décrivez votre événement", texte: "Occasion, date, nombre d'invités, budget." },
-  { n: "2", titre: "Recevez vos offres", texte: "Les lieux disponibles vous répondent sous 48 h." },
+  { n: "2", titre: "Recevez vos offres", texte: "Les lieux disponibles vous répondent directement." },
   { n: "3", titre: "Célébrez", texte: "Vous choisissez, on s'occupe du reste." },
 ];
 
@@ -63,7 +63,7 @@ export default function Accueil() {
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
             Repas et sorties d&apos;entreprise, anniversaires, soirées entre amis. Trouvez le lieu
-            parfait en 2 minutes, recevez une offre en 48 h.
+            parfait en 2 minutes et recevez des offres sur mesure.
           </p>
           <BarreRecherche />
           <BandeauPartenaires />
@@ -97,7 +97,7 @@ export default function Accueil() {
         <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 px-4 py-20 sm:px-8">
           <h2 className={titreSection}>Décrivez votre événement</h2>
           <p className="max-w-[640px] text-[17px] text-texte-doux">
-            Deux minutes suffisent. Les lieux disponibles vous répondent avec une offre sous 48 h.
+            Deux minutes suffisent. Les lieux disponibles vous répondent avec une offre.
           </p>
           <Suspense fallback={<div className="h-[900px] rounded-[24px] bg-creme" />}>
             <FormulaireDemande initial={{ source: "accueil-formulaire" }} lieux={LIEUX} />
