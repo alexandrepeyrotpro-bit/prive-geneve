@@ -101,8 +101,8 @@ export default async function Accueil() {
             </Link>
           </div>
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {VENUES_A_LA_UNE.map((v) => (
-              <li key={v.slug}>
+            {VENUES_A_LA_UNE.map((v, i) => (
+              <li key={v.slug} className={i >= 3 ? "hidden sm:block" : undefined}>
                 <VenueCard venue={v} langue={langue} />
               </li>
             ))}
