@@ -31,8 +31,7 @@ async function FormulaireAvecParametres({ searchParams }: Pick<PageProps<"/deman
     <>
       {lieu ? (
         <p className="text-[15px] text-texte-doux">
-          Demande pour <strong className="text-brun">{lieu.nom}</strong>. Nous pourrons aussi vous
-          proposer 2 ou 3 lieux similaires.
+          Demande pour <strong className="text-brun">{lieu.nom}</strong>.
         </p>
       ) : null}
       <FormulaireDemande initial={initial} lieux={LIEUX} />

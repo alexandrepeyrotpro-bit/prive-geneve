@@ -15,9 +15,10 @@ const ETAT_INITIAL: EtatFormulaire = { statut: "initial" };
 
 export function FormulaireDemande({
   initial,
+  lieux,
 }: {
   initial: ValeursDemande;
-  /** Ancienne liste des lieux, plus affichée depuis le 9 déc. 2026. */
+  /** Noms des lieux, pour afficher le lieu fixé quand on vient d'une fiche. */
   lieux?: { slug: string; nom: string }[];
 }) {
   const [etat, action, enCours] = useActionState(envoyerDemande, ETAT_INITIAL);
@@ -43,6 +44,9 @@ export function FormulaireDemande({
   const e = etat.erreurs ?? {};
   const aujourdHui = new Date().toISOString().slice(0, 10);
   const lieuxChoisis = (v.lieu ?? "").split(",").filter(Boolean);
+  /** Demande venue de la fiche d'un lieu : le lieu est fixé, pas d'autre choix de lieu. */
+  const lieuFixe = lieuxChoisis.length > 0;
+  const nomsLieux = lieuxChoisis.map((slug) => lieux?.find((l) => l.slug === slug)?.nom ?? slug);
   const cuisinesChoisies = (v.cuisines ?? "").split(",").filter(Boolean);
   const typesChoisis = (v.types_etablissement ?? "").split(",").filter(Boolean);
   const animationsChoisies = (v.animations ?? "").split(",").filter(Boolean);
@@ -123,35 +127,45 @@ export function FormulaireDemande({
             ))}
           </select>
         </Champ>
-        {/* Lieu venu d'une fiche (?lieu=…) : gardé, sans afficher la liste des lieux. */}
+        {/* Lieu venu d'une fiche (?lieu=…) : fixé, affiché, sans autre choix de lieu. */}
         {lieuxChoisis.map((slug) => (
           <input key={slug} type="hidden" name="lieu" value={slug} />
         ))}
+        {lieuFixe ? (
+          <div className="flex flex-col gap-1 sm:col-span-2">
+            <span className="text-[14px] font-semibold text-brun">Lieu</span>
+            <p className="rounded-xl bg-creme px-4 py-3 text-[16px] font-semibold text-brun">{nomsLieux.join(", ")}</p>
+          </div>
+        ) : null}
+        {lieuFixe ? null : (
         <ChoixMultiples
-          legende="Type de cuisine (facultatif, plusieurs choix possibles)"
-          nom="cuisines"
-          options={CUISINES_DEMANDE}
-          choisis={cuisinesChoisies}
-        />
+            legende="Type de cuisine (facultatif, plusieurs choix possibles)"
+            nom="cuisines"
+            options={CUISINES_DEMANDE}
+            choisis={cuisinesChoisies}
+          />
+        )}
         <ChoixMultiples
           legende="Animations et services (facultatif, plusieurs choix possibles)"
           nom="animations"
           options={ANIMATIONS}
           choisis={animationsChoisies}
         />
+        {lieuFixe ? null : (
         <ChoixMultiples
-          legende="Type d'établissement (facultatif, plusieurs choix possibles)"
-          nom="types_etablissement"
-          options={TYPES_ETABLISSEMENT}
-          choisis={typesChoisis}
-        />
+            legende="Type d'établissement (facultatif, plusieurs choix possibles)"
+            nom="types_etablissement"
+            options={TYPES_ETABLISSEMENT}
+            choisis={typesChoisis}
+          />
+        )}
         <Champ
-          libelle="Vos envies (facultatif)"
+          libelle="Votre événement en quelques mots (facultatif)"
           nom="envies"
-          aide="Ambiance, menu, quartier, horaires, besoins particuliers…"
+          aide="Racontez-nous la fête : l'ambiance rêvée, le menu, la playlist, le dress code, les surprises…"
           className="sm:col-span-2"
         >
-          <textarea id="envies" name="envies" rows={4} maxLength={2000} defaultValue={v.envies} className={classeSaisie} />
+          <textarea id="envies" name="envies" rows={4} maxLength={2000} defaultValue={v.envies} placeholder="Ex. : les 40 ans de Julie, apéro qui s'éternise, DJ à partir de 22 h et gâteau surprise au dessert." className={classeSaisie} />
         </Champ>
       </fieldset>
 
