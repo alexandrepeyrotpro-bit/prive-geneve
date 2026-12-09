@@ -39,6 +39,44 @@ const lien = "font-semibold text-brun underline decoration-or decoration-2 under
 
 export const ARTICLES: Article[] = [
   {
+    slug: "wynwood-soiree-pull-moche",
+    titre: "Ton pull de Noël est affreux ? Le Wynwood t'attend",
+    date: "2026-12-09",
+    resume:
+      "Samedi 26 décembre, de 16 h à 2 h, le Wynwood organise sa soirée pull moche. Ramenez votre pire pull de Noël, le bar s'occupe du shot.",
+    lieu: "wynwood",
+    couverture: { src: "/lieux/wynwood/bar.jpg", alt: "Le bar du Wynwood, néons et bouteilles" },
+    visuels: [
+      { src: "/blog/wynwood-pull-moche/affiche.jpg", alt: "Affiche Soirée pull moche au Wynwood, samedi 26 décembre 2026 de 16 h à 2 h, rue Dancet 17" },
+      { src: "/lieux/wynwood/cocktail.jpg", alt: "Cocktail maison aux fleurs et agrumes au Wynwood" },
+    ],
+    contenu: (
+      <>
+        <p>
+          Le pull qui gratte, celui avec le renne qui clignote, celui que tata vous a tricoté en 2009 :
+          c&apos;est son grand soir. Le samedi 26 décembre, le{" "}
+          <Link href="/lieux/wynwood" className={lien}>Wynwood</Link> organise sa soirée pull moche.
+          Le principe est simple : plus votre pull est affreux, plus vous êtes le bienvenu.
+        </p>
+        <h2>Le deal</h2>
+        <p>
+          Ramenez votre pire pull de Noël, le Wynwood s&apos;occupe du shot. Le reste de la soirée, ce
+          sont les cocktails maison du bar, de 16 h jusqu&apos;à 2 h du matin. Pile ce qu&apos;il faut
+          pour digérer la bûche du 25.
+        </p>
+        <h2>Infos pratiques</h2>
+        <p>
+          Samedi 26 décembre, de 16 h à 2 h. Wynwood, rue Dancet 17, 1201 Genève. Réservation
+          recommandée.
+        </p>
+        <p>
+          Et si vous voulez le bar pour vous tout seuls, le{" "}
+          <Link href="/lieux/wynwood" className={lien}>salon privé du Wynwood</Link> se privatise.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "odeon-menu-de-noel",
     titre: "L'Odéon se met sur son 31… le 18 décembre",
     date: "2026-12-09",
@@ -186,6 +224,15 @@ export const ARTICLES: Article[] = [
 ];
 
 export const EVENEMENTS: Evenement[] = [
+  {
+    titre: "Soirée pull moche au Wynwood",
+    lieu: "wynwood",
+    dates: ["2026-12-26"],
+    horaire: "16 h à 2 h",
+    resume: "Ramenez votre pire pull de Noël, le bar s'occupe du shot. Réservation recommandée.",
+    article: "wynwood-soiree-pull-moche",
+    visuel: { src: "/blog/wynwood-pull-moche/affiche.jpg", alt: "Affiche de la soirée pull moche au Wynwood" },
+  },
   {
     titre: "Menu de Noël à L'Odéon",
     lieu: "l-odeon",
