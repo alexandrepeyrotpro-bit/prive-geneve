@@ -12,7 +12,7 @@
  * description viennent de leurs sites. Fresha : espaces et menus réels (fresha-restaurant.ch/evenements-prives).
  * Alma : menus et Cobá (20 pers.) d'après sa brochure événements (9 déc.) ; capacité de la grande salle à confirmer.
  * Trois Verres : capacités et menus encore à valider.
- * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités, adresse et menus inconnus.
+ * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités et menus inconnus ; adresse rue Dancet 17 (affiche de la soirée pull moche).
  * Les photos sont des photos Akesso, sauf celles de MÙ et du Kiosque des Bastions
  * (champ photosAkesso: false, confirmé par Alexandre le 9 déc. 2026)
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
@@ -470,7 +470,7 @@ export const VENUES: Venue[] = [
     prixDes: 0,
     accroche: "Bar à cocktails, néons et salon privé.",
     description:
-      "Un bar à cocktails chaleureux : grande salle aux tables hautes, salle au mur de briques, salon privé autour d'une grande table en bois et un bar aux néons. Cocktails maison et planches à partager.",
+      "Rue Dancet 17, un bar à cocktails chaleureux : grande salle aux tables hautes, salle au mur de briques, salon privé autour d'une grande table en bois et un bar aux néons. Cocktails maison et planches à partager.",
     espaces: [
       { nom: "Grande salle (tables hautes)", assis: 0, debout: 0 },
       { nom: "Salle aux briques", assis: 0, debout: 0 },
