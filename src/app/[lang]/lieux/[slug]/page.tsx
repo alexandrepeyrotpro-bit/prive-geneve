@@ -3,9 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Galerie } from "@/components/Galerie";
 import { occasionLabel } from "@/lib/occasions";
-import { AFFICHER_CAPACITES, getVenue, localiser, VENUES } from "@/lib/venues";
+import { AFFICHER_CAPACITES, getVenue, libelleCuisine, localiser, VENUES } from "@/lib/venues";
+import { MARQUE } from "@/lib/marque";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
+import { filAriane, JsonLd, lieu } from "@/lib/seo";
+import { openGraph } from "@/lib/seo";
 
 export function generateStaticParams() {
   return VENUES.map((v) => ({ slug: v.slug }));
@@ -19,15 +22,26 @@ export async function generateMetadata({
   const brut = getVenue(slug);
   if (!brut) return {};
   const venue = localiser(brut, langue);
+  const precision = venue.quartier && venue.quartier !== "Genève" ? `${venue.type}, ${venue.quartier}` : venue.type;
   return {
-    title: tr(langue, `Privatiser ${venue.nom}`, `Book ${venue.nom} for a private event`),
-    description: tr(langue, `${venue.accroche} Offre sur demande.`, `${venue.accroche} Offer on request.`),
+    title: tr(
+      langue,
+      `Privatiser ${venue.nom} à Genève (${precision})`,
+      `Book ${venue.nom} in Geneva for a private event (${precision})`,
+    ),
+    description: tr(
+      langue,
+      `${venue.accroche} Anniversaire, repas d'entreprise, EVJF : demandez une offre gratuite et sans engagement.`,
+      `${venue.accroche} Birthday, team dinner, hen or stag party: ask for a free, no-strings offer.`,
+    ),
     alternates: alternates(langue, `/lieux/${venue.slug}`),
     // Contenu d'exemple : on ne l'expose pas aux moteurs de recherche.
     robots: venue.fictif ? { index: false, follow: true } : undefined,
-    openGraph: venue.photos?.[0]
-      ? { images: [venue.photos[0].src] }
-      : undefined,
+    openGraph: openGraph(
+      langue,
+      `/lieux/${venue.slug}`,
+      venue.photos?.[0] ? { images: [{ url: venue.photos[0].src, alt: venue.photos[0].alt }] } : {},
+    ),
   };
 }
 
@@ -45,6 +59,16 @@ export default async function FicheLieu({
 
   return (
     <article className="bg-white">
+      <JsonLd
+        data={[
+          lieu(langue, venue, libelleCuisine(venue.cuisine, langue)),
+          filAriane(langue, [
+            [MARQUE, "/"],
+            [t("Lieux", "Venues"), "/lieux"],
+            [venue.nom, `/lieux/${venue.slug}`],
+          ]),
+        ]}
+      />
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 py-12 sm:px-8 lg:px-[120px] lg:py-16">
         <nav className="text-[14px] text-texte-doux">
           <Link href={lien(langue, "/lieux")} className="hover:text-brun">

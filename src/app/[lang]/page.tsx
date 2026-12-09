@@ -8,9 +8,11 @@ import { VENUES, VENUES_A_LA_UNE } from "@/lib/venues";
 import type { Metadata } from "next";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
+import { JsonLd, openGraph, organisation, siteWeb } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { alternates: alternates(await getLangue(), "/") };
+  const langue = await getLangue();
+  return { alternates: alternates(langue, "/"), openGraph: openGraph(langue, "/") };
 }
 
 const LIEUX = VENUES.map((v) => ({ slug: v.slug, nom: v.nom }));
@@ -48,6 +50,7 @@ export default async function Accueil() {
 
   return (
     <>
+      <JsonLd data={[organisation(langue), siteWeb(langue)]} />
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brun-nuit">
         {/* Bannière vidéo Akesso : muette, en boucle ; image fixe si l'utilisateur limite les animations */}
