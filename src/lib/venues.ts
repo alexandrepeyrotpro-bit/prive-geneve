@@ -16,6 +16,9 @@
  * Les photos de L'Odéon, La Chaumière, Alma et MÙ sont de vraies photos Akesso
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
  */
+/** Capacités masquées sur le site tant qu'elles ne sont pas validées avec les lieux (Alexandre, 9 déc. 2026). */
+export const AFFICHER_CAPACITES = false;
+
 export type Espace = {
   nom: string;
   assis: number;

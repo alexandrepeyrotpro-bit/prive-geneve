@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { libelleCuisine, type Venue } from "@/lib/venues";
+import { AFFICHER_CAPACITES, libelleCuisine, type Venue } from "@/lib/venues";
 import { PhotoProvisoire } from "./PhotoProvisoire";
 
 export function VenueCard({ venue }: { venue: Venue }) {
@@ -31,9 +31,11 @@ export function VenueCard({ venue }: { venue: Venue }) {
       <span className="text-[14px] text-texte-doux">
         {venue.type} · {libelleCuisine(venue.cuisine)} · {venue.quartier}
       </span>
-      <span className="text-[14px] text-brun">
-        Jusqu&apos;à {venue.capaciteMax} invités
-      </span>
+      {AFFICHER_CAPACITES ? (
+        <span className="text-[14px] text-brun">
+          Jusqu&apos;à {venue.capaciteMax} invités
+        </span>
+      ) : null}
     </Link>
   );
 }
