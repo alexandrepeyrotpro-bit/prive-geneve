@@ -2,23 +2,36 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { aujourdhui, dateLongue, EVENEMENTS } from "@/lib/blog";
+import { aujourdhui, dateLongue, EVENEMENTS, localiserEvenement } from "@/lib/blog";
 import { getVenue } from "@/lib/venues";
+import { getLangue } from "@/lib/langue";
+import { alternates, lien, tr } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Agenda : les soirées à ne pas rater à Genève",
-  description:
-    "Soirées de Noël, ouvertures exceptionnelles, DJ sets : l'agenda des restaurants et bars de notre sélection à Genève.",
-  alternates: { canonical: "/agenda" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const langue = await getLangue();
+  return {
+    title: tr(langue, "Agenda : les soirées à ne pas rater à Genève", "What's on: nights not to miss in Geneva"),
+    description: tr(
+      langue,
+      "Soirées de Noël, ouvertures exceptionnelles, DJ sets : l'agenda des restaurants et bars de notre sélection à Genève.",
+      "Christmas parties, one-off openings, DJ sets: what's on at the restaurants and bars in our Geneva selection.",
+    ),
+    alternates: alternates(langue, "/agenda"),
+  };
+}
 
-export default function PageAgenda() {
+export default async function PageAgenda() {
+  const langue = await getLangue();
   return (
     <section className="bg-white">
       <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-8 px-4 py-16 sm:px-8 lg:py-20">
-        <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">L&apos;agenda</h1>
+        <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">{tr(langue, "L'agenda", "What's on")}</h1>
         <p className="max-w-[800px] text-[17px] text-texte-doux">
-          Les soirées qui se préparent dans nos adresses. Notez, réservez, trinquez.
+          {tr(
+            langue,
+            "Les soirées qui se préparent dans nos adresses. Notez, réservez, trinquez.",
+            "The nights being planned at our venues. Note them down, book, raise a glass.",
+          )}
         </p>
         <ListeAgenda />
       </div>
@@ -30,22 +43,23 @@ export default function PageAgenda() {
 async function ListeAgenda() {
   "use cache";
   cacheLife("hours");
+  const langue = await getLangue();
   const jour = aujourdhui();
   // Une ligne par date à venir, dans l'ordre.
-  const lignes = EVENEMENTS.flatMap((e) =>
+  const lignes = EVENEMENTS.map((e) => localiserEvenement(e, langue)).flatMap((e) =>
     e.dates.filter((d) => d >= jour).map((d) => ({ ...e, date: d })),
   ).sort((a, b) => a.date.localeCompare(b.date));
 
   return lignes.length === 0 ? (
           <p className="text-[17px] text-texte-doux">
-            Rien de prévu pour l&apos;instant… mais ça ne saurait tarder.
+            {tr(langue, "Rien de prévu pour l'instant… mais ça ne saurait tarder.", "Nothing planned yet… but watch this space.")}
           </p>
         ) : (
           <ul className="flex flex-col gap-6">
             {lignes.map((e) => {
               const venue = getVenue(e.lieu);
               const [, , j] = e.date.split("-");
-              const mois = dateLongue(e.date).split(" ")[1];
+              const mois = dateLongue(e.date, false, langue).split(" ")[1];
               return (
                 <li
                   key={`${e.article}-${e.date}`}
@@ -60,19 +74,19 @@ async function ListeAgenda() {
                   </time>
                   <div className="flex flex-col gap-1">
                     <span className="text-[13px] text-etiquette">
-                      {dateLongue(e.date, true)} · {e.horaire}
+                      {dateLongue(e.date, true, langue)} · {e.horaire}
                     </span>
-                    <Link href={`/blog/${e.article}`} className="text-[20px] font-bold leading-tight text-brun hover:text-or">
+                    <Link href={lien(langue, `/blog/${e.article}`)} className="text-[20px] font-bold leading-tight text-brun hover:text-or">
                       {e.titre}
                     </Link>
                     {venue && (
-                      <Link href={`/lieux/${venue.slug}`} className="text-[15px] font-semibold text-brun underline decoration-or decoration-2 underline-offset-4">
+                      <Link href={lien(langue, `/lieux/${venue.slug}`)} className="text-[15px] font-semibold text-brun underline decoration-or decoration-2 underline-offset-4">
                         {venue.nom}
                       </Link>
                     )}
                     <p className="text-[15px] text-texte-doux">{e.resume}</p>
                   </div>
-                  <Link href={`/blog/${e.article}`} className="relative hidden aspect-[4/5] overflow-hidden rounded-xl sm:block">
+                  <Link href={lien(langue, `/blog/${e.article}`)} className="relative hidden aspect-[4/5] overflow-hidden rounded-xl sm:block">
                     <Image src={e.visuel.src} alt={e.visuel.alt} fill sizes="120px" className="object-cover" />
                   </Link>
                 </li>

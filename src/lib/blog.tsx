@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ARTICLES_EN, EVENEMENTS_EN } from "./blog-en";
+import { locale, type Langue } from "./i18n";
 
 /**
  * Blog et agenda (ajoutés le 9 déc. 2026 à la demande d'Alexandre).
@@ -321,14 +323,37 @@ export function getArticle(slug: string) {
   return ARTICLES.find((a) => a.slug === slug);
 }
 
-export function articlesTries() {
-  return [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
+const traduireImage = (img: Image, alts: Record<string, string>): Image => ({ ...img, alt: alts[img.src] ?? img.alt });
+
+/** Article dans la langue de la page (textes anglais dans blog-en.tsx). */
+export function localiserArticle(a: Article, langue: Langue): Article {
+  const en = langue === "en" ? ARTICLES_EN[a.slug] : undefined;
+  if (!en) return a;
+  return {
+    ...a,
+    titre: en.titre,
+    resume: en.resume,
+    contenu: en.contenu,
+    couverture: traduireImage(a.couverture, en.alts),
+    visuels: a.visuels?.map((v) => traduireImage(v, en.alts)),
+  };
+}
+
+/** Soirée de l'agenda dans la langue de la page. */
+export function localiserEvenement(e: Evenement, langue: Langue): Evenement {
+  const en = langue === "en" ? EVENEMENTS_EN[e.article] : undefined;
+  if (!en) return e;
+  return { ...e, titre: en.titre, horaire: en.horaire, resume: en.resume, visuel: { ...e.visuel, alt: en.alt } };
+}
+
+export function articlesTries(langue: Langue = "fr") {
+  return [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date)).map((a) => localiserArticle(a, langue));
 }
 
 /** « 9 décembre 2026 » à partir de AAAA-MM-JJ, sans décalage de fuseau. */
-export function dateLongue(iso: string, avecJour = false) {
+export function dateLongue(iso: string, avecJour = false, langue: Langue = "fr") {
   const [a, m, j] = iso.split("-").map(Number);
-  return new Intl.DateTimeFormat("fr-CH", {
+  return new Intl.DateTimeFormat(locale(langue), {
     weekday: avecJour ? "long" : undefined,
     day: "numeric",
     month: "long",

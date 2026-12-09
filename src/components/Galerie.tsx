@@ -1,16 +1,17 @@
 import Image from "next/image";
 import type { Venue } from "@/lib/venues";
+import { tr, type Langue } from "@/lib/i18n";
 import { PhotoProvisoire } from "./PhotoProvisoire";
 
 /** Galerie de la fiche lieu : une grande photo et quatre petites, puis les suivantes par rangées de quatre. */
-export function Galerie({ venue }: { venue: Venue }) {
+export function Galerie({ venue, langue = "fr" }: { venue: Venue; langue?: Langue }) {
   const photos = venue.photos ?? [];
   if (photos.length === 0) {
     return (
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:grid-rows-2">
         <PhotoProvisoire
           teinte={venue.teinte}
-          legende="Photos Akesso à venir"
+          legende={tr(langue, "Photos Akesso à venir", "Akesso photos coming soon")}
           className="col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto"
         />
         <PhotoProvisoire teinte="#e3d5c0" className="aspect-square" />

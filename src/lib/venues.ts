@@ -1,3 +1,6 @@
+import type { Langue } from "./i18n";
+import { VENUES_EN } from "./venues-en";
+
 /**
  * Lieux partenaires pressentis.
  *
@@ -29,21 +32,22 @@ export type Espace = {
 export type Photo = { src: string; alt: string };
 
 export const CUISINES = [
-  { slug: "francaise", label: "Française" },
-  { slug: "gastronomique", label: "Gastronomique" },
-  { slug: "fusion", label: "Fusion" },
-  { slug: "mediterraneenne", label: "Méditerranéenne" },
-  { slug: "tapas-vins", label: "Tapas et vins" },
-  { slug: "italienne", label: "Italienne" },
-  { slug: "latino", label: "Latino" },
-  { slug: "cafe-brunch", label: "Café et brunch" },
-  { slug: "bar-cocktails", label: "Bar à cocktails" },
+  { slug: "francaise", label: "Française", en: "French" },
+  { slug: "gastronomique", label: "Gastronomique", en: "Fine dining" },
+  { slug: "fusion", label: "Fusion", en: "Fusion" },
+  { slug: "mediterraneenne", label: "Méditerranéenne", en: "Mediterranean" },
+  { slug: "tapas-vins", label: "Tapas et vins", en: "Tapas and wine" },
+  { slug: "italienne", label: "Italienne", en: "Italian" },
+  { slug: "latino", label: "Latino", en: "Latin American" },
+  { slug: "cafe-brunch", label: "Café et brunch", en: "Café and brunch" },
+  { slug: "bar-cocktails", label: "Bar à cocktails", en: "Cocktail bar" },
 ] as const;
 
 export type CuisineSlug = (typeof CUISINES)[number]["slug"];
 
-export function libelleCuisine(slug: string): string | undefined {
-  return CUISINES.find((c) => c.slug === slug)?.label;
+export function libelleCuisine(slug: string, langue: Langue = "fr"): string | undefined {
+  const c = CUISINES.find((x) => x.slug === slug);
+  return c ? (langue === "en" ? c.en : c.label) : undefined;
 }
 
 export type Venue = {
@@ -512,4 +516,20 @@ export function estALaUne(v: Venue) {
 
 export function getVenue(slug: string): Venue | undefined {
   return VENUES.find((v) => v.slug === slug);
+}
+
+/** Fiche dans la langue de la page : en anglais, les textes viennent de venues-en.ts. */
+export function localiser(v: Venue, langue: Langue): Venue {
+  const en = langue === "en" ? VENUES_EN[v.slug] : undefined;
+  if (!en) return v;
+  return {
+    ...v,
+    type: en.type,
+    accroche: en.accroche,
+    description: en.description,
+    espaces: v.espaces.map((e, i) => ({ ...e, nom: en.espaces[i] ?? e.nom })),
+    menus: v.menus.map((m, i) => ({ ...m, nom: en.menus[i]?.nom ?? m.nom, detail: en.menus[i]?.detail ?? m.detail })),
+    photos: v.photos?.map((p, i) => ({ ...p, alt: en.photos[i] ?? p.alt })),
+    couverture: v.couverture && { ...v.couverture, alt: en.couverture ?? v.couverture.alt },
+  };
 }
