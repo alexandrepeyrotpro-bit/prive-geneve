@@ -62,8 +62,7 @@ export default function Accueil() {
             Privatisez votre restaurant et bar à Genève.
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
-            Pot de départ, 40 ans de Julie ou EVJF qui promet : trouvez le lieu en 2 minutes,
-            la gueule de bois reste à votre charge.
+            Pot de départ, 40 ans de Julie ou EVJF qui promet : trouvez le lieu en 2 minutes.
           </p>
           <BarreRecherche />
           <BandeauPartenaires />

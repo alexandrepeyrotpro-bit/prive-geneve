@@ -1,5 +1,6 @@
 import Form from "next/form";
 import { BUDGETS, OCCASIONS } from "@/lib/occasions";
+import { ChampDate } from "./ChampDate";
 
 const champ =
   "flex flex-col gap-1 px-5 py-3 lg:px-6 rounded-[28px] focus-within:bg-sable/60 transition-colors";
@@ -28,7 +29,7 @@ export function BarreRecherche() {
       </label>
       <label className={`${champ} lg:w-[176px]`}>
         <span className={etiquette}>Date</span>
-        <input type="date" name="date" className={saisie} />
+        <ChampDate className={saisie} />
       </label>
       <label className={`${champ} lg:w-[166px]`}>
         <span className={etiquette}>Invités</span>
