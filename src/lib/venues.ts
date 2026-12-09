@@ -269,6 +269,13 @@ export const VENUES: Venue[] = [
     ],
     occasions: ["entreprise", "anniversaire"],
     teinte: "#d3bfa3",
+    photos: [
+      { src: "/lieux/ciro-trattoria/salle.jpg", alt: "La salle lumineuse de Ciro Trattoria, nappes blanches et chaises vert sauge" },
+      { src: "/lieux/ciro-trattoria/salle-pierre.jpg", alt: "La salle en pierre de Ciro Trattoria, banquette en cuir" },
+      { src: "/lieux/ciro-trattoria/ravioli.jpg", alt: "Raviolis aux champignons chez Ciro Trattoria" },
+      { src: "/lieux/ciro-trattoria/paccheri.jpg", alt: "Paccheri au pesto servis à table chez Ciro Trattoria" },
+      { src: "/lieux/ciro-trattoria/gnocchi.jpg", alt: "Gnocchi et parmesan chez Ciro Trattoria" },
+    ],
     fictif: true,
   },
   {
