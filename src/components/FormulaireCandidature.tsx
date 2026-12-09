@@ -56,7 +56,7 @@ export function FormulaireCandidature() {
         <textarea id="message" name="message" rows={3} defaultValue={v.message} className={classeSaisie} />
       </Champ>
       <div className="sm:col-span-2">
-        <BoutonEnvoi enCours={enCours}>Je rejoins la sélection</BoutonEnvoi>
+        <BoutonEnvoi enCours={enCours}>Je souhaite rejoindre la sélection</BoutonEnvoi>
       </div>
     </form>
   );
