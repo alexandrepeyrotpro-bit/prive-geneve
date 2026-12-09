@@ -12,6 +12,7 @@ create table if not exists public.demandes (
   lieu text,               -- slugs des lieux choisis, séparés par des virgules
   cuisines text,           -- types de cuisine cochés, séparés par des virgules (9 déc. 2026)
   types_etablissement text, -- types d'établissement cochés, séparés par des virgules (9 déc. 2026)
+  animations text,         -- animations et services souhaités (DJ, magicien…), séparés par des virgules
   envies text,
   prenom text not null,
   nom text not null,
