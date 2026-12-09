@@ -44,13 +44,13 @@ export default async function PageArticle({
           <Link href="/blog" className="hover:text-brun">
             Blog
           </Link>{" "}
-          / <span className="text-brun">{venue?.nom}</span>
+          / <span className="text-brun">{venue?.nom ?? article.nomLieu}</span>
         </nav>
 
         <header className="flex flex-col gap-4">
           <span className="flex items-center gap-2 text-[14px] text-etiquette">
             <EtiquetteNouveau date={article.date} />
-            {venue?.nom} · <time dateTime={article.date}>{dateLongue(article.date)}</time>
+            {venue?.nom ?? article.nomLieu} · <time dateTime={article.date}>{dateLongue(article.date)}</time>
           </span>
           <h1 className="text-[36px] font-bold text-brun sm:text-[48px]">{article.titre}</h1>
           <p className="text-[19px] text-texte-doux">{article.resume}</p>

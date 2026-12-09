@@ -37,7 +37,7 @@ export default function PageBlog() {
                 </div>
                 <span className="flex items-center gap-2 text-[13px] text-etiquette">
                   <EtiquetteNouveau date={a.date} />
-                  {getVenue(a.lieu)?.nom} · {dateLongue(a.date)}
+                  {getVenue(a.lieu)?.nom ?? a.nomLieu} · {dateLongue(a.date)}
                 </span>
                 <span className="text-[22px] font-bold leading-tight text-brun group-hover:text-or">
                   {a.titre}
