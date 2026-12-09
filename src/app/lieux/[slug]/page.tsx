@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { BandeauFictif } from "@/components/BandeauFictif";
 import { Galerie } from "@/components/Galerie";
 import { occasionLabel } from "@/lib/occasions";
-import { getVenue, VENUES } from "@/lib/venues";
+import { AFFICHER_CAPACITES, getVenue, VENUES } from "@/lib/venues";
 
 export function generateStaticParams() {
   return VENUES.map((v) => ({ slug: v.slug }));
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/lieux/[slug]">): 
   if (!venue) return {};
   return {
     title: `Privatiser ${venue.nom}`,
-    description: `${venue.accroche} Jusqu'à ${venue.capaciteMax} invités, offre sur demande sous 48 h.`,
+    description: `${venue.accroche} Offre sur demande sous 48 h.`,
     // Contenu d'exemple : on ne l'expose pas aux moteurs de recherche.
     robots: venue.fictif ? { index: false, follow: true } : undefined,
     openGraph: venue.photos?.[0] ? { images: [venue.photos[0].src] } : undefined,
@@ -67,9 +67,11 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
                 {venue.espaces.map((e) => (
                   <li key={e.nom} className="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
                     <span className="font-semibold text-brun">{e.nom}</span>
-                    <span className="text-[14px] text-texte-doux">
-                      {e.assis ? `${e.assis} assis · ` : ""}{e.debout} debout
-                    </span>
+                    {AFFICHER_CAPACITES ? (
+                      <span className="text-[14px] text-texte-doux">
+                        {e.assis ? `${e.assis} assis · ` : ""}{e.debout} debout
+                      </span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -98,7 +100,9 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
           <aside className="h-fit rounded-[24px] bg-brun p-7 text-white lg:sticky lg:top-28">
             <p className="text-[13px] font-semibold text-or">Privatiser {venue.nom}</p>
             <p className="mt-3 text-[28px] font-bold">Prix sur demande</p>
-            <p className="mt-1 text-[15px] text-creme-texte">Jusqu&apos;à {venue.capaciteMax} invités</p>
+            {AFFICHER_CAPACITES ? (
+              <p className="mt-1 text-[15px] text-creme-texte">Jusqu&apos;à {venue.capaciteMax} invités</p>
+            ) : null}
             <Link
               href={lienDemande}
               className="mt-6 block rounded-[32px] bg-white px-8 py-4 text-center text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
