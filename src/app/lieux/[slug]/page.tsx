@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BandeauFictif } from "@/components/BandeauFictif";
 import { Galerie } from "@/components/Galerie";
 import { occasionLabel } from "@/lib/occasions";
 import { AFFICHER_CAPACITES, getVenue, VENUES } from "@/lib/venues";
@@ -40,7 +39,6 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
           / <span className="text-brun">{venue.nom}</span>
         </nav>
 
-        {venue.fictif ? <BandeauFictif photosReelles={Boolean(venue.photos?.length)} partenaire={venue.partenaire} /> : null}
 
         <Galerie venue={venue} />
 
