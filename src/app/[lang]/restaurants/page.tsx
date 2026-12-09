@@ -5,6 +5,7 @@ import { OFFRE } from "@/lib/offre";
 import { VENUES } from "@/lib/venues";
 import { getLangue } from "@/lib/langue";
 import { alternates, tr, type Langue } from "@/lib/i18n";
+import { EMAIL_CONTACT } from "@/lib/marque";
 
 /** Places d'inscription gratuite restantes : 30 moins les restaurants et bars présents sur la page Lieux. */
 const inscrits = VENUES.length;
@@ -218,6 +219,13 @@ export default async function PageRestaurants() {
                 "Laissez-nous vos coordonnées : nous vous rappelons pour présenter la plateforme et planifier le shooting. Promis, on ne vous vendra pas de cuisine équipée.",
                 "Leave us your details: we'll call you back to present the platform and plan the photo shoot. And no, we won't try to sell you a fitted kitchen.",
               )}
+            </p>
+            <p className="text-[15px] text-creme-texte">
+              {t("Une question avant de vous lancer ? Écrivez-nous à ", "A question before you sign up? Email us at ")}
+              <a href={`mailto:${EMAIL_CONTACT}`} className="font-semibold text-white underline underline-offset-4">
+                {EMAIL_CONTACT}
+              </a>
+              .
             </p>
             <dl className="mt-6 flex flex-col gap-5">
               {FAQ[langue].map((f) => (
