@@ -4,8 +4,8 @@ import { FormulaireCandidature } from "@/components/FormulaireCandidature";
 import { OFFRE } from "@/lib/offre";
 import { VENUES } from "@/lib/venues";
 
-/** Places d'inscription gratuite restantes : 30 moins les restaurants et bars partenaires du site. */
-const inscrits = VENUES.filter((v) => v.partenaire).length;
+/** Places d'inscription gratuite restantes : 30 moins les restaurants et bars présents sur la page Lieux. */
+const inscrits = VENUES.length;
 const restantes = Math.max(0, OFFRE.placesGratuites - inscrits);
 
 export const metadata: Metadata = {
