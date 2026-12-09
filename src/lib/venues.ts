@@ -497,6 +497,19 @@ export const VENUES_A_LA_UNE = ["silex", "l-odeon", "ciro-trattoria", "alma", "l
   .map((slug) => VENUES.find((v) => v.slug === slug))
   .filter((v): v is Venue => Boolean(v));
 
+/** Lieux pour la page Lieux : ceux « à la une » d'abord (dans leur ordre), puis les autres. */
+export function lieuxALaUneDabord(lieux: Venue[]): Venue[] {
+  const rang = (v: Venue) => {
+    const i = VENUES_A_LA_UNE.indexOf(v);
+    return i === -1 ? VENUES_A_LA_UNE.length : i;
+  };
+  return [...lieux].sort((a, b) => rang(a) - rang(b));
+}
+
+export function estALaUne(v: Venue) {
+  return VENUES_A_LA_UNE.includes(v);
+}
+
 export function getVenue(slug: string): Venue | undefined {
   return VENUES.find((v) => v.slug === slug);
 }

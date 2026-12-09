@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { VenueCard } from "@/components/VenueCard";
 import Link from "next/link";
 import { Suspense } from "react";
-import { CUISINES, VENUES, libelleCuisine } from "@/lib/venues";
+import { CUISINES, VENUES, estALaUne, libelleCuisine, lieuxALaUneDabord } from "@/lib/venues";
 
 export const metadata: Metadata = {
   title: "Lieux à privatiser à Genève",
@@ -18,9 +18,9 @@ const pastilleInactive = `${pastille} bg-white text-brun hover:bg-sable`;
 function Grille({ lieux }: { lieux: typeof VENUES }) {
   return (
     <ul className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
-      {lieux.map((v) => (
+      {lieuxALaUneDabord(lieux).map((v) => (
         <li key={v.slug}>
-          <VenueCard venue={v} />
+          <VenueCard venue={v} coeur={estALaUne(v)} />
         </li>
       ))}
     </ul>
