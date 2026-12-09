@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AFFICHER_CAPACITES, libelleCuisine, type Venue } from "@/lib/venues";
 import { PhotoProvisoire } from "./PhotoProvisoire";
 
-export function VenueCard({ venue }: { venue: Venue }) {
+export function VenueCard({ venue, coeur = false }: { venue: Venue; coeur?: boolean }) {
   const couverture = venue.couverture ?? venue.photos?.[0];
   return (
     <Link href={`/lieux/${venue.slug}`} className="group flex flex-col gap-[10px]">
@@ -16,6 +16,14 @@ export function VenueCard({ venue }: { venue: Venue }) {
             sizes="(min-width: 1280px) 282px, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
+          {coeur && (
+            <span className="absolute top-3 right-3 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]" title="À la une">
+              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-white" aria-hidden>
+                <path d="M12 21s-7.5-4.6-10-9.5C.5 8.3 2.4 4.5 6 4.5c2.2 0 3.6 1.2 4.5 2.5h3C14.4 5.7 15.8 4.5 18 4.5c3.6 0 5.5 3.8 4 7-2.5 4.9-10 9.5-10 9.5z" />
+              </svg>
+              <span className="sr-only">À la une</span>
+            </span>
+          )}
         </div>
       ) : (
         <PhotoProvisoire
