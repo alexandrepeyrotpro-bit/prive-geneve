@@ -345,6 +345,13 @@ export const VENUES: Venue[] = [
       { nom: "Repas assis", prix: 60, detail: "Dès 13 personnes : menu 3, 4 ou 5 plats et gâteau d'anniversaire" },
     ],
     occasions: ["entreprise", "anniversaire"],
+    photos: [
+      { src: "/lieux/fresha/salle.jpg", alt: "La grande salle lumineuse de Fresha, tables dressées et baies vitrées" },
+      { src: "/lieux/fresha/salle-2.jpg", alt: "La salle de Fresha, banquettes bleues et bonsaï devant les baies vitrées" },
+      { src: "/lieux/fresha/salle-banquettes.jpg", alt: "Banquettes en velours bleu et mur végétal chez Fresha" },
+      { src: "/lieux/fresha/banquettes.jpg", alt: "Coin banquettes, mur de pierre et mur végétal chez Fresha" },
+      { src: "/lieux/fresha/tables.jpg", alt: "Longues tables dressées dans la salle de Fresha" },
+    ],
     teinte: "#dccbb2",
     fictif: false,
     partenaire: true,
