@@ -245,9 +245,11 @@ export const VENUES: Venue[] = [
     ],
     occasions: ["entreprise", "anniversaire"],
     photos: [
+      { src: "/lieux/les-trois-verres/salle.jpg", alt: "La salle des Trois Verres, lustre, murs en pierre et grande fresque au logo" },
       { src: "/lieux/les-trois-verres/table.jpg", alt: "Table dressée aux Trois Verres, plats et verres de vin" },
       { src: "/lieux/les-trois-verres/oeufs-truffe.jpg", alt: "Truffe râpée sur des œufs au plat aux Trois Verres" },
       { src: "/lieux/les-trois-verres/dessert.jpg", alt: "Moelleux au chocolat, crème et cerises aux Trois Verres" },
+      { src: "/lieux/les-trois-verres/bar.jpg", alt: "Le bar et les lustres des Trois Verres" },
     ],
     teinte: "#d2bf9f",
     fictif: true,
