@@ -14,7 +14,8 @@ import { VENUES_EN } from "./venues-en";
  * 9 déc. 2026 : Alma, Fresha et Les Trois Verres sont partenaires confirmés ; adresse, cuisine et
  * description viennent de leurs sites. Fresha : espaces et menus réels (fresha-restaurant.ch/evenements-prives).
  * Alma : menus et Cobá (20 pers.) d'après sa brochure événements (9 déc.) ; capacité de la grande salle à confirmer.
- * Trois Verres : capacités et menus encore à valider.
+ * Fresha et Trois Verres : espaces, capacités, formules groupes et horaires envoyés par leur groupe (LBFM)
+ * le 9 déc. 2026 (mail + plaquettes), donc affichés (capacitesValidees) et indexés.
  * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités et menus inconnus ; adresse rue Dancet 17 (affiche de la soirée pull moche).
  * Les photos sont des photos Akesso, sauf celles de MÙ et du Kiosque des Bastions
  * (champ photosAkesso: false, confirmé par Alexandre le 9 déc. 2026)
@@ -25,8 +26,10 @@ export const AFFICHER_CAPACITES = false;
 
 export type Espace = {
   nom: string;
-  assis: number;
-  debout: number;
+  assis?: number;
+  debout?: number;
+  /** Capacité donnée sans distinction assis/debout. */
+  personnes?: number;
 };
 
 export type Photo = { src: string; alt: string };
@@ -72,6 +75,10 @@ export type Venue = {
   /** Photo des cartes (accueil, /lieux) si elle diffère de la 1re de la galerie. */
   couverture?: Photo;
   fictif: boolean;
+  /** Capacités confirmées par le lieu : affichées même si AFFICHER_CAPACITES est faux. */
+  capacitesValidees?: boolean;
+  /** Jours et horaires possibles pour une privatisation (donnés par le lieu). */
+  horaires?: string;
   /** false si les photos ne viennent pas d'Akesso : pas de mention « Photo Akesso » (9 déc. 2026). */
   photosAkesso?: boolean;
   /** Partenaire confirmé par Alexandre (infos publiques reprises de son site, le reste à valider). */
@@ -260,16 +267,22 @@ export const VENUES: Venue[] = [
     type: "Restaurant",
     cuisine: "italienne",
     quartier: "Plainpalais",
-    capaciteMax: 50,
-    prixDes: 60,
+    capaciteMax: 120,
+    prixDes: 75,
     accroche: "Italien raffiné et cave de 240 vins, à deux pas du Victoria Hall.",
     description:
-      "Rue Hornung, un restaurant italien aux murs de pierre et lustres en verre de Murano. Le chef Daniele Piccinini cuisine les produits de saison, Angelo Ruggeri accueille en salle, et l'œnothèque compte plus de 240 références d'Italie, de France et de Suisse. Anniversaires, repas d'affaires et fêtes privées sur demande.",
-    espaces: [{ nom: "Salle entière", assis: 40, debout: 50 }],
+      "Rue Hornung, entre le quartier des banques et les théâtres, un bistrot italien chic doublé d'une œnothèque. Pierres apparentes, parquet, grandes baies vitrées et trois lustres en verre de Murano, dont une pièce unique de 2 000 ornements soufflés à la main. Le chef Daniele Piccinini signe une cuisine bistronomique de saison, la cave aligne plus de 240 vins d'Italie, de Suisse et de France. Déjeuner ou dîner assis, cocktail dînatoire avec ou sans piste de danse : l'équipe events vous accompagne jusqu'au dernier invité.",
+    espaces: [
+      { nom: "Salle principale", assis: 80, debout: 120 },
+      { nom: "Bar" },
+      { nom: "Terrasse ouverte toute l'année", personnes: 60 },
+    ],
     menus: [
-      { nom: "Menu de fête", prix: 60, detail: "Antipasti, pâtes signature, tiramisù maison" },
+      { nom: "Cocktail", prix: 75, detail: "Dès 20 personnes : pièces froides et chaudes, salées et sucrées, sélection de boissons" },
+      { nom: "Repas", prix: 75, detail: "Dès 16 personnes : menu 3, 4 ou 5 plats ou sur mesure, gâteau d'anniversaire et boissons" },
     ],
     occasions: ["entreprise", "anniversaire"],
+    horaires: "Du lundi au mercredi de 8 h à minuit, le jeudi jusqu'à 1 h, le vendredi et le samedi jusqu'à 2 h",
     photos: [
       { src: "/lieux/les-trois-verres/salle.jpg", alt: "La salle des Trois Verres, lustre, murs en pierre et grande fresque au logo" },
       { src: "/lieux/les-trois-verres/table.jpg", alt: "Table dressée aux Trois Verres, plats et verres de vin" },
@@ -278,7 +291,8 @@ export const VENUES: Venue[] = [
       { src: "/lieux/les-trois-verres/bar.jpg", alt: "Le bar et les lustres des Trois Verres" },
     ],
     teinte: "#d2bf9f",
-    fictif: true,
+    fictif: false,
+    capacitesValidees: true,
     partenaire: true,
   },
   {
@@ -374,24 +388,25 @@ export const VENUES: Venue[] = [
     type: "Restaurant",
     cuisine: "italienne",
     quartier: "Plan-les-Ouates",
-    capaciteMax: 250,
+    capaciteMax: 550,
     prixDes: 55,
     accroche: "Restaurant, pizzeria, bar et coffee shop : six espaces à privatiser.",
     description:
-      "Route de Saint-Julien, un grand lieu de vie lumineux qui réunit restaurant, pizzeria, bar, comptoir et coffee shop, avec deux terrasses. Six espaces privatisables dès 20 personnes, une équipe dédiée aux événements, du déjeuner d'équipe au dîner assis et à la soirée dansante.",
+      "Route de Saint-Julien, un grand lieu de vie lumineux qui réunit restaurant, pizzeria, bar, comptoir healthy et coffee shop, avec deux terrasses. 390 m² à l'intérieur, 350 m² dehors, jusqu'à 550 personnes. Les six espaces se privatisent ensemble ou séparément, dès 20 personnes : salon privé pour une réunion, terrasse pour un walking buffet, bar et coin lounge pour l'apéro, grande salle pour un dîner assis ou un cocktail avec piste de danse. Une équipe events s'occupe de tout, de la scénographie aux animations.",
     espaces: [
       { nom: "Salle du restaurant (130 m²)", assis: 120, debout: 250 },
       { nom: "Grande terrasse (260 m²)", assis: 130, debout: 240 },
       { nom: "Salon Fresha (88 m²)", assis: 60, debout: 80 },
-      { nom: "Bar (90 m²)", assis: 0, debout: 70 },
+      { nom: "Bar (90 m²)", debout: 70 },
       { nom: "Petite terrasse (89 m²)", assis: 40, debout: 70 },
       { nom: "Coffee shop (80 m²)", assis: 30, debout: 60 },
     ],
     menus: [
-      { nom: "Cocktail dînatoire", prix: 55, detail: "Dès 20 personnes : bouchées, plats à partager, live cooking" },
-      { nom: "Repas assis", prix: 60, detail: "Dès 13 personnes : menu 3, 4 ou 5 plats et gâteau d'anniversaire" },
+      { nom: "Cocktail", prix: 60, detail: "Dès 20 personnes : pièces salées et sucrées, mets à partager et boissons" },
+      { nom: "Repas", prix: 60, detail: "Dès 15 personnes : menu 3, 4 ou 5 plats, ou sur mesure, avec boissons" },
     ],
-    occasions: ["entreprise", "anniversaire"],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
+    horaires: "Tous les jours de 8 h à minuit, horaires adaptables sur demande",
     photos: [
       { src: "/lieux/fresha/salle.jpg", alt: "La grande salle lumineuse de Fresha, tables dressées et baies vitrées" },
       { src: "/lieux/fresha/salle-2.jpg", alt: "La salle de Fresha, banquettes bleues et bonsaï devant les baies vitrées" },
@@ -401,6 +416,7 @@ export const VENUES: Venue[] = [
     ],
     teinte: "#dccbb2",
     fictif: false,
+    capacitesValidees: true,
     partenaire: true,
   },
   {
@@ -527,6 +543,7 @@ export function localiser(v: Venue, langue: Langue): Venue {
     type: en.type,
     accroche: en.accroche,
     description: en.description,
+    horaires: en.horaires ?? v.horaires,
     espaces: v.espaces.map((e, i) => ({ ...e, nom: en.espaces[i] ?? e.nom })),
     menus: v.menus.map((m, i) => ({ ...m, nom: en.menus[i]?.nom ?? m.nom, detail: en.menus[i]?.detail ?? m.detail })),
     photos: v.photos?.map((p, i) => ({ ...p, alt: en.photos[i] ?? p.alt })),

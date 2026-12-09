@@ -55,7 +55,7 @@ export function VenueCard({
       <span className="text-[14px] text-texte-doux">
         {venue.type} · {libelleCuisine(venue.cuisine, langue)} · {venue.quartier}
       </span>
-      {AFFICHER_CAPACITES ? (
+      {AFFICHER_CAPACITES || venue.capacitesValidees ? (
         <span className="text-[14px] text-brun">
           {t(`Jusqu'à ${venue.capaciteMax} invités`, `Up to ${venue.capaciteMax} guests`)}
         </span>

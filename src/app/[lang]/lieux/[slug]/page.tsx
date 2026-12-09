@@ -55,6 +55,7 @@ export default async function FicheLieu({
   if (!brut) notFound();
   const venue = localiser(brut, langue);
 
+  const capacites = AFFICHER_CAPACITES || venue.capacitesValidees;
   const lienDemande = lien(langue, `/demande?lieu=${venue.slug}&source=fiche-${venue.slug}`);
 
   return (
@@ -114,10 +115,15 @@ export default async function FicheLieu({
                     className="flex flex-wrap items-center justify-between gap-2 px-5 py-4"
                   >
                     <span className="font-semibold text-brun">{e.nom}</span>
-                    {AFFICHER_CAPACITES ? (
+                    {capacites && (e.assis || e.debout || e.personnes) ? (
                       <span className="text-[14px] text-texte-doux">
-                        {e.assis ? `${e.assis} ${t("assis", "seated")} · ` : ""}
-                        {e.debout} {t("debout", "standing")}
+                        {[
+                          e.assis ? `${e.assis} ${t("assis", "seated")}` : null,
+                          e.debout ? `${e.debout} ${t("debout", "standing")}` : null,
+                          e.personnes ? `${e.personnes} ${t("personnes", "guests")}` : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </span>
                     ) : null}
                   </li>
@@ -125,10 +131,17 @@ export default async function FicheLieu({
               </ul>
             </section>
 
+            {venue.horaires ? (
+              <section className="flex flex-col gap-2">
+                <h2 className="text-[24px] font-bold text-brun">{t("Quand privatiser", "When you can book")}</h2>
+                <p className="text-[16px] text-texte-doux">{venue.horaires}</p>
+              </section>
+            ) : null}
+
             {venue.menus.length > 0 ? (
               <section className="flex flex-col gap-4">
                 <h2 className="text-[24px] font-bold text-brun">
-                  {t("Exemples de menus", "Sample menus")}
+                  {venue.capacitesValidees ? t("Formules pour les groupes", "Group packages") : t("Exemples de menus", "Sample menus")}
                 </h2>
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {venue.menus.map((m) => (
@@ -159,7 +172,7 @@ export default async function FicheLieu({
               {t(`Privatiser ${venue.nom}`, `Book ${venue.nom}`)}
             </p>
             <p className="mt-3 text-[28px] font-bold">{t("Prix sur demande", "Price on request")}</p>
-            {AFFICHER_CAPACITES ? (
+            {capacites ? (
               <p className="mt-1 text-[15px] text-creme-texte">
                 {t(`Jusqu'à ${venue.capaciteMax} invités`, `Up to ${venue.capaciteMax} guests`)}
               </p>
