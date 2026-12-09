@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { articlesTries, dateLongue } from "@/lib/blog";
 import { getVenue } from "@/lib/venues";
+import { EtiquetteNouveau } from "@/components/Nouveau";
 
 export const metadata: Metadata = {
   title: "Le blog : les nouvelles des restos et bars de Genève",
@@ -34,7 +35,8 @@ export default function PageBlog() {
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <span className="text-[13px] text-etiquette">
+                <span className="flex items-center gap-2 text-[13px] text-etiquette">
+                  <EtiquetteNouveau date={a.date} />
                   {getVenue(a.lieu)?.nom} · {dateLongue(a.date)}
                 </span>
                 <span className="text-[22px] font-bold leading-tight text-brun group-hover:text-or">

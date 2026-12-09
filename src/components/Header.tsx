@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { LienLogo } from "./LienLogo";
 import { Logo } from "./Logo";
+import { PastilleBlog } from "./Nouveau";
 
-const LIENS: { href: string; label: string; large?: boolean }[] = [
+const LIENS: { href: string; label: string; large?: boolean; pastille?: boolean }[] = [
   { href: "/lieux", label: "Lieux" },
   { href: "/agenda", label: "Agenda" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Blog", pastille: true },
   // Masqué entre 1024 et 1280 px pour que le menu tienne sur une ligne.
   { href: "/#comment-ca-marche", label: "Comment ça marche", large: true },
   { href: "/restaurants", label: "Espace restaurants" },
@@ -40,6 +41,7 @@ export function Header() {
               className={`whitespace-nowrap text-[15px] text-brun hover:text-texte-doux ${l.large ? "hidden xl:inline" : ""}`}
             >
               {l.label}
+              {l.pastille && <PastilleBlog />}
             </Link>
           ))}
           <Link
@@ -63,6 +65,7 @@ export function Header() {
                 className="rounded-lg px-3 py-2 text-[15px] text-brun hover:bg-sable"
               >
                 {l.label}
+                {l.pastille && <PastilleBlog />}
               </Link>
             ))}
             <Link

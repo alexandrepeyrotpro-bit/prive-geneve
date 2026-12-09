@@ -239,3 +239,13 @@ export function dateLongue(iso: string, avecJour = false) {
 export function aujourdhui() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(new Date());
 }
+
+/** Un article reste « Nouveau » pendant 7 jours après sa date de publication. */
+export function estNouveau(date: string, jour = aujourdhui()) {
+  const ecart = (Date.parse(jour) - Date.parse(date)) / 86_400_000;
+  return ecart >= 0 && ecart < 7;
+}
+
+export function nombreNouveaux(jour = aujourdhui()) {
+  return ARTICLES.filter((a) => estNouveau(a.date, jour)).length;
+}
