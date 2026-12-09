@@ -28,7 +28,7 @@ export function FormulaireDemande({
         <span className="text-[48px] font-bold text-or">✓</span>
         <h2 className="text-[26px] font-bold text-brun">Votre demande est envoyée.</h2>
         <p className="max-w-[560px] text-[16px] text-texte-doux">
-          Nous la transmettons aux lieux qui correspondent à votre fête. Vous recevez leurs offres
+          Nous la transmettons aux lieux qui correspondent à votre événement. Vous recevez leurs offres
           sous 48 h, par e-mail ou par téléphone.
         </p>
         <Link href="/lieux" className="text-[15px] font-semibold text-brun underline underline-offset-4">
@@ -61,7 +61,7 @@ export function FormulaireDemande({
       ) : null}
 
       <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <legend className="mb-5 text-[20px] font-bold text-brun">Votre fête</legend>
+        <legend className="mb-5 text-[20px] font-bold text-brun">Votre événement</legend>
         <Champ libelle="Occasion" nom="occasion" erreur={e.occasion}>
           <select id="occasion" name="occasion" defaultValue={v.occasion ?? ""} className={classeSaisie} {...invalide("occasion")}>
             <option value="" disabled>
