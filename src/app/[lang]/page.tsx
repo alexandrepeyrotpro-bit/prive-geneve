@@ -2,7 +2,6 @@ import { getImageProps } from "next/image";
 import { Suspense } from "react";
 import Link from "next/link";
 import { BandeauPartenaires } from "@/components/BandeauPartenaires";
-import { BarreRecherche } from "@/components/BarreRecherche";
 import { VenueCard } from "@/components/VenueCard";
 import { FormulaireDemande } from "@/components/FormulaireDemande";
 import { VENUES, VENUES_A_LA_UNE } from "@/lib/venues";
@@ -83,8 +82,12 @@ export default async function Accueil() {
               "Leaving drinks, Julie's 40th or a hen party with big plans: find the venue in 2 minutes.",
             )}
           </p>
-          <BarreRecherche />
-          <BandeauPartenaires />
+          <a
+            href="#formulaire"
+            className="rounded-[32px] bg-white px-8 py-[18px] text-[16px] font-semibold text-brun transition-colors hover:bg-sable bouton-pop"
+          >
+            {t("Trouver mon lieu", "Find my venue")}
+          </a>
         </div>
       </section>
 
@@ -126,6 +129,13 @@ export default async function Accueil() {
           <Suspense fallback={<div className="h-[900px] rounded-[24px] bg-creme" />}>
             <FormulaireDemande initial={{ source: "accueil-formulaire" }} lieux={LIEUX} langue={langue} />
           </Suspense>
+        </div>
+      </section>
+
+      {/* Bandeau des partenaires qui défilent, sous le formulaire */}
+      <section aria-label={t("Nos partenaires", "Our partners")} className="bg-brun-nuit">
+        <div className={`${conteneur} pb-12 pt-8`}>
+          <BandeauPartenaires />
         </div>
       </section>
 
