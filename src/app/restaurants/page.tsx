@@ -2,19 +2,24 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { FormulaireCandidature } from "@/components/FormulaireCandidature";
 import { OFFRE } from "@/lib/offre";
+import { VENUES } from "@/lib/venues";
+
+/** Places d'inscription gratuite restantes : 30 moins les restaurants et bars partenaires du site. */
+const inscrits = VENUES.filter((v) => v.partenaire).length;
+const restantes = Math.max(0, OFFRE.placesGratuites - inscrits);
 
 export const metadata: Metadata = {
   title: "Espace restaurants : rejoindre la sélection",
   description:
-    "Recevez des demandes d'événements privés qualifiées à Genève. Abonnement mensuel, sans commission, shooting photo et vidéo inclus.",
+    "Recevez des demandes d'événements privés qualifiées à Genève. Abonnement mensuel, sans commission, shooting photo inclus.",
 };
 
 const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 
 const AVANTAGES = [
   {
-    titre: "Shooting photo et vidéo inclus",
-    texte: "L'agence Akesso photographie et filme votre lieu dressé pour un événement. Votre fiche donne envie dès la première image.",
+    titre: "Shooting photo inclus",
+    texte: "L'agence Akesso photographie votre lieu dressé pour un événement (1 h, 5 photos livrées pour votre communication). Votre fiche donne envie dès la première image.",
   },
   {
     titre: "Des demandes qualifiées",
@@ -65,10 +70,16 @@ export default function PageRestaurants() {
           <h1 className="max-w-[900px] text-[38px] leading-tight font-bold text-white sm:text-[52px]">
             Remplissez vos soirées privées avec des clients qui ont déjà choisi.
           </h1>
-          <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
-            Inscription gratuite {OFFRE.periodeLancement}, et {OFFRE.moisOfferts} mois offerts pour
-            les établissements qui nous rejoignent pendant ce mois.
-          </p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <p className="max-w-[560px] text-[18px] text-creme-texte lg:text-[20px]">
+              <strong className="text-white">
+                Inscription gratuite pour les {OFFRE.placesGratuites} premiers établissements
+              </strong>{" "}
+              (shooting photo d&apos;1 h compris, {OFFRE.prixInscriptionCHF} CHF habituellement), et{" "}
+              {OFFRE.moisOfferts} mois d&apos;abonnement offerts aux inscrits du mois de lancement.
+            </p>
+            <Compteur />
+          </div>
           <a
             href="#rejoindre"
             className="rounded-[32px] bg-white px-8 py-4 text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
@@ -109,14 +120,15 @@ export default function PageRestaurants() {
               <span className="text-[18px] text-creme-texte"> / mois</span>
             </p>
             <ul className="flex flex-col gap-2 text-[15px] text-creme-texte">
-              <li>✓ Fiche lieu avec photos et vidéo Akesso</li>
+              <li>✓ Fiche lieu avec photos Akesso</li>
               <li>✓ Demandes qualifiées illimitées</li>
               <li>✓ Statistiques : vues, demandes, événements</li>
               <li>✓ 0 % de commission</li>
             </ul>
             <p className="rounded-xl bg-or/20 px-4 py-3 text-[14px] text-white">
-              <strong className="text-or">Lancement :</strong> inscription gratuite{" "}
-              {OFFRE.periodeLancement}, puis {OFFRE.moisOfferts} mois offerts.
+              <strong className="text-or">Lancement :</strong> inscription gratuite pour les{" "}
+              {OFFRE.placesGratuites} premiers établissements ({restantes} places restantes), puis{" "}
+              {OFFRE.moisOfferts} mois offerts.
             </p>
           </div>
         </div>
@@ -143,5 +155,28 @@ export default function PageRestaurants() {
         </div>
       </section>
     </>
+  );
+}
+
+function Compteur() {
+  const pris = OFFRE.placesGratuites - restantes;
+  return (
+    <div className="flex w-full max-w-[240px] shrink-0 flex-col gap-2 rounded-2xl border-2 border-creme-texte/40 bg-brun-nuit/60 px-5 py-4">
+      <p className="flex items-baseline gap-1.5 text-white">
+        <span className="font-logo text-[44px] leading-none text-jaune">{restantes}</span>
+        <span className="text-[15px]">places gratuites restantes sur {OFFRE.placesGratuites}</span>
+      </p>
+      <div
+        className="h-2 overflow-hidden rounded-full bg-white/15"
+        role="progressbar"
+        aria-label="Places gratuites déjà prises"
+        aria-valuemin={0}
+        aria-valuemax={OFFRE.placesGratuites}
+        aria-valuenow={pris}
+      >
+        <div className="h-full rounded-full bg-or" style={{ width: `${(pris / OFFRE.placesGratuites) * 100}%` }} />
+      </div>
+      <p className="text-[12px] text-creme-texte">{pris} restaurants et bars déjà inscrits</p>
+    </div>
   );
 }

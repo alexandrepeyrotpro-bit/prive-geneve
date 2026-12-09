@@ -8,4 +8,7 @@ export const OFFRE = {
   moisOfferts: 6,
   /** À remplacer par les vraies dates une fois le lancement fixé. */
   periodeLancement: "pendant le mois de lancement",
+  /** Inscription (shooting photo d'1 h) offerte aux N premiers établissements (Alexandre, 9 déc. 2026). */
+  placesGratuites: 30,
+  prixInscriptionCHF: 300,
 };
