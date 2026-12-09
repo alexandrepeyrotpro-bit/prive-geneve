@@ -296,6 +296,13 @@ export const VENUES: Venue[] = [
       { nom: "Soirée pizza", prix: 55, detail: "Antipasti, pizzas à volonté, dessert" },
     ],
     occasions: ["entreprise", "anniversaire", "evjf-evg"],
+    photos: [
+      { src: "/lieux/ciro-pizzeria/salle.jpg", alt: "La salle de Ciro Pizzeria, carrelage vert et tables dressées" },
+      { src: "/lieux/ciro-pizzeria/salle-2.jpg", alt: "Banquette et chaises vertes le long de la salle de Ciro Pizzeria" },
+      { src: "/lieux/ciro-pizzeria/four.jpg", alt: "Le four à bois de Ciro Pizzeria" },
+      { src: "/lieux/ciro-pizzeria/pizzas.jpg", alt: "Pizzas napolitaines sortant du four chez Ciro Pizzeria" },
+      { src: "/lieux/ciro-pizzeria/pizzas-spritz.jpg", alt: "Pizzas, antipasti et spritz sur une table de Ciro Pizzeria" },
+    ],
     teinte: "#cfb99c",
     fictif: true,
   },
