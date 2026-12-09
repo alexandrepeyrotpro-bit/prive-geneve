@@ -9,7 +9,9 @@ export function generateStaticParams() {
   return VENUES.map((v) => ({ slug: v.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/lieux/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/lieux/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const venue = getVenue(slug);
   if (!venue) return {};
@@ -18,11 +20,15 @@ export async function generateMetadata({ params }: PageProps<"/lieux/[slug]">): 
     description: `${venue.accroche} Offre sur demande sous 48 h.`,
     // Contenu d'exemple : on ne l'expose pas aux moteurs de recherche.
     robots: venue.fictif ? { index: false, follow: true } : undefined,
-    openGraph: venue.photos?.[0] ? { images: [venue.photos[0].src] } : undefined,
+    openGraph: venue.photos?.[0]
+      ? { images: [venue.photos[0].src] }
+      : undefined,
   };
 }
 
-export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) {
+export default async function FicheLieu({
+  params,
+}: PageProps<"/lieux/[slug]">) {
   const { slug } = await params;
   const venue = getVenue(slug);
   if (!venue) notFound();
@@ -39,7 +45,6 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
           / <span className="text-brun">{venue.nom}</span>
         </nav>
 
-
         <Galerie venue={venue} />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_380px]">
@@ -48,11 +53,18 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
               <span className="text-[14px] text-texte-doux">
                 {venue.type} · {venue.quartier}
               </span>
-              <h1 className="text-[40px] font-bold text-brun sm:text-[48px]">{venue.nom}</h1>
-              <p className="max-w-[680px] text-[18px] text-texte-doux">{venue.description}</p>
+              <h1 className="text-[40px] font-bold text-brun sm:text-[48px]">
+                {venue.nom}
+              </h1>
+              <p className="max-w-[680px] text-[18px] text-texte-doux">
+                {venue.description}
+              </p>
               <ul className="flex flex-wrap gap-2 pt-2">
                 {venue.occasions.map((o) => (
-                  <li key={o} className="rounded-full bg-sable px-3 py-1 text-[13px] text-brun">
+                  <li
+                    key={o}
+                    className="rounded-full bg-sable px-3 py-1 text-[13px] text-brun"
+                  >
                     {occasionLabel(o)}
                   </li>
                 ))}
@@ -60,14 +72,20 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
             </header>
 
             <section className="flex flex-col gap-4">
-              <h2 className="text-[24px] font-bold text-brun">Espaces privatisables</h2>
+              <h2 className="text-[24px] font-bold text-brun">
+                Espaces privatisables
+              </h2>
               <ul className="divide-y divide-brun/10 rounded-[16px] bg-creme">
                 {venue.espaces.map((e) => (
-                  <li key={e.nom} className="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
+                  <li
+                    key={e.nom}
+                    className="flex flex-wrap items-center justify-between gap-2 px-5 py-4"
+                  >
                     <span className="font-semibold text-brun">{e.nom}</span>
                     {AFFICHER_CAPACITES ? (
                       <span className="text-[14px] text-texte-doux">
-                        {e.assis ? `${e.assis} assis · ` : ""}{e.debout} debout
+                        {e.assis ? `${e.assis} assis · ` : ""}
+                        {e.debout} debout
                       </span>
                     ) : null}
                   </li>
@@ -75,17 +93,26 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
               </ul>
             </section>
 
-            <section className="flex flex-col gap-4">
-              <h2 className="text-[24px] font-bold text-brun">Exemples de menus</h2>
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {venue.menus.map((m) => (
-                  <li key={m.nom} className="flex flex-col gap-1 rounded-[16px] border border-brun/10 p-5">
-                    <span className="font-semibold text-brun">{m.nom}</span>
-                    <span className="text-[14px] text-texte-doux">{m.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {venue.menus.length > 0 ? (
+              <section className="flex flex-col gap-4">
+                <h2 className="text-[24px] font-bold text-brun">
+                  Exemples de menus
+                </h2>
+                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {venue.menus.map((m) => (
+                    <li
+                      key={m.nom}
+                      className="flex flex-col gap-1 rounded-[16px] border border-brun/10 p-5"
+                    >
+                      <span className="font-semibold text-brun">{m.nom}</span>
+                      <span className="text-[14px] text-texte-doux">
+                        {m.detail}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
             <section className="flex flex-col gap-2">
               <h2 className="text-[24px] font-bold text-brun">Avis</h2>
@@ -96,10 +123,14 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
           </div>
 
           <aside className="h-fit rounded-[24px] bg-brun p-7 text-white lg:sticky lg:top-28">
-            <p className="text-[13px] font-semibold text-or">Privatiser {venue.nom}</p>
+            <p className="text-[13px] font-semibold text-or">
+              Privatiser {venue.nom}
+            </p>
             <p className="mt-3 text-[28px] font-bold">Prix sur demande</p>
             {AFFICHER_CAPACITES ? (
-              <p className="mt-1 text-[15px] text-creme-texte">Jusqu&apos;à {venue.capaciteMax} invités</p>
+              <p className="mt-1 text-[15px] text-creme-texte">
+                Jusqu&apos;à {venue.capaciteMax} invités
+              </p>
             ) : null}
             <Link
               href={lienDemande}
@@ -118,8 +149,12 @@ export default async function FicheLieu({ params }: PageProps<"/lieux/[slug]">) 
       <div className="barre-offre fixed inset-x-0 bottom-0 z-40 border-t border-brun/10 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col">
-            <span className="text-[16px] font-bold text-brun">Prix sur demande</span>
-            <span className="text-[13px] text-texte-doux">Réponse sous 48 h</span>
+            <span className="text-[16px] font-bold text-brun">
+              Prix sur demande
+            </span>
+            <span className="text-[13px] text-texte-doux">
+              Réponse sous 48 h
+            </span>
           </div>
           <Link
             href={lienDemande}
