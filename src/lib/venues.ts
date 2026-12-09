@@ -13,8 +13,8 @@
  * Alma : menus et Cobá (20 pers.) d'après sa brochure événements (9 déc.) ; capacité de la grande salle à confirmer.
  * Trois Verres : capacités et menus encore à valider.
  * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités, adresse et menus inconnus.
- * Les photos de L'Odéon, La Chaumière et Alma sont de vraies photos Akesso (pas celles de MÙ,
- * du Kiosque des Bastions ni des Trois Verres : champ photosAkesso: false)
+ * Les photos sont des photos Akesso, sauf celles de MÙ et du Kiosque des Bastions
+ * (champ photosAkesso: false, confirmé par Alexandre le 9 déc. 2026)
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
  */
 /** Capacités masquées sur le site tant qu'elles ne sont pas validées avec les lieux (Alexandre, 9 déc. 2026). */
@@ -258,7 +258,6 @@ export const VENUES: Venue[] = [
       { src: "/lieux/les-trois-verres/bar.jpg", alt: "Le bar et les lustres des Trois Verres" },
     ],
     teinte: "#d2bf9f",
-    photosAkesso: false,
     fictif: true,
     partenaire: true,
   },
