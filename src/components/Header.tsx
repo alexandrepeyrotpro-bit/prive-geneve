@@ -3,6 +3,7 @@ import { LienLogo } from "./LienLogo";
 import { Logo } from "./Logo";
 import { PastilleBlog } from "./Nouveau";
 import { ChoixLangue } from "./ChoixLangue";
+import { MenuMobile } from "./MenuMobile";
 import { getLangue } from "@/lib/langue";
 import { lien, tr } from "@/lib/i18n";
 
@@ -58,7 +59,7 @@ export async function Header() {
         </nav>
 
         {/* Menu mobile sans JavaScript */}
-        <details className="group relative lg:hidden">
+        <MenuMobile className="group relative lg:hidden">
           <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border-2 border-brun bg-white px-4 py-2 text-sm font-semibold text-brun [&::-webkit-details-marker]:hidden">
             Menu
           </summary>
@@ -81,7 +82,7 @@ export async function Header() {
               {devis}
             </Link>
           </div>
-        </details>
+        </MenuMobile>
       </div>
     </header>
   );
