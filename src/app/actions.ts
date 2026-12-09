@@ -1,7 +1,7 @@
 "use server";
 
 import { enregistrer } from "@/lib/leads";
-import { BUDGETS, OCCASIONS, OCCASION_AUTRE } from "@/lib/occasions";
+import { BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
 import { getVenue } from "@/lib/venues";
 
 export type EtatFormulaire = {
@@ -26,7 +26,20 @@ function valeursDe(fd: FormData): Record<string, string> {
   }
   // Plusieurs lieux cochés : on les garde tous.
   v.lieu = lieuxDe(fd).join(",");
+  v.cuisines = choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",");
+  v.types_etablissement = choixDe(fd, "types_etablissement", TYPES_ETABLISSEMENT).join(",");
   return v;
+}
+
+/** Cases cochées d'une liste fermée (valeurs valides, sans doublon). */
+function choixDe(fd: FormData, cle: string, liste: { value: string }[]): string[] {
+  const ok = new Set(liste.map((x) => x.value));
+  const vals = fd
+    .getAll(cle)
+    .flatMap((x) => String(x).split(","))
+    .map((x) => x.trim())
+    .filter((x) => ok.has(x));
+  return [...new Set(vals)];
 }
 
 /** Lieux cochés (slugs valides, sans doublon), dans l'ordre du formulaire. */
@@ -53,6 +66,8 @@ export async function envoyerDemande(
     invites: Number.parseInt(texte(fd, "invites", 5), 10),
     budget: texte(fd, "budget", 20),
     lieu: lieuxDe(fd).join(",") || null,
+    cuisines: choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",") || null,
+    types_etablissement: choixDe(fd, "types_etablissement", TYPES_ETABLISSEMENT).join(",") || null,
     envies: texte(fd, "envies", 2000) || null,
     prenom: texte(fd, "prenom", 80),
     nom: texte(fd, "nom", 80),

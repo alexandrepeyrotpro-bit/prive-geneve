@@ -35,3 +35,26 @@ export const BUDGETS = [
 export function budgetLabel(value: string | null | undefined): string | undefined {
   return BUDGETS.find((b) => b.value === value)?.label;
 }
+
+/** Types de cuisine proposés dans le formulaire de demande (plusieurs choix possibles). */
+export const CUISINES_DEMANDE = [
+  { value: "francaise", label: "Française" },
+  { value: "italienne", label: "Italienne" },
+  { value: "mediterraneenne", label: "Méditerranéenne" },
+  { value: "fusion", label: "Fusion / du monde" },
+  { value: "tapas-vins", label: "Tapas et vins" },
+  { value: "latino", label: "Latino" },
+  { value: "viande", label: "Viande / grill" },
+  { value: "cafe-brunch", label: "Café et brunch" },
+];
+
+/** Types d'établissement proposés dans le formulaire de demande (plusieurs choix possibles). */
+export const TYPES_ETABLISSEMENT = [
+  { value: "restaurant", label: "Restaurant" },
+  { value: "brasserie", label: "Brasserie / bistro" },
+  { value: "gastronomique", label: "Gastronomique" },
+  { value: "bar", label: "Bar / bar à cocktails" },
+  { value: "festif", label: "Festif (musique, soirée)" },
+  { value: "terrasse", label: "Terrasse / plein air" },
+  { value: "atypique", label: "Lieu atypique" },
+];
