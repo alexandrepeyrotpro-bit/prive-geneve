@@ -12,6 +12,7 @@
  * description viennent de leurs sites. Fresha : espaces et menus réels (fresha-restaurant.ch/evenements-prives).
  * Alma : menus et Cobá (20 pers.) d'après sa brochure événements (9 déc.) ; capacité de la grande salle à confirmer.
  * Trois Verres : capacités et menus encore à valider.
+ * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités, adresse et menus inconnus.
  * Les photos de L'Odéon, La Chaumière, Alma et MÙ sont de vraies photos Akesso
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
  */
@@ -35,6 +36,7 @@ export const CUISINES = [
   { slug: "italienne", label: "Italienne" },
   { slug: "latino", label: "Latino" },
   { slug: "cafe-brunch", label: "Café et brunch" },
+  { slug: "bar-cocktails", label: "Bar à cocktails" },
 ] as const;
 
 export type CuisineSlug = (typeof CUISINES)[number]["slug"];
@@ -435,6 +437,37 @@ export const VENUES: Venue[] = [
     ],
     teinte: "#d4c6ad",
     fictif: true,
+  },
+  {
+    slug: "wynwood",
+    nom: "Wynwood",
+    type: "Bar à cocktails",
+    cuisine: "bar-cocktails",
+    quartier: "Genève",
+    // Capacités et prix inconnus : masqués sur le site, à demander au lieu (9 déc. 2026).
+    capaciteMax: 0,
+    prixDes: 0,
+    accroche: "Bar à cocktails, néons et salon privé.",
+    description:
+      "Un bar à cocktails chaleureux : grande salle aux tables hautes, salle au mur de briques, salon privé autour d'une grande table en bois et un bar aux néons. Cocktails maison et planches à partager.",
+    espaces: [
+      { nom: "Grande salle (tables hautes)", assis: 0, debout: 0 },
+      { nom: "Salle aux briques", assis: 0, debout: 0 },
+      { nom: "Salon privé", assis: 0, debout: 0 },
+    ],
+    menus: [],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
+    teinte: "#c9a77c",
+    photos: [
+      { src: "/lieux/wynwood/salle.jpg", alt: "La grande salle du Wynwood, tables hautes et tabourets en cuir" },
+      { src: "/lieux/wynwood/salon-prive.jpg", alt: "Le salon privé du Wynwood, grande table en bois et vélo au mur" },
+      { src: "/lieux/wynwood/salle-briques.jpg", alt: "La salle au mur de briques du Wynwood" },
+      { src: "/lieux/wynwood/bar.jpg", alt: "Le bar du Wynwood, néons et bouteilles" },
+      { src: "/lieux/wynwood/planche.jpg", alt: "Planche de charcuterie et cocktails au Wynwood" },
+      { src: "/lieux/wynwood/cocktail.jpg", alt: "Cocktail maison aux fleurs et agrumes au Wynwood" },
+    ],
+    fictif: true,
+    partenaire: true,
   },
 ];
 
