@@ -10,11 +10,8 @@ export type Occasion = {
 };
 
 export const OCCASIONS: Occasion[] = [
+  { slug: "entreprise", label: "Repas / sortie d'entreprise", accroche: "Séminaire, fin d'année, team building", image: "/ambiance/chef.jpg", cadrage: "50% 45%" },
   { slug: "anniversaire", label: "Anniversaire", accroche: "De 20 à 200 invités", image: "/ambiance/amies-a-table.jpg", cadrage: "50% 40%" },
-  { slug: "bar-bat-mitzvah", label: "Bar & Bat-mitzvah", accroche: "Réception et dîner familial", image: "/ambiance/salle-convives.jpg", cadrage: "50% 75%" },
-  { slug: "bapteme", label: "Baptême", accroche: "Déjeuner ou brunch privé", image: "/ambiance/assiette.jpg", cadrage: "50% 75%" },
-  { slug: "fiancailles", label: "Fiançailles", accroche: "Dîner intime ou grande fête", image: "/ambiance/banquettes.jpg", cadrage: "50% 60%" },
-  { slug: "entreprise", label: "Repas d'entreprise", accroche: "Séminaire, fin d'année, client", image: "/ambiance/chef.jpg", cadrage: "50% 45%" },
   { slug: "evjf-evg", label: "EVJF / EVG", accroche: "Apéro, dîner, soirée", image: "/ambiance/saint-jacques.jpg", cadrage: "50% 55%" },
 ];
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LienLogo } from "./LienLogo";
 import { Logo } from "./Logo";
 
 const LIENS = [
@@ -12,9 +13,9 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b-2 border-brun bg-creme/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 sm:px-8 lg:px-[120px] lg:py-6">
         <div className="flex items-end gap-2 sm:gap-3">
-          <Link href="/" className="py-1 text-[28px] lg:text-[34px]">
+          <LienLogo className="py-1 text-[28px] lg:text-[34px]">
             <Logo anime />
-          </Link>
+          </LienLogo>
           <a
             href="https://akessoagency.com/"
             target="_blank"

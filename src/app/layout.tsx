@@ -19,7 +19,7 @@ const anton = Anton({
 });
 
 const DESCRIPTION =
-  "Anniversaires, bar-mitzvahs, baptêmes, fiançailles, repas d'entreprise, EVJF/EVG : décrivez votre fête et recevez des offres de lieux genevois sous 48 h.";
+  "Repas et sorties d'entreprise, anniversaires, EVJF/EVG : décrivez votre fête et recevez des offres de lieux genevois sous 48 h.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   title: {
-    default: `${MARQUE} | Privatisez votre restaurant à Genève`,
+    default: `${MARQUE} | Privatisez votre restaurant et bar à Genève`,
     template: `%s | ${MARQUE}`,
   },
   description: DESCRIPTION,
