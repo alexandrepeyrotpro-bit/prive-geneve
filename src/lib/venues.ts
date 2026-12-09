@@ -203,18 +203,23 @@ export const VENUES: Venue[] = [
     quartier: "Genève",
     capaciteMax: 70,
     prixDes: 80,
-    accroche: "Un patio pour les apéritifs et les soirées d'été.",
+    accroche: "Pierre apparente, bar à cocktails et un salon privé.",
     description:
-      "Une cour intérieure et une salle attenante : parfait pour un EVJF, un apéritif dînatoire ou un anniversaire en plein air.",
+      "Murs de pierre, lustres de verre, fauteuils vert sapin et un grand bar à cocktails : le restaurant se privatise en entier pour les grandes soirées, et le Private, son salon privé, accueille les tablées plus intimes.",
     espaces: [
-      { nom: "Patio", assis: 40, debout: 70 },
-      { nom: "Salle", assis: 35, debout: 45 },
+      { nom: "Le restaurant", assis: 40, debout: 70 },
+      { nom: "Le Private", assis: 20, debout: 30 },
     ],
     menus: [
       { nom: "Apéritif dînatoire", prix: 80, detail: "Pièces salées et sucrées, deux boissons" },
     ],
     occasions: ["entreprise", "anniversaire", "evjf-evg"],
     teinte: "#cbb698",
+    couverture: { src: "/lieux/le-patio/salle-2.jpg", alt: "Le bar et la salle du Patio, fauteuils verts et suspensions" },
+    photos: [
+      { src: "/lieux/le-patio/salle-2.jpg", alt: "Le bar et la salle du Patio, fauteuils verts et suspensions" },
+      { src: "/lieux/le-patio/salle.jpg", alt: "La salle du Patio dressée, murs de pierre et lustre en verre" },
+    ],
     fictif: true,
   },
   {
