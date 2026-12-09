@@ -20,7 +20,7 @@ const anton = Anton({
 });
 
 const DESCRIPTION =
-  "Repas et sorties d'entreprise, anniversaires, EVJF/EVG : décrivez votre événement et recevez des offres de lieux genevois sous 48 h.";
+  "Repas et sorties d'entreprise, anniversaires, EVJF/EVG : décrivez votre événement et recevez des offres de lieux genevois.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

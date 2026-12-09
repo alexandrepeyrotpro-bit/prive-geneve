@@ -30,7 +30,7 @@ export function FormulaireDemande({
         <h2 className="text-[26px] font-bold text-brun">Votre demande est envoyée.</h2>
         <p className="max-w-[560px] text-[16px] text-texte-doux">
           Nous la transmettons aux lieux qui correspondent à votre événement. Vous recevez leurs offres
-          sous 48 h, par e-mail ou par téléphone.
+          par e-mail ou par téléphone.
         </p>
         <Link href="/lieux" className="text-[15px] font-semibold text-brun underline underline-offset-4">
           Découvrir les lieux en attendant
@@ -177,7 +177,7 @@ export function FormulaireDemande({
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
         <BoutonEnvoi enCours={enCours}>Recevoir mes offres</BoutonEnvoi>
-        <p className="text-[13px] text-texte-doux">Gratuit et sans engagement. Réponse sous 48 h.</p>
+        <p className="text-[13px] text-texte-doux">Gratuit et sans engagement.</p>
       </div>
     </form>
   );
