@@ -37,7 +37,7 @@ export const ARTICLES_EN: Record<string, ArticleEn> = {
         <p>
           Fifteen people coming over on the 23rd and the only recipe you trust is buttered pasta?
           Breathe. Fouad Traiteur prepares a full Lebanese buffet: all you have to do is set the table
-          and graciously accept the compliments. We won&apos;t tell anyone you didn&apos;t roll the
+          and graciously accept the compliments. We won&apos;t tell anyone you didn&apos;t make the
           falafel yourself.
         </p>
         <h2>What lands on the table</h2>
@@ -45,7 +45,7 @@ export const ARTICLES_EN: Record<string, ArticleEn> = {
           <li>Hummus, moutabal and tabbouleh, the must-haves</li>
           <li>Crispy falafel and kibbeh</li>
           <li>Shawarma and grilled meats</li>
-          <li>Fatayer and warm bread</li>
+          <li>Piping-hot fatayer and stuffed vine leaves</li>
           <li>Baklava to finish on a sweet note</li>
         </ul>
         <h2>Made for the holidays</h2>

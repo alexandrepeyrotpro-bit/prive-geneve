@@ -68,14 +68,14 @@ export const ARTICLES: Article[] = [
           Vous recevez quinze personnes le 23 et votre seule recette fiable, ce sont les pâtes au beurre ?
           Respirez. Fouad Traiteur prépare un buffet libanais complet, vous n&apos;avez plus qu&apos;à
           dresser la table et à accepter les compliments. On ne dira à personne que ce n&apos;est pas
-          vous qui avez roulé les falafels.
+          vous qui avez confectionné les falafels.
         </p>
         <h2>Ce qui arrive sur la table</h2>
         <ul>
           <li>Houmous, moutabal et taboulé, les incontournables</li>
           <li>Falafels croustillants et kebbés</li>
           <li>Chawarma et grillades</li>
-          <li>Fatayers et pains tout chauds</li>
+          <li>Fatayers tout chauds et feuilles de vigne farcies</li>
           <li>Baklavas pour finir en douceur</li>
         </ul>
         <h2>Parfait pour les fêtes</h2>
