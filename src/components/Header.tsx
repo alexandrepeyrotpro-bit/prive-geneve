@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LienNav } from "./LienNav";
 import { LienLogo } from "./LienLogo";
 import { Logo } from "./Logo";
 import { PastilleBlog } from "./Nouveau";
@@ -30,14 +31,14 @@ export async function Header() {
           className="hidden items-center gap-5 lg:flex xl:gap-9"
         >
           {LIENS.map((l) => (
-            <Link
+            <LienNav
               key={l.href}
               href={l.href}
               className={`whitespace-nowrap text-[15px] text-brun hover:text-texte-doux ${l.large ? "hidden xl:inline" : ""}`}
             >
               {l.label}
               {l.pastille && <PastilleBlog />}
-            </Link>
+            </LienNav>
           ))}
           <ChoixLangue langue={langue} className="whitespace-nowrap text-[13px] text-brun hover:text-texte-doux" />
           <Link

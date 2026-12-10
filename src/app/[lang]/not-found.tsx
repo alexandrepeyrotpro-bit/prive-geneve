@@ -16,9 +16,14 @@ export default async function PageIntrouvable() {
           "It doesn't exist, or not any more. Don't panic, the party goes on elsewhere.",
         )}
       </p>
-      <Link href={lien(langue, "/")} className="rounded-[32px] bg-white px-8 py-4 font-semibold text-brun bouton-pop">
-        {tr(langue, "Retour à l'accueil", "Back to the home page")}
-      </Link>
+      <div className="flex flex-wrap items-center gap-4">
+        <Link href={lien(langue, "/lieux")} className="rounded-[32px] bg-white px-8 py-4 font-semibold text-brun bouton-pop">
+          {tr(langue, "Voir les lieux", "See the venues")}
+        </Link>
+        <Link href={lien(langue, "/")} className="px-2 py-4 font-semibold text-brun underline-offset-4 hover:underline">
+          {tr(langue, "Retour à l'accueil", "Back to the home page")}
+        </Link>
+      </div>
     </section>
   );
 }

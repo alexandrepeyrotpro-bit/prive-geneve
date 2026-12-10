@@ -99,17 +99,14 @@ body {
 }
 
 /* Fondu à l'arrivée sur chaque page (src/app/[lang]/template.tsx). */
+/* Opacité seule et sans remplissage final : une animation de transform ferait de ce bloc
+   le repère des éléments fixés (la barre « Demander une offre » sur mobile se décrochait). */
 .fondu-page {
-  animation: fondu-page 0.45s ease-out both;
+  animation: fondu-page 0.4s ease-out backwards;
 }
 @keyframes fondu-page {
   from {
     opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
