@@ -14,6 +14,7 @@ import { VENUES_EN } from "./venues-en";
  * 9 déc. 2026 : Alma, Fresha et Les Trois Verres sont partenaires confirmés ; adresse, cuisine et
  * description viennent de leurs sites. Fresha : espaces et menus réels (fresha-restaurant.ch/evenements-prives).
  * Alma : menus et Cobá (20 pers.) d'après sa brochure événements (9 déc.) ; capacité de la grande salle à confirmer.
+ * Boléro : plaquette « Carte des banquets 2026 » envoyée le 10 déc. 2026 (capacités globales, formules, horaires).
  * Fresha et Trois Verres : espaces, capacités, formules groupes et horaires envoyés par leur groupe (LBFM)
  * le 9 déc. 2026 (mail + plaquettes), donc affichés (capacitesValidees) et indexés.
  * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités et menus inconnus ; adresse rue Dancet 17 (affiche de la soirée pull moche).
@@ -185,7 +186,7 @@ export const VENUES: Venue[] = [
     nom: "La Chaumière",
     type: "Restaurant",
     cuisine: "gastronomique",
-    quartier: "Genève",
+    quartier: "Troinex",
     capaciteMax: 150,
     prixDes: 90,
     accroche: "Un cadre de campagne pour les grandes réceptions.",
@@ -357,20 +358,27 @@ export const VENUES: Venue[] = [
     nom: "Le Boléro",
     type: "Bistro",
     cuisine: "mediterraneenne",
-    quartier: "Genève",
-    capaciteMax: 80,
-    prixDes: 75,
-    accroche: "Le sud, côté lac.",
+    quartier: "Versoix",
+    capaciteMax: 300,
+    prixDes: 62,
+    accroche: "Cuisine méditerranéenne, cocktails et tapas, à Versoix.",
     description:
-      "Un bistro méditerranéen au bord du lac : déjeuner, apéritif puis soirée, pour des fêtes qui durent.",
+      "Un bistro méditerranéen chaleureux à Versoix, à privatiser en partie ou en entier. Quatre ambiances : l'espace Musica et ses barriques de vin, l'espace Dolce Vita et ses tables hautes, la salle design Mangia bene et la terrasse Solaire plantée d'agrumes. Jusqu'à 90 personnes à table, 200 en cocktail dînatoire et 300 sur la terrasse. Cocktails, menus, buffets et ateliers culinaires (bar à huîtres, découpe de jambon ibérique, pâtes dans la meule de parmesan), ou formule sur mesure. Accès en train (CFF et Léman Express) et grand parking souterrain.",
     espaces: [
-      { nom: "Salle", assis: 50, debout: 70 },
-      { nom: "Terrasse (saison)", assis: 40, debout: 80 },
+      { nom: "Restaurant entier", assis: 90, debout: 200 },
+      { nom: "Espace Musica (barriques de vin)" },
+      { nom: "Espace Dolce Vita (tables hautes)" },
+      { nom: "Salle Mangia bene" },
+      { nom: "Terrasse Solaire", personnes: 300 },
     ],
     menus: [
-      { nom: "Apéritif méditerranéen", prix: 75, detail: "Tapas, tartares, ceviches à partager" },
+      { nom: "Cocktails dînatoires", prix: 38, detail: "10, 15 ou 20 pièces : bouchées méditerranéennes, produits de la mer, mini-desserts" },
+      { nom: "Menus de fête", prix: 62, detail: "Riviera, Costa Azzurra ou Mare Nostrum, la signature du Boléro" },
+      { nom: "Buffets", prix: 65, detail: "Antipasti, burrata, grillades, risotto, bar à huîtres, desserts maison" },
+      { nom: "Afterworks", prix: 22, detail: "Planche de charcuterie et 3 à 12 pièces cocktail selon le chef" },
     ],
     occasions: ["entreprise", "anniversaire", "evjf-evg"],
+    horaires: "Du lundi au samedi, à midi (jusqu'à 16 h 30) ou le soir (jusqu'à 2 h). Le dimanche, uniquement en privatisation complète",
     photos: [
       { src: "/lieux/le-bolero/salle.jpg", alt: "La salle du Boléro, grandes tables hautes, suspensions et fleurs" },
       { src: "/lieux/le-bolero/salle-2.jpg", alt: "Tables hautes devant les baies vitrées du Boléro" },
@@ -380,7 +388,8 @@ export const VENUES: Venue[] = [
       { src: "/lieux/le-bolero/burger.jpg", alt: "Burger, frites et bière pression au Boléro" },
     ],
     teinte: "#d6c4a8",
-    fictif: true,
+    fictif: false,
+    capacitesValidees: true,
   },
   {
     slug: "fresha",
