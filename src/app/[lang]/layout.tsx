@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { BaliseGoogleAds } from "@/components/GoogleAds";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <Analytics />
+        <BaliseGoogleAds />
       </body>
     </html>
   );

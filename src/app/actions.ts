@@ -13,6 +13,8 @@ export type EtatFormulaire = {
   valeurs?: Record<string, string>;
   /** Change à chaque réponse pour remonter le formulaire avec les valeurs saisies. */
   cle?: number;
+  /** Vraie demande enregistrée (pas le piège à robots) : déclenche le suivi de conversion Google Ads. */
+  conversion?: boolean;
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -171,7 +173,7 @@ export async function envoyerDemande(
       message: m.echecDemande,
     };
   }
-  return { statut: "succes" };
+  return { statut: "succes", conversion: true };
 }
 
 export async function envoyerCandidature(

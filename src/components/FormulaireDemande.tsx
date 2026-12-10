@@ -8,6 +8,7 @@ import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES
 import { lien, tr, type Langue } from "@/lib/i18n";
 import { BoutonEnvoi, Champ, ChampPiege, classeSaisie } from "./champs";
 import { MARQUE } from "@/lib/marque";
+import { SuiviConversion } from "./GoogleAds";
 
 export type ValeursDemande = Partial<
   Record<"occasion" | "date" | "invites" | "budget" | "lieu" | "source", string>
@@ -32,6 +33,7 @@ export function FormulaireDemande({
   if (etat.statut === "succes") {
     return (
       <div className="flex flex-col items-start gap-4 rounded-[24px] bg-white p-8 shadow-sm">
+        {etat.conversion ? <SuiviConversion /> : null}
         <span className="text-[48px] font-bold text-or">✓</span>
         <h2 className="text-[26px] font-bold text-brun">{t("C'est parti !", "Here we go!")}</h2>
         <p className="max-w-[560px] text-[16px] text-texte-doux">
