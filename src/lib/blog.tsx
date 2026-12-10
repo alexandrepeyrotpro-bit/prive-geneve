@@ -97,7 +97,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "wynwood-soiree-pull-moche",
-    titre: "Ton pull de Noël est affreux ? Le Wynwood t'attend",
+    titre: "Votre pull de Noël est affreux ? Le Wynwood vous attend",
     date: "2026-12-09",
     resume:
       "Samedi 26 décembre, de 16 h à 2 h, le Wynwood organise sa soirée pull moche. Ramenez votre pire pull de Noël, le bar s'occupe du shot.",
