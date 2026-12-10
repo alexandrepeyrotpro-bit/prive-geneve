@@ -3,6 +3,7 @@ import { Anton, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Apparitions } from "@/components/Apparitions";
 import "./globals.css";
 import { getLangue } from "@/lib/langue";
 import { LANGUES, tr } from "@/lib/i18n";
@@ -66,6 +67,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Apparitions />
         <Analytics />
       </body>
     </html>
