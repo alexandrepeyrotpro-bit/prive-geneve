@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Galerie } from "@/components/Galerie";
+import { VenueCard } from "@/components/VenueCard";
 import { occasionLabel } from "@/lib/occasions";
-import { AFFICHER_CAPACITES, getVenue, libelleCuisine, localiser, VENUES } from "@/lib/venues";
+import { AFFICHER_CAPACITES, estALaUne, getVenue, libelleCuisine, localiser, VENUES } from "@/lib/venues";
 import { MARQUE } from "@/lib/marque";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
@@ -54,6 +55,16 @@ export default async function FicheLieu({
   const brut = getVenue(slug);
   if (!brut) notFound();
   const venue = localiser(brut, langue);
+
+  // Suggestions : même cuisine d'abord, puis lieux validés, puis lieux à la une.
+  const autresLieux = VENUES.filter((v) => v.slug !== venue.slug)
+    .map((v) => ({
+      v,
+      score: (v.cuisine === brut.cuisine ? 4 : 0) + (v.fictif ? 0 : 2) + (estALaUne(v) ? 1 : 0),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map(({ v }) => v);
 
   const capacites = AFFICHER_CAPACITES || venue.capacitesValidees;
   const lienDemande = lien(langue, `/demande?lieu=${venue.slug}&source=fiche-${venue.slug}`);
@@ -159,12 +170,6 @@ export default async function FicheLieu({
               </section>
             ) : null}
 
-            <section className="flex flex-col gap-2">
-              <h2 className="text-[24px] font-bold text-brun">{t("Avis", "Reviews")}</h2>
-              <p className="text-[15px] text-texte-doux">
-                {t("Les avis des premiers événements apparaîtront ici.", "Reviews from the first events will appear here.")}
-              </p>
-            </section>
           </div>
 
           <aside className="h-fit rounded-[24px] bg-brun p-7 text-white lg:sticky lg:top-28">
@@ -191,6 +196,23 @@ export default async function FicheLieu({
             </p>
           </aside>
         </div>
+        <section className="flex flex-col gap-6 border-t border-brun/10 pt-12">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-[28px] font-bold text-brun sm:text-[32px]">
+              {t("D'autres lieux à découvrir", "More venues to explore")}
+            </h2>
+            <Link href={lien(langue, "/lieux")} className="shrink-0 text-[14px] font-semibold text-brun underline-offset-4 hover:underline">
+              {t("Voir tous les lieux", "See all venues")}
+            </Link>
+          </div>
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {autresLieux.map((v, i) => (
+              <li key={v.slug} className={i >= 2 ? "hidden lg:block" : undefined}>
+                <VenueCard venue={v} langue={langue} />
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       {/* Mobile : bouton toujours visible en bas de l'écran */}
