@@ -3,32 +3,69 @@ import { Logo } from "./Logo";
 import { ChoixLangue } from "./ChoixLangue";
 import { getLangue } from "@/lib/langue";
 import { lien, tr } from "@/lib/i18n";
-import { EMAIL_CONTACT } from "@/lib/marque";
+import { EMAIL_CONTACT, MARQUE } from "@/lib/marque";
 
+/** Pied de page : marque et accroche, puis deux colonnes de liens (organiser, restaurants). */
 export async function Footer() {
   const langue = await getLangue();
+  const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
+  const lienClasse = "hover:text-creme-texte";
+  const titreClasse = "text-[12px] font-semibold tracking-[0.12em] text-creme-texte uppercase";
   return (
     <footer className="bg-brun-nuit">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-10 sm:flex-row sm:items-start sm:justify-between sm:px-8 lg:px-[120px]">
-        <Link href={lien(langue, "/")} className="text-[30px]">
-          <Logo sombre />
-        </Link>
-        <div className="flex flex-col gap-2 text-[14px] text-etiquette sm:items-end">
-          <span>{tr(langue, "Un projet Akesso", "An Akesso project")}</span>
-          <Link href={lien(langue, "/agenda")} className="hover:text-creme-texte">
-            {tr(langue, "Agenda", "What's on")}
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 pt-12 pb-8 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-[120px]">
+        <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
+          <Link href={lien(langue, "/")} className="w-fit text-[30px]" aria-label={MARQUE}>
+            <Logo sombre />
           </Link>
-          <Link href={lien(langue, "/blog")} className="hover:text-creme-texte">
+          <p className="max-w-[340px] text-[14px] text-etiquette">
+            {t(
+              "Restaurants et bars à privatiser à Genève, pour toutes les fêtes qui méritent mieux que votre salon.",
+              "Restaurants and bars to book in Geneva, for every party that deserves better than your living room.",
+            )}
+          </p>
+          <Link
+            href={lien(langue, "/demande")}
+            className="mt-1 w-fit rounded-[32px] bg-white px-6 py-3 text-[14px] font-semibold text-brun hover:bg-sable"
+          >
+            {t("Demander un devis", "Get a quote")}
+          </Link>
+        </div>
+
+        <nav aria-label={t("Organiser", "Plan")} className="flex flex-col gap-3 text-[14px] text-etiquette">
+          <p className={titreClasse}>{t("Organiser", "Plan")}</p>
+          <Link href={lien(langue, "/lieux")} className={lienClasse}>
+            {t("Tous les lieux", "All venues")}
+          </Link>
+          <Link href={lien(langue, "/#comment-ca-marche")} className={lienClasse}>
+            {t("Comment ça marche", "How it works")}
+          </Link>
+          <Link href={lien(langue, "/agenda")} className={lienClasse}>
+            {t("Agenda", "What's on")}
+          </Link>
+          <Link href={lien(langue, "/blog")} className={lienClasse}>
             Blog
           </Link>
-          <Link href={lien(langue, "/restaurants")} className="hover:text-creme-texte">
-            {tr(langue, "Espace restaurants", "For restaurants")}
+        </nav>
+
+        <nav aria-label={t("Restaurants et contact", "Restaurants and contact")} className="flex flex-col gap-3 text-[14px] text-etiquette">
+          <p className={titreClasse}>{t("Restaurants", "Restaurants")}</p>
+          <Link href={lien(langue, "/restaurants")} className={lienClasse}>
+            {t("Espace restaurants", "For restaurants")}
           </Link>
-          <a href={`mailto:${EMAIL_CONTACT}`} className="hover:text-creme-texte">
+          <Link href={lien(langue, "/restaurants#rejoindre")} className={lienClasse}>
+            {t("Devenir partenaire", "Become a partner")}
+          </Link>
+          <a href={`mailto:${EMAIL_CONTACT}`} className={lienClasse}>
             {EMAIL_CONTACT}
           </a>
-          <ChoixLangue langue={langue} className="hover:text-creme-texte" />
-        </div>
+        </nav>
+      </div>
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-2 border-t border-white/10 px-4 py-5 text-[13px] text-etiquette sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-[120px]">
+        <span>
+          © 2026 {MARQUE} · {t("Un projet Akesso", "An Akesso project")}
+        </span>
+        <ChoixLangue langue={langue} className={lienClasse} />
       </div>
     </footer>
   );
