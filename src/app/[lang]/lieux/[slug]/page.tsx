@@ -218,7 +218,7 @@ export default async function FicheLieu({
       {/* Mobile : bouton toujours visible en bas de l'écran */}
       <div className="barre-offre fixed inset-x-0 bottom-0 z-40 border-t border-brun/10 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-4">
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <span className="text-[16px] font-bold text-brun">
               {t("Prix sur demande", "Price on request")}
             </span>
@@ -228,7 +228,7 @@ export default async function FicheLieu({
           </div>
           <Link
             href={lienDemande}
-            className="rounded-[32px] bg-white px-6 py-3 text-[15px] font-semibold text-brun hover:bg-sable bouton-pop"
+            className="shrink-0 whitespace-nowrap rounded-[32px] bg-white px-5 py-3 text-[15px] font-semibold text-brun hover:bg-sable bouton-pop"
           >
             {t("Demander une offre", "Request an offer")}
           </Link>
