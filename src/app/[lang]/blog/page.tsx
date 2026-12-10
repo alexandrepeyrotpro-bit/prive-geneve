@@ -41,7 +41,7 @@ export default async function PageBlog() {
             <li key={a.slug}>
               {/* Mobile : liste compacte, petite photo carrée à gauche (Alexandre, 9 déc. 2026). */}
               <Link href={lien(langue, `/blog/${a.slug}`)} className="group grid grid-cols-[104px_1fr] items-start gap-4 sm:flex sm:flex-col">
-                <div className="relative aspect-square overflow-hidden rounded-xl bg-sable sm:aspect-[4/3] sm:rounded-2xl">
+                <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-sable sm:aspect-[4/3] sm:rounded-2xl">
                   <Image
                     src={a.couverture.src}
                     alt={a.couverture.alt}
