@@ -174,11 +174,23 @@ export const VENUES_EN: Record<string, VenueEn> = {
   },
   "le-bolero": {
     type: "Bistro",
-    accroche: "The South of France, by the lake.",
+    accroche: "Mediterranean food, cocktails and tapas in Versoix.",
     description:
-      "A Mediterranean bistro by the lake: lunch, drinks and then a night out, for parties that go on.",
-    espaces: ["Dining room", "Terrace (in season)"],
-    menus: [{ nom: "Mediterranean aperitif", detail: "Tapas, tartares and ceviches to share" }],
+      "A warm Mediterranean bistro in Versoix that you can book in part or in full. Four moods: the Musica space with its wine barrels, the Dolce Vita space with high tables, the designer Mangia bene dining room and the Solaire terrace lined with citrus trees. Up to 90 guests seated, 200 for a cocktail party and 300 on the terrace. Cocktail packages, set menus, buffets and live food stations (oyster bar, Iberian ham carving, pasta tossed in a parmesan wheel), or a bespoke package. Reachable by train (CFF and Léman Express), with a large underground car park.",
+    espaces: [
+      "Whole restaurant",
+      "Musica space (wine barrels)",
+      "Dolce Vita space (high tables)",
+      "Mangia bene dining room",
+      "Solaire terrace",
+    ],
+    menus: [
+      { nom: "Cocktail parties", detail: "10, 15 or 20 pieces: Mediterranean bites, seafood, mini desserts" },
+      { nom: "Party menus", detail: "Riviera, Costa Azzurra or Mare Nostrum, Le Boléro's signature" },
+      { nom: "Buffets", detail: "Antipasti, burrata, grills, risotto, oyster bar, homemade desserts" },
+      { nom: "Afterwork", detail: "Charcuterie board and 3 to 12 cocktail pieces chosen by the chef" },
+    ],
+    horaires: "Monday to Saturday, lunchtime (until 4.30 pm) or evening (until 2 am). On Sundays, whole-venue bookings only",
     photos: [
       "Le Boléro's dining room, long high tables, pendant lights and flowers",
       "High tables by Le Boléro's bay windows",
