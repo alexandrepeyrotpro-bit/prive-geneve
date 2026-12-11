@@ -56,13 +56,16 @@ async function stocker(table: Table, enregistrement: Record<string, unknown>) {
 
 /**
  * Prévient l'équipe par e-mail à chaque nouvelle demande ou candidature, à contact@tchintchin.ch
- * (ou NOTIF_DESTINATAIRE), via Resend si RESEND_API_KEY est définie ; sinon rien n'est envoyé.
+ * - Si NOTIF_WEBHOOK_URL est définie : via le script Google Apps Script « Notifications Tchintchin »
+ *   du compte contact@ (envoi Gmail, destinataire fixé dans le script).
+ * - Sinon, via Resend si RESEND_API_KEY est définie (à NOTIF_DESTINATAIRE ou contact@) ; sinon rien n'est envoyé.
  * (FormSubmit a été essayé le 11 déc. 2026 : bloqué par son anti-robot depuis Vercel.)
  * Un échec d'envoi n'empêche jamais l'enregistrement de la demande.
  */
 async function notifier(table: Table, e: Record<string, unknown>) {
   const cle = process.env.RESEND_API_KEY;
-  if (!cle) return;
+  const webhook = process.env.NOTIF_WEBHOOK_URL;
+  if (!cle && !webhook) return;
   const destinataire = process.env.NOTIF_DESTINATAIRE || EMAIL_CONTACT;
   const nom = [e.prenom, e.nom].filter(Boolean).join(" ") || String(e.contact ?? "");
   const sujet =
@@ -73,6 +76,20 @@ async function notifier(table: Table, e: Record<string, unknown>) {
     .filter(([, v]) => v !== null && v !== undefined && v !== "" && !(Array.isArray(v) && v.length === 0))
     .map(([k, v]) => `${k} : ${Array.isArray(v) ? v.join(", ") : String(v)}`);
   try {
+    if (webhook) {
+      // Script Google Apps Script du compte contact@ : il envoie l'e-mail depuis Gmail (destinataire fixé dans le script).
+      const res = await fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sujet, lignes, email: typeof e.email === "string" ? e.email : "" }),
+        redirect: "follow",
+        signal: AbortSignal.timeout(10000),
+        cache: "no-store",
+      });
+      const texte = await res.text();
+      if (!res.ok || texte.trim() !== "ok") console.error(`[leads] e-mail non envoyé (${res.status}) : ${texte.slice(0, 300)}`);
+      return;
+    }
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
