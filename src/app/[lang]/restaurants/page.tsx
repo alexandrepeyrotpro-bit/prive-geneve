@@ -249,13 +249,13 @@ function Compteur({ langue }: { langue: Langue }) {
   const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
   const pris = OFFRE.placesGratuites - restantes;
   return (
-    <div className="flex w-full max-w-[240px] shrink-0 flex-col gap-2 rounded-2xl border-2 border-creme-texte/40 bg-brun-nuit/60 px-5 py-4">
+    <div className="flex w-full max-w-[240px] shrink-0 flex-col gap-2 rounded-2xl bg-brun-nuit/70 px-5 py-4 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.8)]">
       <p className="flex items-baseline gap-1.5 text-white">
         <span className="font-logo text-[44px] leading-none text-jaune">{restantes}</span>
         <span className="text-[15px]">{t(`places gratuites restantes sur ${OFFRE.placesGratuites}`, `free places left out of ${OFFRE.placesGratuites}`)}</span>
       </p>
       <div
-        className="h-2 overflow-hidden rounded-full bg-creme/15"
+        className="h-2 overflow-hidden rounded-full bg-brun/15"
         role="progressbar"
         aria-label={t("Places gratuites déjà prises", "Free places already taken")}
         aria-valuemin={0}
