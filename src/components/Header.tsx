@@ -20,7 +20,7 @@ export async function Header() {
   ];
   const devis = tr(langue, "Demander un devis", "Get a quote");
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-brun bg-creme/95 backdrop-blur">
+    <header className="sticky top-0 z-30 bg-creme/95 shadow-[0_14px_28px_-6px_rgba(0,0,0,0.6)] backdrop-blur">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 sm:px-8 lg:px-[120px] lg:py-6">
         <LienLogo href={lien(langue, "/")} className="py-1 text-[28px] lg:text-[34px]">
           <Logo anime />

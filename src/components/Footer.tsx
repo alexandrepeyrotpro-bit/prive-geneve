@@ -61,7 +61,7 @@ export async function Footer() {
           </a>
         </nav>
       </div>
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-2 border-t border-white/10 px-4 py-5 text-[13px] text-etiquette sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-[120px]">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-5 text-[13px] text-etiquette sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-[120px]">
         <span>
           © 2026 {MARQUE} · {t("Un projet Akesso", "An Akesso project")}
         </span>

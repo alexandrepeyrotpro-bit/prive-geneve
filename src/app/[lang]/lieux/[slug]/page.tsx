@@ -196,7 +196,7 @@ export default async function FicheLieu({
             </p>
           </aside>
         </div>
-        <section className="flex flex-col gap-6 border-t border-brun/10 pt-12">
+        <section className="fondu-separateur flex flex-col gap-6 pt-12">
           <div className="flex items-end justify-between gap-4">
             <h2 className="text-[28px] font-bold text-brun sm:text-[32px]">
               {t("D'autres lieux à découvrir", "More venues to explore")}
@@ -216,7 +216,7 @@ export default async function FicheLieu({
       </div>
 
       {/* Mobile : bouton toujours visible en bas de l'écran */}
-      <div className="barre-offre fixed inset-x-0 bottom-0 z-40 border-t border-brun/10 bg-creme/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+      <div className="barre-offre fixed inset-x-0 bottom-0 z-40 bg-creme/95 shadow-[0_-14px_28px_-6px_rgba(0,0,0,0.6)] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 flex-col">
             <span className="text-[16px] font-bold text-brun">

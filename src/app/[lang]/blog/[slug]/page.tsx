@@ -142,7 +142,7 @@ export default async function PageArticle({
         )}
 
         {autres.length > 0 && (
-          <aside className="flex flex-col gap-4 border-t-2 border-brun pt-8">
+          <aside className="fondu-separateur flex flex-col gap-4 pt-8">
             <h2 className="text-[26px] text-brun">{t("À lire aussi", "Read next")}</h2>
             <ul className="flex flex-col gap-3">
               {autres.map((a) => (
