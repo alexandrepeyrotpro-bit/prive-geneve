@@ -54,7 +54,7 @@ export async function Header() {
           <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border-2 border-brun bg-creme px-4 py-2 text-sm font-semibold text-brun [&::-webkit-details-marker]:hidden">
             Menu
           </summary>
-          <div className="absolute right-0 mt-2 flex w-64 flex-col gap-1 rounded-2xl bg-creme p-3 shadow-lg ring-1 ring-brun/10">
+          <div className="absolute right-0 mt-2 flex w-64 flex-col gap-1 rounded-2xl bg-creme p-3 shadow-[0_18px_40px_-8px_rgba(0,0,0,0.85)]">
             {LIENS.map((l) => (
               <Link
                 key={l.href}

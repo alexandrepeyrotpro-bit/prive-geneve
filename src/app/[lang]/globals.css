@@ -82,8 +82,8 @@ body {
 }
 
 /* Sections qui avaient un fond plein : on laisse voir l'ardoise dessous. */
-.bg-creme:not(input, select, textarea, a, button, label),
-.bg-creme\/95 {
+/* Uniquement les sections : menus, cartes et barres gardent un fond ardoise opaque. */
+section.bg-creme {
   background-color: transparent;
 }
 header.bg-creme\/95 {
