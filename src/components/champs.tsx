@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const classeSaisie =
-  "w-full rounded-xl border border-brun/15 bg-creme px-4 py-3 text-[16px] text-brun outline-none transition-colors placeholder:text-brun/40 focus:border-or focus:ring-2 focus:ring-or/30 aria-[invalid=true]:border-red-700";
+  "w-full rounded-xl border border-brun/15 bg-creme px-4 py-3 text-[16px] text-brun outline-none transition-colors placeholder:text-brun/40 focus:border-or focus:ring-2 focus:ring-or/30 aria-[invalid=true]:border-red-400";
 
 export function Champ({
   libelle,
@@ -26,7 +26,7 @@ export function Champ({
       {children}
       {aide && !erreur ? <p className="text-[13px] text-texte-doux">{aide}</p> : null}
       {erreur ? (
-        <p id={`${nom}-erreur`} className="text-[13px] text-red-800">
+        <p id={`${nom}-erreur`} className="text-[13px] text-red-400">
           {erreur}
         </p>
       ) : null}

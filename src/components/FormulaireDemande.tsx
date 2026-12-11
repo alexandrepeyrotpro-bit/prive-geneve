@@ -72,7 +72,7 @@ export function FormulaireDemande({
       <input type="hidden" name="langue" value={langue} />
 
       {etat.message ? (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-900">
+        <p role="alert" className="rounded-xl bg-red-950/60 px-4 py-3 text-[14px] text-red-200">
           {etat.message}
         </p>
       ) : null}
@@ -207,7 +207,7 @@ export function FormulaireDemande({
             `I agree that ${MARQUE} may pass my request and contact details on to the selected venues so they can send me an offer.`,
           )}
         </label>
-        {e.consentement ? <p className="text-[13px] text-red-800">{e.consentement}</p> : null}
+        {e.consentement ? <p className="text-[13px] text-red-400">{e.consentement}</p> : null}
       </div>
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
@@ -270,7 +270,7 @@ function ChoixMultiples({
 
   return (
     <fieldset ref={racine} className="relative flex min-w-0 flex-col gap-2 sm:col-span-2">
-      <legend className="mb-2 text-[14px] font-semibold text-brun">{legende}</legend>
+      <legend className="mb-2 text-[13px] font-semibold text-etiquette">{legende}</legend>
       <button
         type="button"
         aria-expanded={ouvert}

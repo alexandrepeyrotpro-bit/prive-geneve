@@ -127,7 +127,7 @@ export function Galerie({ venue, langue = "fr" }: { venue: Venue; langue?: Langu
             <button
               type="button"
               onClick={fermer}
-              className="absolute top-4 right-4 rounded-full bg-creme/10 px-4 py-2 text-[15px] font-semibold hover:bg-creme/20"
+              className="absolute top-4 right-4 rounded-full bg-white/10 px-4 py-2 text-[15px] font-semibold hover:bg-white/20"
             >
               {t("Fermer", "Close")} ✕
             </button>
@@ -137,7 +137,7 @@ export function Galerie({ venue, langue = "fr" }: { venue: Venue; langue?: Langu
                   type="button"
                   onClick={() => aller(-1)}
                   aria-label={t("Photo précédente", "Previous photo")}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-creme/10 px-4 py-3 text-[22px] hover:bg-creme/20 sm:left-6"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 px-4 py-3 text-[22px] hover:bg-white/20 sm:left-6"
                 >
                   ‹
                 </button>
@@ -145,7 +145,7 @@ export function Galerie({ venue, langue = "fr" }: { venue: Venue; langue?: Langu
                   type="button"
                   onClick={() => aller(1)}
                   aria-label={t("Photo suivante", "Next photo")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-creme/10 px-4 py-3 text-[22px] hover:bg-creme/20 sm:right-6"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 px-4 py-3 text-[22px] hover:bg-white/20 sm:right-6"
                 >
                   ›
                 </button>

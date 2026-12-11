@@ -36,7 +36,7 @@ export function FormulaireCandidature({ langue = "fr" }: { langue?: Langue }) {
       <ChampPiege />
       <input type="hidden" name="langue" value={langue} />
       {etat.message ? (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-900 sm:col-span-2">
+        <p role="alert" className="rounded-xl bg-red-950/60 px-4 py-3 text-[14px] text-red-200 sm:col-span-2">
           {etat.message}
         </p>
       ) : null}
