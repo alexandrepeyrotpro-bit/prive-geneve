@@ -16,7 +16,7 @@ export async function BarreRecherche() {
   return (
     <Form
       action={lien(langue, "/demande")}
-      className="grid w-full max-w-[940px] grid-cols-1 gap-1 rounded-[28px] border-2 border-brun bg-creme p-2 shadow-[6px_6px_0_var(--color-brun-nuit)] sm:grid-cols-2 lg:flex lg:items-center lg:rounded-[40px]"
+      className="grid w-full max-w-[940px] grid-cols-1 gap-1 rounded-[28px] border border-brun/15 bg-creme p-2 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.7)] sm:grid-cols-2 lg:flex lg:items-center lg:rounded-[40px]"
     >
       <input type="hidden" name="source" value="accueil-recherche" />
       <label className={`${champ} lg:w-[172px]`}>

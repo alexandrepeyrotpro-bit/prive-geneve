@@ -71,7 +71,7 @@ async function ListeAgenda() {
               return (
                 <li
                   key={`${e.article}-${e.date}`}
-                  className="grid grid-cols-[72px_1fr] gap-4 rounded-2xl border-2 border-brun p-4 sm:grid-cols-[88px_1fr_120px] sm:gap-6 sm:p-5"
+                  className="grid grid-cols-[72px_1fr] gap-4 rounded-2xl bg-brun-nuit/70 p-4 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.7)] sm:grid-cols-[88px_1fr_120px] sm:gap-6 sm:p-5"
                 >
                   <time
                     dateTime={e.date}
