@@ -17,7 +17,7 @@ export default async function PageIntrouvable() {
         )}
       </p>
       <div className="flex flex-wrap items-center gap-4">
-        <Link href={lien(langue, "/lieux")} className="rounded-[32px] bg-white px-8 py-4 font-semibold text-brun bouton-pop">
+        <Link href={lien(langue, "/lieux")} className="rounded-[32px] bg-creme px-8 py-4 font-semibold text-brun bouton-pop">
           {tr(langue, "Voir les lieux", "See the venues")}
         </Link>
         <Link href={lien(langue, "/")} className="px-2 py-4 font-semibold text-brun underline-offset-4 hover:underline">

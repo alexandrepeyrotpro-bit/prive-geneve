@@ -74,7 +74,7 @@ export default async function Accueil() {
           <source src="/video/banniere-large.mp4" type="video/mp4" media="(min-width: 1024px)" />
           <source src="/video/banniere.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-moyen/75 to-brun-nuit/40" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-nuit/70 to-brun-nuit/40" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[140px]`}>
           <h1 className="max-w-[900px] text-[52px] titre-hero text-white sm:text-[72px] lg:text-[104px]">
             {t("Privatisez votre restaurant et bar à Genève.", "Book a restaurant or bar all to yourselves in Geneva.")}
@@ -87,7 +87,7 @@ export default async function Accueil() {
           </p>
           <a
             href="#formulaire"
-            className="rounded-[32px] bg-white px-8 py-[18px] text-[16px] font-semibold text-brun transition-colors hover:bg-sable bouton-pop"
+            className="rounded-[32px] bg-creme px-8 py-[18px] text-[16px] font-semibold text-brun transition-colors hover:bg-sable bouton-pop"
           >
             {t("Trouver mon lieu", "Find my venue")}
           </a>
@@ -124,7 +124,7 @@ export default async function Accueil() {
       </section>
 
       {/* Formulaire de demande, directement sur l'accueil */}
-      <section id="formulaire" className="scroll-mt-20 bg-white">
+      <section id="formulaire" className="scroll-mt-20 bg-creme">
         <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 px-4 py-20 sm:px-8">
           <h2 className={titreSection}>{t("Décrivez votre événement", "Tell us about your event")}</h2>
           <p className="max-w-[640px] text-[17px] text-texte-doux">
@@ -153,7 +153,7 @@ export default async function Accueil() {
           <ol className="grid grid-cols-1 gap-10 md:grid-cols-3">
             {ETAPES[langue].map((e) => (
               <li key={e.n} className="flex max-w-[370px] flex-col gap-3">
-                <span className="cadre-pop flex size-16 -rotate-6 items-center justify-center rounded-full bg-white font-logo text-[36px] text-brun">
+                <span className="cadre-pop flex size-16 -rotate-6 items-center justify-center rounded-full bg-creme font-logo text-[36px] text-brun">
                   {e.n}
                 </span>
                 <span className="font-logo text-[28px] text-brun uppercase">{e.titre}</span>
@@ -165,7 +165,7 @@ export default async function Accueil() {
       </section>
 
       {/* Appel aux restaurants */}
-      <section className="bg-brun">
+      <section className="bg-brun-nuit">
         <div className={`${conteneur} flex flex-col items-center gap-8 py-[100px] text-center`}>
           <h2 className="text-[40px] text-white sm:text-[64px]">
             {t("Votre salle s'ennuie le mardi soir ?", "Is your dining room bored on Tuesday nights?")}
@@ -178,7 +178,7 @@ export default async function Accueil() {
           </p>
           <Link
             href={lien(langue, "/restaurants")}
-            className="rounded-[32px] bg-white px-8 py-4 text-[16px] font-semibold text-brun bouton-pop-sombre"
+            className="rounded-[32px] bg-creme px-8 py-4 text-[16px] font-semibold text-brun bouton-pop-sombre"
           >
             {t("Devenir partenaire", "Become a partner")}
           </Link>

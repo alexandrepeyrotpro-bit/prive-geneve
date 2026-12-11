@@ -5,18 +5,20 @@
    (noir, blanc, crème) depuis le 7 déc. 2026, sans violet. Les anciens noms de jetons
    sont gardés pour ne pas toucher à toutes les pages. */
 @theme {
-  --color-creme: #faf7f2;
-  --color-sable: #efebe4;
-  --color-taupe: #e2dcd2;
-  --color-or: #ff4b2b; /* tomate : boutons, accents */
-  --color-or-fonce: #ec3a1a;
-  --color-jaune: #ffc93c;
-  --color-brun: #161616; /* noir : texte, fonds sombres */
-  --color-brun-moyen: #2a2a2a;
-  --color-brun-nuit: #0d0d0d;
-  --color-texte-doux: #555555;
-  --color-etiquette: #7d7d7d;
-  --color-creme-texte: #ebe7e0;
+  /* PROPOSITION « ardoise et craie » (11 déc. 2026, non validée) : mêmes noms de jetons,
+     valeurs inversées. creme = ardoise, brun = craie blanche, brun-nuit = ardoise foncée. */
+  --color-creme: #1e2321;
+  --color-sable: #272d2a;
+  --color-taupe: #323935;
+  --color-or: #ff6a4d; /* craie tomate */
+  --color-or-fonce: #ff4b2b;
+  --color-jaune: #ffd166; /* craie jaune */
+  --color-brun: #f1ede4; /* craie : texte, traits */
+  --color-brun-moyen: #d9d4ca;
+  --color-brun-nuit: #141816;
+  --color-texte-doux: #bdb8ae;
+  --color-etiquette: #8f8b83;
+  --color-creme-texte: #e6e1d7;
 
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-logo: var(--font-anton), Impact, "Arial Narrow", sans-serif;
@@ -58,17 +60,81 @@ h2 {
 
 /* Cadre photo « sticker ». */
 @utility cadre-pop {
-  border: 2px solid var(--color-brun);
-  box-shadow: 6px 6px 0 var(--color-brun);
+  /* Proposition ardoise : plus de cadre blanc, une ombre noire qui détache la photo. */
+  box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.75);
 }
 
 html {
   scroll-behavior: smooth;
+  /* Fond posé sur html : celui du body reste calé sur toute la page (sinon il se répète à chaque hauteur d'écran). */
+  background-color: var(--color-creme);
 }
 
+/* Ardoise : fond sombre légèrement nuancé, traces de craie effacée et grain. */
 body {
-  background: var(--color-creme);
   color: var(--color-brun);
+  background-color: var(--color-creme);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 60% 900px at 18% 400px, rgb(255 255 255 / 0.07), transparent 70%),
+    radial-gradient(ellipse 50% 1000px at 82% 45%, rgb(255 255 255 / 0.055), transparent 70%),
+    radial-gradient(ellipse 70% 1000px at 30% 85%, rgb(255 255 255 / 0.05), transparent 70%);
+}
+
+/* Sections qui avaient un fond plein : on laisse voir l'ardoise dessous. */
+.bg-creme:not(input, select, textarea, a, button, label),
+.bg-creme\/95 {
+  background-color: transparent;
+}
+header.bg-creme\/95 {
+  background-color: rgb(30 35 33 / 0.92);
+}
+
+/* Transitions entre sections : dégradés noirs, pas de traits. */
+section.bg-brun-nuit:not(.isolate) {
+  background: linear-gradient(
+    to bottom,
+    rgb(8 10 9 / 0),
+    rgb(8 10 9 / 0.92) min(120px, 38%),
+    rgb(8 10 9 / 0.92) max(calc(100% - 120px), 62%),
+    rgb(8 10 9 / 0)
+  );
+}
+footer.bg-brun-nuit {
+  background: linear-gradient(to bottom, rgb(8 10 9 / 0), rgb(8 10 9 / 0.95) 160px);
+}
+/* Bandeau vidéo / photo du haut : il se fond dans l'ardoise. */
+main section.isolate.bg-brun-nuit {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 180px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 180px), transparent);
+}
+/* Ancien trait de séparation remplacé par une ombre douce. */
+.fondu-separateur {
+  position: relative;
+}
+.fondu-separateur::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  box-shadow: 0 0 40px 18px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+/* Titres écrits à la craie : grain qui laisse passer l'ardoise. */
+h1,
+h2,
+h3 {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.2 1.1' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.2 1.1' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  text-shadow: 0 0 1px rgb(241 237 228 / 0.35);
+}
+
+/* Champs de formulaire : cadre à la craie. */
+input,
+select,
+textarea {
+  color-scheme: dark;
 }
 
 /* La barre « Demander une offre » fixée en bas sur mobile ne doit pas masquer le pied de page. */

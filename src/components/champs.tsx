@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const classeSaisie =
-  "w-full rounded-xl border border-brun/15 bg-white px-4 py-3 text-[16px] text-brun outline-none transition-colors placeholder:text-brun/40 focus:border-or focus:ring-2 focus:ring-or/30 aria-[invalid=true]:border-red-700";
+  "w-full rounded-xl border border-brun/15 bg-creme px-4 py-3 text-[16px] text-brun outline-none transition-colors placeholder:text-brun/40 focus:border-or focus:ring-2 focus:ring-or/30 aria-[invalid=true]:border-red-700";
 
 export function Champ({
   libelle,
@@ -59,7 +59,7 @@ export function BoutonEnvoi({
     <button
       type="submit"
       disabled={enCours}
-      className="rounded-[32px] bg-white px-8 py-4 text-[16px] font-semibold text-brun transition-colors hover:bg-sable bouton-pop disabled:opacity-60"
+      className="rounded-[32px] bg-creme px-8 py-4 text-[16px] font-semibold text-brun transition-colors hover:bg-sable bouton-pop disabled:opacity-60"
     >
       {enCours ? texteEnCours : children}
     </button>

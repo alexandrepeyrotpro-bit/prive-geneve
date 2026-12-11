@@ -112,7 +112,7 @@ export default async function PageRestaurants() {
           sizes="100vw"
           className="-z-10 object-cover object-[50%_40%]"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/95 via-brun-moyen/80 to-brun-nuit/30" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/95 via-brun-nuit/75 to-brun-nuit/30" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[120px]`}>
           <p className="rounded-full bg-or px-4 py-1.5 text-[13px] font-semibold text-brun">
             {t("Offre de lancement", "Launch offer")}
@@ -145,7 +145,7 @@ export default async function PageRestaurants() {
           </div>
           <a
             href="#rejoindre"
-            className="rounded-[32px] bg-white px-8 py-4 text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
+            className="rounded-[32px] bg-creme px-8 py-4 text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
           >
             {t("Devenir partenaire", "Become a partner")}
           </a>
@@ -167,7 +167,7 @@ export default async function PageRestaurants() {
         </div>
       </section>
 
-      <section className="bg-white">
+      <section className="bg-creme">
         <div className={`${conteneur} grid grid-cols-1 items-center gap-10 py-20 lg:grid-cols-2`}>
           <div className="flex flex-col gap-4">
             <h2 className="text-[28px] font-bold text-brun sm:text-[36px]">{t("Un tarif simple, sans astérisque", "Simple pricing, no asterisks")}</h2>
@@ -178,7 +178,7 @@ export default async function PageRestaurants() {
               )}
             </p>
           </div>
-          <div className="flex flex-col gap-5 rounded-[24px] bg-brun p-8 text-white">
+          <div className="flex flex-col gap-5 rounded-[24px] bg-brun-nuit p-8 text-white">
             <p className="text-[13px] font-semibold text-or">{t("Abonnement partenaire", "Partner subscription")}</p>
             <p>
               {/* Prix masqué pour l'instant (Alexandre, 9 déc. 2026) : faux chiffre flouté, le vrai n'est pas dans le HTML. */}
@@ -212,7 +212,7 @@ export default async function PageRestaurants() {
         </div>
       </section>
 
-      <section id="rejoindre" className="scroll-mt-20 bg-brun">
+      <section id="rejoindre" className="scroll-mt-20 bg-brun-nuit">
         <div className={`${conteneur} grid grid-cols-1 gap-10 py-20 lg:grid-cols-[1fr_1.4fr]`}>
           <div className="flex flex-col gap-4">
             <h2 className="text-[30px] font-bold text-white sm:text-[40px]">{t("Rejoindre la sélection", "Join the selection")}</h2>
@@ -255,7 +255,7 @@ function Compteur({ langue }: { langue: Langue }) {
         <span className="text-[15px]">{t(`places gratuites restantes sur ${OFFRE.placesGratuites}`, `free places left out of ${OFFRE.placesGratuites}`)}</span>
       </p>
       <div
-        className="h-2 overflow-hidden rounded-full bg-white/15"
+        className="h-2 overflow-hidden rounded-full bg-creme/15"
         role="progressbar"
         aria-label={t("Places gratuites déjà prises", "Free places already taken")}
         aria-valuemin={0}

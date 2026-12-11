@@ -19,7 +19,7 @@ export function PhotoProvisoire({
       style={{ backgroundColor: teinte }}
     >
       {legende ? (
-        <span className="absolute bottom-3 left-3 rounded-full bg-white/70 px-3 py-1 text-[11px] font-semibold text-etiquette">
+        <span className="absolute bottom-3 left-3 rounded-full bg-creme/70 px-3 py-1 text-[11px] font-semibold text-etiquette">
           {legende}
         </span>
       ) : null}

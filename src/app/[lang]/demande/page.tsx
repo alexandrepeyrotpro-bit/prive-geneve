@@ -69,7 +69,7 @@ export default async function PageDemande({ searchParams }: PageProps<"/[lang]/d
             "Two minutes is all it takes. Available venues reply with an offer.",
           )}
         </p>
-        <Suspense fallback={<div className="h-[900px] rounded-[24px] bg-white/60" />}>
+        <Suspense fallback={<div className="h-[900px] rounded-[24px] bg-creme/60" />}>
           <FormulaireAvecParametres searchParams={searchParams} langue={langue} />
         </Suspense>
       </div>
