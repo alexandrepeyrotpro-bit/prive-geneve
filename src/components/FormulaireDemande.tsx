@@ -31,7 +31,7 @@ export function FormulaireDemande({
 
   if (etat.statut === "succes") {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-[24px] bg-white p-8 shadow-sm">
+      <div className="flex flex-col items-start gap-4 rounded-[24px] bg-creme p-8 shadow-sm">
         <span className="text-[48px] font-bold text-or">✓</span>
         <h2 className="text-[26px] font-bold text-brun">{t("C'est parti !", "Here we go!")}</h2>
         <p className="max-w-[560px] text-[16px] text-texte-doux">
@@ -65,7 +65,7 @@ export function FormulaireDemande({
       key={etat.cle ?? "initial"}
       action={action}
       noValidate
-      className="relative flex flex-col gap-8 rounded-[24px] bg-white p-6 shadow-sm sm:p-8"
+      className="relative flex flex-col gap-8 rounded-[24px] bg-creme p-6 shadow-sm sm:p-8"
     >
       <ChampPiege />
       <input type="hidden" name="source" value={v.source ?? "page-demande"} />
@@ -287,12 +287,12 @@ function ChoixMultiples({
           const c = e.target as HTMLInputElement;
           setSelection((s) => (c.checked ? [...s, c.value] : s.filter((x) => x !== c.value)));
         }}
-        className={`${ouvert ? "flex" : "hidden"} flex-wrap gap-2 rounded-2xl border border-brun/15 bg-white p-3 sm:flex sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0`}
+        className={`${ouvert ? "flex" : "hidden"} flex-wrap gap-2 rounded-2xl border border-brun/15 bg-creme p-3 sm:flex sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0`}
       >
         {options.map((o) => (
           <label
             key={o.value}
-            className="cursor-pointer rounded-full border border-brun/20 px-4 py-2 text-[14px] text-brun transition-colors has-[:checked]:border-brun has-[:checked]:bg-brun has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-or"
+            className="cursor-pointer rounded-full border border-brun/20 px-4 py-2 text-[14px] text-brun transition-colors has-[:checked]:border-brun has-[:checked]:bg-brun has-[:checked]:text-creme has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-or"
           >
             <input type="checkbox" name={nom} value={o.value} defaultChecked={choisis.includes(o.value)} className="sr-only" />
             {libelle(o, langue)}

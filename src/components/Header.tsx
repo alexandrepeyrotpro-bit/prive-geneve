@@ -43,7 +43,7 @@ export async function Header() {
           <ChoixLangue langue={langue} className="whitespace-nowrap text-[13px] text-brun hover:text-texte-doux" />
           <Link
             href={lien(langue, "/demande")}
-            className="whitespace-nowrap rounded-[24px] bg-white px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
+            className="whitespace-nowrap rounded-[24px] bg-creme px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
           >
             {devis}
           </Link>
@@ -51,10 +51,10 @@ export async function Header() {
 
         {/* Menu mobile sans JavaScript */}
         <MenuMobile className="group relative lg:hidden">
-          <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border-2 border-brun bg-white px-4 py-2 text-sm font-semibold text-brun [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border-2 border-brun bg-creme px-4 py-2 text-sm font-semibold text-brun [&::-webkit-details-marker]:hidden">
             Menu
           </summary>
-          <div className="absolute right-0 mt-2 flex w-64 flex-col gap-1 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-brun/10">
+          <div className="absolute right-0 mt-2 flex w-64 flex-col gap-1 rounded-2xl bg-creme p-3 shadow-lg ring-1 ring-brun/10">
             {LIENS.map((l) => (
               <Link
                 key={l.href}
@@ -68,7 +68,7 @@ export async function Header() {
             <ChoixLangue langue={langue} className="rounded-lg px-3 py-2 text-[15px] text-brun hover:bg-sable" />
             <Link
               href={lien(langue, "/demande")}
-              className="mt-1 rounded-[24px] bg-white px-5 py-3 text-center text-[14px] font-semibold text-brun bouton-pop"
+              className="mt-1 rounded-[24px] bg-creme px-5 py-3 text-center text-[14px] font-semibold text-brun bouton-pop"
             >
               {devis}
             </Link>

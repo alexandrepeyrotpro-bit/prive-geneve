@@ -70,7 +70,7 @@ export default async function FicheLieu({
   const lienDemande = lien(langue, `/demande?lieu=${venue.slug}&source=fiche-${venue.slug}`);
 
   return (
-    <article className="bg-white">
+    <article className="bg-creme">
       <JsonLd
         data={[
           lieu(langue, venue, libelleCuisine(venue.cuisine, langue)),
@@ -172,7 +172,7 @@ export default async function FicheLieu({
 
           </div>
 
-          <aside className="h-fit rounded-[24px] bg-brun p-7 text-white lg:sticky lg:top-28">
+          <aside className="h-fit rounded-[24px] bg-brun-nuit p-7 text-white ring-1 ring-brun/20 lg:sticky lg:top-28">
             <p className="text-[13px] font-semibold text-or">
               {t(`Privatiser ${venue.nom}`, `Book ${venue.nom}`)}
             </p>
@@ -184,7 +184,7 @@ export default async function FicheLieu({
             ) : null}
             <Link
               href={lienDemande}
-              className="mt-6 block rounded-[32px] bg-white px-8 py-4 text-center text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
+              className="mt-6 block rounded-[32px] bg-creme px-8 py-4 text-center text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
             >
               {t("Demander une offre", "Request an offer")}
             </Link>
@@ -216,7 +216,7 @@ export default async function FicheLieu({
       </div>
 
       {/* Mobile : bouton toujours visible en bas de l'écran */}
-      <div className="barre-offre fixed inset-x-0 bottom-0 z-40 border-t border-brun/10 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+      <div className="barre-offre fixed inset-x-0 bottom-0 z-40 border-t border-brun/10 bg-creme/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 flex-col">
             <span className="text-[16px] font-bold text-brun">
@@ -228,7 +228,7 @@ export default async function FicheLieu({
           </div>
           <Link
             href={lienDemande}
-            className="shrink-0 whitespace-nowrap rounded-[32px] bg-white px-5 py-3 text-[15px] font-semibold text-brun hover:bg-sable bouton-pop"
+            className="shrink-0 whitespace-nowrap rounded-[32px] bg-creme px-5 py-3 text-[15px] font-semibold text-brun hover:bg-sable bouton-pop"
           >
             {t("Demander une offre", "Request an offer")}
           </Link>

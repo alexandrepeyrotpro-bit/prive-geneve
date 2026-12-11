@@ -49,7 +49,7 @@ export default async function PageArticle({
     .map((a) => localiserArticle(a, langue));
 
   return (
-    <article className="bg-white">
+    <article className="bg-creme">
       <JsonLd
         data={[
           articleBlog(langue, article),
@@ -127,13 +127,13 @@ export default async function PageArticle({
             <div className="flex gap-3">
               <Link
                 href={lien(langue, `/lieux/${venue.slug}`)}
-                className="rounded-[24px] bg-white px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
+                className="rounded-[24px] bg-creme px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
               >
                 {t("Voir la fiche", "See the venue")}
               </Link>
               <Link
                 href={lien(langue, `/demande?lieu=${venue.slug}&source=blog-${article.slug}`)}
-                className="rounded-[24px] bg-brun px-5 py-3 text-[14px] font-semibold text-white bouton-pop"
+                className="rounded-[24px] bg-brun px-5 py-3 text-[14px] font-semibold text-creme bouton-pop"
               >
                 {t("Demander un devis", "Get a quote")}
               </Link>

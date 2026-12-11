@@ -23,8 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const pastille =
   "rounded-full border-2 border-brun px-4 py-2 text-[14px] font-semibold transition-colors";
-const pastilleActive = `${pastille} bg-brun text-white`;
-const pastilleInactive = `${pastille} bg-white text-brun hover:bg-sable`;
+const pastilleActive = `${pastille} bg-brun text-creme`;
+const pastilleInactive = `${pastille} bg-creme text-brun hover:bg-sable`;
 
 function Grille({ lieux, langue }: { lieux: typeof VENUES; langue: Langue }) {
   return (
@@ -102,7 +102,7 @@ async function LieuxFiltres({
 export default async function PageLieux({ searchParams }: PageProps<"/[lang]/lieux">) {
   const langue = await getLangue();
   return (
-    <section className="bg-white">
+    <section className="bg-creme">
       <JsonLd data={listeLieux(langue, lieuxALaUneDabord(VENUES))} />
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-16 sm:px-8 lg:px-[120px] lg:py-20">
         <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">

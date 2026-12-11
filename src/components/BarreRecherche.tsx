@@ -16,7 +16,7 @@ export async function BarreRecherche() {
   return (
     <Form
       action={lien(langue, "/demande")}
-      className="grid w-full max-w-[940px] grid-cols-1 gap-1 rounded-[28px] border-2 border-brun bg-white p-2 shadow-[6px_6px_0_var(--color-brun-nuit)] sm:grid-cols-2 lg:flex lg:items-center lg:rounded-[40px]"
+      className="grid w-full max-w-[940px] grid-cols-1 gap-1 rounded-[28px] border-2 border-brun bg-creme p-2 shadow-[6px_6px_0_var(--color-brun-nuit)] sm:grid-cols-2 lg:flex lg:items-center lg:rounded-[40px]"
     >
       <input type="hidden" name="source" value="accueil-recherche" />
       <label className={`${champ} lg:w-[172px]`}>
@@ -59,7 +59,7 @@ export async function BarreRecherche() {
       </label>
       <button
         type="submit"
-        className="rounded-[32px] bg-white px-8 py-[18px] text-[16px] font-semibold whitespace-nowrap text-brun hover:bg-sable bouton-pop sm:col-span-2 lg:ml-auto"
+        className="rounded-[32px] bg-creme px-8 py-[18px] text-[16px] font-semibold whitespace-nowrap text-brun hover:bg-sable bouton-pop sm:col-span-2 lg:ml-auto"
       >
         {tr(langue, "Trouver mon lieu", "Find my venue")}
       </button>

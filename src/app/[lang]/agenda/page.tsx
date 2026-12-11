@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PageAgenda() {
   const langue = await getLangue();
   return (
-    <section className="bg-white">
+    <section className="bg-creme">
       <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-8 px-4 py-16 sm:px-8 lg:py-20">
         <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">{tr(langue, "L'agenda", "What's on")}</h1>
         <p className="max-w-[800px] text-[17px] text-texte-doux">
@@ -75,7 +75,7 @@ async function ListeAgenda() {
                 >
                   <time
                     dateTime={e.date}
-                    className="flex flex-col items-center justify-center rounded-xl bg-brun py-3 text-white"
+                    className="flex flex-col items-center justify-center rounded-xl bg-brun py-3 text-creme"
                   >
                     <span className="font-logo text-[36px] leading-none">{Number(j)}</span>
                     <span className="text-[12px] uppercase tracking-wide">{mois}</span>

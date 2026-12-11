@@ -13,7 +13,7 @@ export function FormulaireCandidature({ langue = "fr" }: { langue?: Langue }) {
 
   if (etat.statut === "succes") {
     return (
-      <div className="flex flex-col gap-3 rounded-[24px] bg-white p-8 text-brun">
+      <div className="flex flex-col gap-3 rounded-[24px] bg-creme p-8 text-brun">
         <span className="text-[40px] font-bold text-or">✓</span>
         <h3 className="text-[24px] font-bold">{t("Merci ! Gardez votre téléphone à portée de main.", "Thank you! Keep your phone close.")}</h3>
         <p className="text-[16px] text-texte-doux">
@@ -32,7 +32,7 @@ export function FormulaireCandidature({ langue = "fr" }: { langue?: Langue }) {
     e[nom] ? { "aria-invalid": true, "aria-describedby": `${nom}-erreur` } : {};
 
   return (
-    <form key={etat.cle ?? "initial"} action={action} noValidate className="relative grid grid-cols-1 gap-5 rounded-[24px] bg-white p-6 sm:grid-cols-2 sm:p-8">
+    <form key={etat.cle ?? "initial"} action={action} noValidate className="relative grid grid-cols-1 gap-5 rounded-[24px] bg-creme p-6 sm:grid-cols-2 sm:p-8">
       <ChampPiege />
       <input type="hidden" name="langue" value={langue} />
       {etat.message ? (

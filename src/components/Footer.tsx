@@ -26,7 +26,7 @@ export async function Footer() {
           </p>
           <Link
             href={lien(langue, "/demande")}
-            className="mt-1 w-fit rounded-[32px] bg-white px-6 py-3 text-[14px] font-semibold text-brun hover:bg-sable"
+            className="mt-1 w-fit rounded-[32px] border-2 border-brun bg-creme px-6 py-3 text-[14px] font-semibold text-brun hover:bg-sable"
           >
             {t("Demander un devis", "Get a quote")}
           </Link>
