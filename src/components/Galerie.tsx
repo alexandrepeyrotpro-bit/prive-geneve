@@ -59,6 +59,8 @@ export function Galerie({ venue, langue = "fr" }: { venue: Venue; langue?: Langu
 
   const visibles = photos.slice(0, VISIBLES);
   const reste = photos.length - VISIBLES;
+  // Deux photos seulement : deux grands visuels côte à côte (sinon la grille reste à moitié vide).
+  const duo = photos.length === 2;
   const courante = index === null ? null : photos[index];
 
   return (
@@ -77,7 +79,11 @@ export function Galerie({ venue, langue = "fr" }: { venue: Venue; langue?: Langu
                   : t(`Agrandir la photo : ${p.alt}`, `Enlarge photo: ${p.alt}`)
               }
               className={`group relative cursor-zoom-in overflow-hidden rounded-[16px] bg-taupe ${
-                i === 0 ? "col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto" : "aspect-square"
+                duo
+                  ? "col-span-2 aspect-[4/3] lg:row-span-2"
+                  : i === 0
+                    ? "col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto"
+                    : "aspect-square"
               }`}
             >
               <Image

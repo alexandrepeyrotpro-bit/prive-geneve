@@ -17,6 +17,7 @@ import { VENUES_EN } from "./venues-en";
  * Boléro : plaquette « Carte des banquets 2026 » envoyée le 10 déc. 2026 (capacités globales, formules, horaires).
  * Fresha et Trois Verres : espaces, capacités, formules groupes et horaires envoyés par leur groupe (LBFM)
  * le 9 déc. 2026 (mail + plaquettes), donc affichés (capacitesValidees) et indexés.
+ * Crêperie du Molard : capacités, menu groupe et 2 photos envoyés par le restaurant le 12 déc. 2026 (mail à contact@).
  * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités et menus inconnus ; adresse rue Dancet 17 (affiche de la soirée pull moche).
  * Les photos sont des photos Akesso, sauf celles de MÙ et du Kiosque des Bastions
  * (champ photosAkesso: false, confirmé par Alexandre le 9 déc. 2026)
@@ -390,6 +391,36 @@ export const VENUES: Venue[] = [
     teinte: "#d6c4a8",
     fictif: false,
     capacitesValidees: true,
+  },
+  {
+    slug: "creperie-du-molard",
+    nom: "Crêperie du Molard",
+    type: "Crêperie",
+    cuisine: "francaise",
+    quartier: "Molard",
+    capaciteMax: 80,
+    prixDes: 0,
+    accroche: "Galettes de sarrasin et cidre breton, en plein centre de Genève.",
+    description:
+      "Rue Neuve-du-Molard 19, une crêperie bretonne lumineuse au cœur des Rues Basses : grandes vitrines, longue banquette en cuir, tables en bois et une terrasse dehors. Galettes 100 % sarrasin sans gluten, crêpes bretonnes au caramel au beurre salé maison, cidre breton et vins genevois. 40 places assises à l'intérieur et 40 en terrasse, pour un anniversaire, un repas d'équipe ou un EVJF qui change. Options végétariennes, véganes et halal.",
+    espaces: [
+      { nom: "Salle intérieure", assis: 40 },
+      { nom: "Terrasse", assis: 40 },
+    ],
+    menus: [
+      { nom: "Menu groupe (dès 20 personnes)", prix: 0, detail: "Une galette au sarrasin sans gluten, une crêpe bretonne sucrée et une boisson au choix : cidre breton, vin genevois, jus de pomme artisanal ou limonade" },
+      { nom: "Moins de 20 personnes", prix: 0, detail: "Repas à la carte" },
+    ],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
+    photos: [
+      { src: "/lieux/creperie-du-molard/salle.jpg", alt: "La salle de la Crêperie du Molard, banquette en cuir, tables en bois et grandes vitrines" },
+      { src: "/lieux/creperie-du-molard/galettes.jpg", alt: "Galettes de sarrasin au saumon et au pesto, bolées de cidre, à la Crêperie du Molard" },
+    ],
+    teinte: "#d8c3a0",
+    photosAkesso: false,
+    fictif: false,
+    capacitesValidees: true,
+    partenaire: true,
   },
   {
     slug: "fresha",
