@@ -4,6 +4,7 @@ import { ChoixLangue } from "./ChoixLangue";
 import { getLangue } from "@/lib/langue";
 import { lien, tr } from "@/lib/i18n";
 import { EMAIL_CONTACT, MARQUE } from "@/lib/marque";
+import { PAGES_OCCASIONS, textePageOccasion } from "@/lib/pages-occasions";
 
 /** Pied de page : marque et accroche, puis deux colonnes de liens (organiser, restaurants). */
 export async function Footer() {
@@ -37,6 +38,11 @@ export async function Footer() {
           <Link href={lien(langue, "/lieux")} className={lienClasse}>
             {t("Tous les lieux", "All venues")}
           </Link>
+          {PAGES_OCCASIONS.map((o) => (
+            <Link key={o.slug} href={lien(langue, `/occasions/${o.slug}`)} className={lienClasse}>
+              {textePageOccasion(o, langue).court}
+            </Link>
+          ))}
           <Link href={lien(langue, "/#comment-ca-marche")} className={lienClasse}>
             {t("Comment ça marche", "How it works")}
           </Link>

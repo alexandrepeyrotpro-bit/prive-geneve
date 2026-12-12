@@ -186,3 +186,16 @@ export function evenements(langue: Langue, e: Evenement, nomLieu: string) {
     organizer: { "@type": "Organization", name: nomLieu },
   }));
 }
+
+/** Questions fréquentes affichées sur la page (FAQPage). */
+export function faq(questions: { q: string; r: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: questions.map(({ q, r }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: r },
+    })),
+  };
+}

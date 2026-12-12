@@ -23,13 +23,10 @@ export async function generateMetadata({
   const brut = getVenue(slug);
   if (!brut) return {};
   const venue = localiser(brut, langue);
-  const precision = venue.quartier && venue.quartier !== "Genève" ? `${venue.type}, ${venue.quartier}` : venue.type;
+  // Titre court (< 60 caractères) : le quartier seulement, le type est dans la description et la page.
+  const quartier = venue.quartier && venue.quartier !== "Genève" ? ` (${venue.quartier})` : "";
   return {
-    title: tr(
-      langue,
-      `Privatiser ${venue.nom} à Genève (${precision})`,
-      `Book ${venue.nom} in Geneva for a private event (${precision})`,
-    ),
+    title: tr(langue, `Privatiser ${venue.nom} à Genève${quartier}`, `Book ${venue.nom} in Geneva${quartier}`),
     description: tr(
       langue,
       `${venue.accroche} Anniversaire, repas d'entreprise, EVJF : demandez une offre gratuite et sans engagement.`,
