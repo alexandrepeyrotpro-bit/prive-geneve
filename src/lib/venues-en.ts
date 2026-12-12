@@ -172,6 +172,21 @@ export const VENUES_EN: Record<string, VenueEn> = {
       "Pizzas, antipasti and spritz on a table at Ciro Pizzeria",
     ],
   },
+  "creperie-du-molard": {
+    type: "Crêperie",
+    accroche: "Buckwheat galettes and Breton cider, right in the centre of Geneva.",
+    description:
+      "At Rue Neuve-du-Molard 19, a bright Breton crêperie in the heart of the Rues Basses: big shop windows, a long leather banquette, wooden tables and a terrace outside. 100% buckwheat gluten-free galettes, Breton crêpes with homemade salted butter caramel, Breton cider and Geneva wines. 40 seats inside and 40 on the terrace, for a birthday, a team meal or a hen or stag party with a twist. Vegetarian, vegan and halal options.",
+    espaces: ["Indoor dining room", "Terrace"],
+    menus: [
+      { nom: "Group menu (20 guests and more)", detail: "A gluten-free buckwheat galette, a sweet Breton crêpe and a drink of your choice: Breton cider, Geneva wine, craft apple juice or lemonade" },
+      { nom: "Fewer than 20 guests", detail: "À la carte" },
+    ],
+    photos: [
+      "The dining room at Crêperie du Molard, leather banquette, wooden tables and big windows",
+      "Buckwheat galettes with salmon and pesto, bowls of cider, at Crêperie du Molard",
+    ],
+  },
   "le-bolero": {
     type: "Bistro",
     accroche: "Mediterranean food, cocktails and tapas in Versoix.",
