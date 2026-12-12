@@ -6,6 +6,7 @@ import { CUISINES, VENUES, estALaUne, libelleCuisine, lieuxALaUneDabord } from "
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr, type Langue } from "@/lib/i18n";
 import { JsonLd, listeLieux, openGraph } from "@/lib/seo";
+import { PAGES_OCCASIONS, textePageOccasion } from "@/lib/pages-occasions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const langue = await getLangue();
@@ -115,6 +116,14 @@ export default async function PageLieux({ searchParams }: PageProps<"/[lang]/lie
             "We've tried them, photographed them, and sometimes stayed a little too late.",
           )}
         </p>
+        <nav aria-label={tr(langue, "Par occasion", "By occasion")} className="flex flex-wrap items-center gap-2 text-[14px]">
+          <span className="text-[13px] font-semibold text-etiquette">{tr(langue, "Par occasion :", "By occasion:")}</span>
+          {PAGES_OCCASIONS.map((o) => (
+            <Link key={o.slug} href={lien(langue, `/occasions/${o.slug}`)} className="font-semibold text-brun underline underline-offset-4 hover:no-underline">
+              {textePageOccasion(o, langue).court}
+            </Link>
+          ))}
+        </nav>
         <Suspense fallback={<Grille lieux={VENUES} langue={langue} />}>
           <LieuxFiltres searchParams={searchParams} langue={langue} />
         </Suspense>

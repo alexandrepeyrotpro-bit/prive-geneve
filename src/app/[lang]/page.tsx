@@ -1,4 +1,4 @@
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import { Suspense } from "react";
 import Link from "next/link";
 import { BandeauPartenaires } from "@/components/BandeauPartenaires";
@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
 import { JsonLd, openGraph, organisation, siteWeb } from "@/lib/seo";
+import { PAGES_OCCASIONS, textePageOccasion } from "@/lib/pages-occasions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const langue = await getLangue();
@@ -161,6 +162,36 @@ export default async function Accueil() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Une page par occasion (SEO, 12 déc. 2026) */}
+      <section className="bg-creme">
+        <div className={`${conteneur} flex flex-col gap-8 pb-20`}>
+          <h2 className={titreSection}>{t("Quelle est l'occasion ?", "What's the occasion?")}</h2>
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {PAGES_OCCASIONS.map((o) => {
+              const texte = textePageOccasion(o, langue);
+              return (
+                <li key={o.slug}>
+                  <Link
+                    href={lien(langue, `/occasions/${o.slug}`)}
+                    className="group relative isolate flex aspect-[4/3] items-end overflow-hidden rounded-[24px] p-6"
+                  >
+                    <Image
+                      src={o.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 33vw, 100vw"
+                      className="-z-20 object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute inset-0 -z-10 bg-gradient-to-t from-brun-nuit/90 via-brun-nuit/30 to-transparent" />
+                    <span className="font-logo text-[28px] text-white uppercase">{texte.court}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 

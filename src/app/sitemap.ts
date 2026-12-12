@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import { VENUES } from "@/lib/venues";
 import { ARTICLES } from "@/lib/blog";
 import { lien } from "@/lib/i18n";
+import { PAGES_OCCASIONS } from "@/lib/pages-occasions";
 
 type Page = { chemin: string; changeFrequency: "weekly" | "monthly"; priority: number; lastModified?: string };
 
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: Page[] = [
     { chemin: "/", changeFrequency: "weekly", priority: 1 },
     { chemin: "/lieux", changeFrequency: "weekly", priority: 0.9 },
+    ...PAGES_OCCASIONS.map((o) => ({ chemin: `/occasions/${o.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     { chemin: "/restaurants", changeFrequency: "monthly", priority: 0.7 },
     { chemin: "/agenda", changeFrequency: "weekly", priority: 0.7 },
     { chemin: "/blog", changeFrequency: "weekly", priority: 0.7 },
