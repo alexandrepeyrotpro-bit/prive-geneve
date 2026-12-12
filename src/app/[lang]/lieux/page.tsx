@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { VenueCard } from "@/components/VenueCard";
 import Link from "next/link";
+import Form from "next/form";
+import { localiser, type Venue } from "@/lib/venues";
+import { occasionLabel } from "@/lib/occasions";
 import { Suspense } from "react";
 import { CUISINES, VENUES, estALaUne, libelleCuisine, lieuxALaUneDabord } from "@/lib/venues";
 import { getLangue } from "@/lib/langue";
@@ -27,6 +30,33 @@ const pastille =
 const pastilleActive = `${pastille} bg-brun text-creme`;
 const pastilleInactive = `${pastille} bg-creme text-brun hover:bg-sable`;
 
+/** Texte sans accents ni majuscules, pour une recherche tolérante (« chaumiere » trouve « Chaumière »). */
+function normaliser(t: string) {
+  return t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+/** Recherche sur le site (finitions UX, 12 déc. 2026) : nom, quartier, type, cuisine, occasions, description, FR et EN. */
+function correspond(v: Venue, recherche: string) {
+  const mots = normaliser(recherche).split(/\s+/).filter(Boolean);
+  if (mots.length === 0) return true;
+  const en = localiser(v, "en");
+  const botte = normaliser(
+    [
+      v.nom,
+      v.quartier,
+      v.type,
+      en.type,
+      libelleCuisine(v.cuisine) ?? "",
+      libelleCuisine(v.cuisine, "en") ?? "",
+      v.accroche,
+      v.description,
+      en.description,
+      ...v.occasions.flatMap((o) => [occasionLabel(o) ?? "", occasionLabel(o, "en") ?? ""]),
+    ].join(" "),
+  );
+  return mots.every((m) => botte.includes(m));
+}
+
 function Grille({ lieux, langue }: { lieux: typeof VENUES; langue: Langue }) {
   return (
     <ul className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
@@ -44,10 +74,19 @@ async function LieuxFiltres({
   langue,
 }: Pick<PageProps<"/[lang]/lieux">, "searchParams"> & { langue: Langue }) {
   const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
-  const { cuisine: brut } = await searchParams;
+  const { cuisine: brut, q: brutQ } = await searchParams;
   const cuisine =
     typeof brut === "string" && libelleCuisine(brut) ? brut : undefined;
-  const lieux = cuisine ? VENUES.filter((v) => v.cuisine === cuisine) : VENUES;
+  const recherche = typeof brutQ === "string" ? brutQ.trim().slice(0, 80) : "";
+  const lieux = VENUES.filter((v) => (!cuisine || v.cuisine === cuisine) && correspond(v, recherche));
+  /** Lien d'un filtre de cuisine qui garde la recherche en cours. */
+  const lienCuisine = (c?: string) => {
+    const p = new URLSearchParams();
+    if (c) p.set("cuisine", c);
+    if (recherche) p.set("q", recherche);
+    const qs = p.toString();
+    return lien(langue, `/lieux${qs ? `?${qs}` : ""}`);
+  };
   // On ne propose que les cuisines représentées dans la sélection.
   const cuisines = CUISINES.filter((c) =>
     VENUES.some((v) => v.cuisine === c.slug),
@@ -55,6 +94,29 @@ async function LieuxFiltres({
 
   return (
     <>
+      <Form action={lien(langue, "/lieux")} scroll={false} role="search" className="flex w-full max-w-[560px] items-center gap-2 rounded-[28px] bg-black/25 p-1.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.9)] focus-within:bg-black/35">
+        <label htmlFor="recherche-lieux" className="sr-only">
+          {t("Rechercher un lieu", "Search venues")}
+        </label>
+        <svg viewBox="0 0 24 24" className="ml-3 size-5 shrink-0 text-texte-doux" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4" />
+        </svg>
+        <input
+          id="recherche-lieux"
+          type="search"
+          name="q"
+          defaultValue={recherche}
+          maxLength={80}
+          placeholder={t("Un nom, un quartier, « pizza », « terrasse »…", "A name, a neighbourhood, “pizza”, “terrace”…")}
+          className="min-w-0 flex-1 bg-transparent py-2 text-[16px] text-brun outline-none placeholder:text-texte-doux/80"
+        />
+        {cuisine ? <input type="hidden" name="cuisine" value={cuisine} /> : null}
+        <button type="submit" className="shrink-0 rounded-[24px] bg-creme px-5 py-2.5 text-[14px] font-semibold text-brun hover:bg-sable bouton-pop">
+          {t("Rechercher", "Search")}
+        </button>
+      </Form>
+
       <nav
         aria-label={t("Filtrer par type de cuisine", "Filter by type of cuisine")}
         className="flex flex-col gap-3"
@@ -65,7 +127,7 @@ async function LieuxFiltres({
         <ul className="flex flex-wrap gap-2">
           <li>
             <Link
-              href={lien(langue, "/lieux")}
+              href={lienCuisine()}
               scroll={false}
               aria-current={cuisine ? undefined : "page"}
               className={cuisine ? pastilleInactive : pastilleActive}
@@ -76,7 +138,7 @@ async function LieuxFiltres({
           {cuisines.map((c) => (
             <li key={c.slug}>
               <Link
-                href={lien(langue, `/lieux?cuisine=${c.slug}`)}
+                href={lienCuisine(c.slug)}
                 scroll={false}
                 aria-current={cuisine === c.slug ? "page" : undefined}
                 className={
@@ -92,10 +154,36 @@ async function LieuxFiltres({
           {langue === "en"
             ? `${lieux.length} venue${lieux.length > 1 ? "s" : ""}${cuisine ? ` · ${libelleCuisine(cuisine, "en")}` : ""}`
             : `${lieux.length} lieu${lieux.length > 1 ? "x" : ""}${cuisine ? ` · cuisine ${libelleCuisine(cuisine)?.toLowerCase()}` : ""}`}
+          {recherche ? ` · « ${recherche} »` : ""}
+          {recherche ? (
+            <>
+              {" · "}
+              <Link href={lienCuisine(cuisine)} scroll={false} className="font-semibold text-brun underline underline-offset-4">
+                {t("effacer la recherche", "clear search")}
+              </Link>
+            </>
+          ) : null}
         </p>
       </nav>
 
-      <Grille lieux={lieux} langue={langue} />
+      {lieux.length > 0 ? (
+        <Grille lieux={lieux} langue={langue} />
+      ) : (
+        <div className="flex flex-col items-start gap-4 rounded-[24px] bg-black/25 p-8">
+          <p className="text-[18px] font-semibold text-brun">
+            {t("Aucun lieu ne correspond… pour l'instant.", "No venue matches… yet.")}
+          </p>
+          <p className="max-w-[560px] text-[15px] text-texte-doux">
+            {t(
+              "Décrivez-nous votre événement : nous cherchons pour vous, y compris hors de notre sélection.",
+              "Tell us about your event: we'll look for you, even beyond our selection.",
+            )}
+          </p>
+          <Link href={lien(langue, "/demande?source=recherche-vide")} className="rounded-[24px] bg-creme px-5 py-3 text-[14px] font-semibold text-brun bouton-pop">
+            {t("Demander un devis", "Get a quote")}
+          </Link>
+        </div>
+      )}
     </>
   );
 }

@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { chemin: "/blog", changeFrequency: "weekly", priority: 0.7 },
     ...ARTICLES.map((a) => ({
       chemin: `/blog/${a.slug}`,
-      lastModified: a.date,
+      lastModified: a.miseAJour ?? a.date,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

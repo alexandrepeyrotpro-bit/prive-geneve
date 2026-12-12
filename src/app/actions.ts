@@ -27,6 +27,20 @@ function langueDe(fd: FormData): Langue {
   return estLangue(l) ? l : "fr";
 }
 
+/**
+ * Source de la visite (UTM ou site d'origine, voir src/components/Suivi.tsx), ajoutée à la source
+ * de la demande : « accueil-recherche | source=google medium=cpc campaign=noel ». Pas de colonne
+ * à part dans Supabase, pour ne rien casser si le schéma n'est pas modifié.
+ */
+function suiviDe(fd: FormData) {
+  return texte(fd, "suivi", 300).replace(/[^\p{L}\p{N} =._\-/:+%|]/gu, "").trim();
+}
+
+function avecSuivi(source: string | null, suivi: string) {
+  if (!suivi) return source;
+  return `${source ?? "page-demande"} | ${suivi}`.slice(0, 400);
+}
+
 /** Demandes venues du site anglais : la source est préfixée « en- » pour les compter à part. */
 function sourceAvecLangue(source: string | null, langue: Langue) {
   if (langue === "fr") return source;
@@ -129,7 +143,7 @@ export async function envoyerDemande(
     email: texte(fd, "email", 160).toLowerCase(),
     telephone: texte(fd, "telephone", 40),
     consentement: fd.get("consentement") === "on",
-    source: sourceAvecLangue(texte(fd, "source", 80) || null, langue),
+    source: avecSuivi(sourceAvecLangue(texte(fd, "source", 80) || null, langue), suiviDe(fd)),
   };
 
   const erreurs: Record<string, string> = {};
@@ -192,6 +206,9 @@ export async function envoyerCandidature(
     // Pas de colonne langue dans Supabase : les candidatures du site anglais sont marquées [EN].
     message: langue === "en" ? `[EN] ${texte(fd, "message", 2000)}`.trim() : texte(fd, "message", 2000) || null,
   };
+  // Pas de colonne source pour les candidatures : la source de la visite va en fin de message.
+  const suivi = suiviDe(fd);
+  if (suivi) donnees.message = `${donnees.message ?? ""}\n[${suivi}]`.trim();
 
   const erreurs: Record<string, string> = {};
   if (!donnees.etablissement) erreurs.etablissement = m.etablissement;

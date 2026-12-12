@@ -133,7 +133,7 @@ export function articleBlog(langue: Langue, a: Article) {
     headline: a.titre,
     description: a.resume,
     datePublished: a.date,
-    dateModified: a.date,
+    dateModified: a.miseAJour ?? a.date,
     inLanguage: tr(langue, "fr-CH", "en"),
     image: [a.couverture, ...(a.visuels ?? [])].slice(0, 5).map((i) => absolu(i.src)),
     mainEntityOfPage: urlAbsolue(langue, `/blog/${a.slug}`),

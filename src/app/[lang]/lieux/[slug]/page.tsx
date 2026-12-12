@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Galerie } from "@/components/Galerie";
 import { VenueCard } from "@/components/VenueCard";
+import { BoutonCopier, BoutonImprimer } from "@/components/Finitions";
 import { occasionLabel } from "@/lib/occasions";
 import { AFFICHER_CAPACITES, estALaUne, getVenue, libelleCuisine, localiser, VENUES } from "@/lib/venues";
 import { MARQUE } from "@/lib/marque";
@@ -110,6 +111,14 @@ export default async function FicheLieu({
                   </li>
                 ))}
               </ul>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-[14px] font-semibold text-texte-doux">
+                <BoutonCopier
+                  libelle={t("Copier le lien à partager", "Copy link to share")}
+                  libelleCopie={t("Lien copié !", "Link copied!")}
+                  className="hover:text-brun"
+                />
+                <BoutonImprimer libelle={t("Imprimer la fiche", "Print this page")} className="hover:text-brun" />
+              </div>
             </header>
 
             <section className="flex flex-col gap-4">

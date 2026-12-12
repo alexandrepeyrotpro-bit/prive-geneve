@@ -16,6 +16,8 @@ export type Article = {
   titre: string;
   /** Date de publication, AAAA-MM-JJ. */
   date: string;
+  /** Date de la dernière mise à jour du contenu, AAAA-MM-JJ (affichée et donnée à Google). */
+  miseAJour?: string;
   resume: string;
   /** Lieu concerné (slug de src/lib/venues.ts), vide si l'adresse n'est pas sur le site. */
   lieu: string;

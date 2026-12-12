@@ -4,6 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Apparitions } from "@/components/Apparitions";
+import { Finitions } from "@/components/Finitions";
+import { SuiviSources } from "@/components/Suivi";
 import "./globals.css";
 import { getLangue } from "@/lib/langue";
 import { LANGUES, tr } from "@/lib/i18n";
@@ -64,10 +66,21 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html lang={tr(langue, "fr-CH", "en")} className={`${dmSans.variable} ${anton.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        {/* Lien d'évitement : au clavier, la touche Tab le fait apparaître en premier. */}
+        <a
+          href="#contenu"
+          className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-[24px] bg-creme px-5 py-3 text-[14px] font-semibold text-brun bouton-pop focus:translate-y-0"
+        >
+          {tr(langue, "Aller au contenu", "Skip to content")}
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="contenu" tabIndex={-1} className="flex-1 scroll-mt-24 outline-none">
+          {children}
+        </main>
         <Footer />
         <Apparitions />
+        <Finitions langue={langue} />
+        <SuiviSources />
         <Analytics />
       </body>
     </html>

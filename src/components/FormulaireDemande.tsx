@@ -6,7 +6,8 @@ import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
 import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, libelle } from "@/lib/occasions";
 import { lien, tr, type Langue } from "@/lib/i18n";
-import { BoutonEnvoi, Champ, ChampPiege, classeSaisie } from "./champs";
+import { BoutonEnvoi, Champ, ChampPiege, classeSaisie, useFocusErreur, useFocusSucces } from "./champs";
+import { ChampSuivi } from "./Suivi";
 import { MARQUE } from "@/lib/marque";
 
 export type ValeursDemande = Partial<
@@ -28,10 +29,12 @@ export function FormulaireDemande({
   const [etat, action, enCours] = useActionState(envoyerDemande, ETAT_INITIAL);
   const [dateInconnue, setDateInconnue] = useState(false);
   const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
+  const refForm = useFocusErreur(etat.cle);
+  const refSucces = useFocusSucces(etat.statut === "succes");
 
   if (etat.statut === "succes") {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-[24px] bg-creme p-8 shadow-sm">
+      <div ref={refSucces} tabIndex={-1} role="status" className="flex scroll-mt-28 flex-col items-start gap-4 rounded-[24px] bg-creme p-8 shadow-sm outline-none">
         <span className="text-[48px] font-bold text-or">✓</span>
         <h2 className="text-[26px] font-bold text-brun">{t("C'est parti !", "Here we go!")}</h2>
         <p className="max-w-[560px] text-[16px] text-texte-doux">
@@ -63,6 +66,7 @@ export function FormulaireDemande({
   return (
     <form
       key={etat.cle ?? "initial"}
+      ref={refForm}
       action={action}
       noValidate
       className="relative flex flex-col gap-8 rounded-[24px] bg-creme p-6 shadow-sm sm:p-8"
@@ -70,9 +74,10 @@ export function FormulaireDemande({
       <ChampPiege />
       <input type="hidden" name="source" value={v.source ?? "page-demande"} />
       <input type="hidden" name="langue" value={langue} />
+      <ChampSuivi />
 
       {etat.message ? (
-        <p role="alert" className="rounded-xl bg-red-950/60 px-4 py-3 text-[14px] text-red-200">
+        <p role="alert" tabIndex={-1} className="rounded-xl bg-red-950/60 px-4 py-3 text-[14px] text-red-200 outline-none">
           {etat.message}
         </p>
       ) : null}

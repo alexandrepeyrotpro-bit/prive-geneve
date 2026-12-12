@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { ChoixLangue } from "./ChoixLangue";
+import { BoutonCopier } from "./Finitions";
 import { getLangue } from "@/lib/langue";
 import { lien, tr } from "@/lib/i18n";
 import { EMAIL_CONTACT, MARQUE } from "@/lib/marque";
@@ -62,9 +63,17 @@ export async function Footer() {
           <Link href={lien(langue, "/restaurants#rejoindre")} className={lienClasse}>
             {t("Devenir partenaire", "Become a partner")}
           </Link>
-          <a href={`mailto:${EMAIL_CONTACT}`} className={lienClasse}>
-            {EMAIL_CONTACT}
-          </a>
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <a href={`mailto:${EMAIL_CONTACT}`} className={lienClasse}>
+              {EMAIL_CONTACT}
+            </a>
+            <BoutonCopier
+              texte={EMAIL_CONTACT}
+              libelle={t("Copier", "Copy")}
+              libelleCopie={t("Copié !", "Copied!")}
+              className="text-[12px] font-semibold hover:text-creme-texte"
+            />
+          </span>
         </nav>
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-5 text-[13px] text-etiquette sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-[120px]">
