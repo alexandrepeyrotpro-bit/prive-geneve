@@ -48,11 +48,15 @@ export function CompteurApparitions({ lieux, criteres }: { lieux: string[]; crit
   useEffect(() => {
     if (!criteres || !liste) return;
     const cle = `tchin-apparition-${criteres}`;
-    try {
-      if (sessionStorage.getItem(cle)) return;
-      sessionStorage.setItem(cle, "1");
-    } catch {}
-    envoyer(liste.split(","), "apparition");
+    // Petit délai : on ne compte que la liste que le client a eu le temps de voir, pas chaque case cochée en passant.
+    const minuteur = setTimeout(() => {
+      try {
+        if (sessionStorage.getItem(cle)) return;
+        sessionStorage.setItem(cle, "1");
+      } catch {}
+      envoyer(liste.split(","), "apparition");
+    }, 1500);
+    return () => clearTimeout(minuteur);
   }, [liste, criteres]);
   return null;
 }

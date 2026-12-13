@@ -3,8 +3,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { BandeauPartenaires } from "@/components/BandeauPartenaires";
 import { VenueCard } from "@/components/VenueCard";
+import { lieuxPourFormulaire } from "@/lib/lieux-formulaire";
 import { FormulaireDemande } from "@/components/FormulaireDemande";
-import { VENUES, VENUES_A_LA_UNE } from "@/lib/venues";
+import { VENUES_A_LA_UNE } from "@/lib/venues";
 import type { Metadata } from "next";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
@@ -16,7 +17,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { alternates: alternates(langue, "/"), openGraph: openGraph(langue, "/") };
 }
 
-const LIEUX = VENUES.map((v) => ({ slug: v.slug, nom: v.nom }));
 
 const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 const titreSection = "text-[36px] text-brun sm:text-[52px]";
@@ -135,7 +135,7 @@ export default async function Accueil() {
             )}
           </p>
           <Suspense fallback={<div className="h-[900px] rounded-[24px] bg-creme" />}>
-            <FormulaireDemande initial={{ source: "accueil-formulaire" }} lieux={LIEUX} langue={langue} />
+            <FormulaireDemande initial={{ source: "accueil-formulaire" }} lieux={lieuxPourFormulaire(langue)} langue={langue} />
           </Suspense>
         </div>
       </section>

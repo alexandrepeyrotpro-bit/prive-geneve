@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { lieuxPourFormulaire } from "@/lib/lieux-formulaire";
 import { FormulaireDemande } from "@/components/FormulaireDemande";
 import { VenueCard } from "@/components/VenueCard";
 import { Faq } from "@/components/Faq";
@@ -36,7 +37,6 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/occasions/
   };
 }
 
-const LIEUX = VENUES.map((v) => ({ slug: v.slug, nom: v.nom }));
 
 export default async function PageOccasion({ params }: PageProps<"/[lang]/occasions/[slug]">) {
   const { slug } = await params;
@@ -132,7 +132,7 @@ export default async function PageOccasion({ params }: PageProps<"/[lang]/occasi
           <Suspense fallback={<div className="h-[900px] rounded-[24px] bg-creme" />}>
             <FormulaireDemande
               initial={{ occasion: page.occasion, source: `occasion-${page.slug}` }}
-              lieux={LIEUX}
+              lieux={lieuxPourFormulaire(langue)}
               langue={langue}
             />
           </Suspense>

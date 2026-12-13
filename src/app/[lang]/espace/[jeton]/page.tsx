@@ -160,8 +160,8 @@ async function ContenuEspace({
             </ul>
           )}
           <p className="text-[13px] text-etiquette">
-            « Depuis votre fiche » : le client vous a choisi. « Via {MARQUE} » : demande générale (accueil, page devis)
-            qui correspond à votre établissement et vous a été transmise.
+            « Vous a choisi » : le client a écrit à votre établissement seul. « Envoyée à N restaurants » : le client a
+            envoyé sa demande aux restaurants qui correspondaient à ses critères, dont le vôtre.
           </p>
         </section>
       </div>
@@ -196,7 +196,11 @@ function LigneDemande({ d }: { d: DemandeRecue }) {
           d.provenance === "directe" ? "bg-or/20 text-or" : "bg-jaune/15 text-jaune"
         }`}
       >
-        {d.provenance === "directe" ? "Depuis votre fiche" : `Via ${MARQUE}`}
+        {d.provenance === "directe"
+          ? "Vous a choisi"
+          : d.provenance === "groupee"
+            ? `Envoyée à ${d.nbLieux} restaurants`
+            : `Via ${MARQUE}`}
       </span>
     </li>
   );
