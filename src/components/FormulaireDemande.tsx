@@ -217,10 +217,6 @@ export function FormulaireDemande({
         </Champ>
       </fieldset>
 
-      {lieuFixe || !lieux ? null : (
-        <LieuxQuiCorrespondent lieux={correspondants} criteres={criteres} langue={langue} />
-      )}
-
       <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <legend className="mb-5 text-[20px] font-bold text-brun">{t("Vos coordonnées", "Your details")}</legend>
         <Champ libelle={t("Prénom", "First name")} nom="prenom" erreur={e.prenom}>
@@ -236,6 +232,10 @@ export function FormulaireDemande({
           <input id="telephone" name="telephone" type="tel" autoComplete="tel" placeholder="+41 79 000 00 00" defaultValue={v.telephone} className={classeSaisie} {...invalide("telephone")} />
         </Champ>
       </fieldset>
+
+      {lieuFixe || !lieux ? null : (
+        <LieuxQuiCorrespondent lieux={correspondants} criteres={criteres} langue={langue} />
+      )}
 
       <div className="flex flex-col gap-2">
         <label className="flex items-start gap-3 text-[14px] text-texte-doux">
@@ -253,9 +253,9 @@ export function FormulaireDemande({
           {lieuFixe
             ? t("Envoyer, et que la fête commence !", "Send it, and let the party begin!")
             : correspondants.length === 1
-              ? t("Envoyer ma demande à ce restaurant", "Send my request to this venue")
+              ? t("Envoyer ma demande à cet établissement", "Send my request to this venue")
               : correspondants.length > 1
-                ? t(`Envoyer ma demande à ces ${correspondants.length} restaurants`, `Send my request to these ${correspondants.length} venues`)
+                ? t(`Envoyer ma demande à ces ${correspondants.length} établissements`, `Send my request to these ${correspondants.length} venues`)
                 : t("Envoyer ma demande", "Send my request")}
         </BoutonEnvoi>
         <p className="text-[13px] text-texte-doux">
@@ -328,10 +328,10 @@ function LieuxQuiCorrespondent({
       <div className="flex flex-col gap-1">
         <h3 className="text-[20px] font-bold text-brun">
           {lieux.length === 0
-            ? t("Aucun restaurant ne correspond… pour l'instant", "No venue matches… yet")
+            ? t("Aucun établissement ne correspond… pour l'instant", "No venue matches… yet")
             : lieux.length === 1
-              ? t("1 restaurant correspond à votre demande", "1 venue matches your request")
-              : t(`${lieux.length} restaurants correspondent à votre demande`, `${lieux.length} venues match your request`)}
+              ? t("Cet établissement correspond à votre demande", "This venue matches your request")
+              : t(`Ces ${lieux.length} établissements correspondent à votre demande`, `These ${lieux.length} venues match your request`)}
         </h3>
         <p className="text-[14px] text-texte-doux">
           {lieux.length === 0
@@ -339,10 +339,15 @@ function LieuxQuiCorrespondent({
                 "Envoyez quand même votre demande : nous cherchons pour vous, y compris hors de notre sélection.",
                 "Send your request anyway: we'll look for you, even beyond our selection.",
               )
-            : t(
-                "Envoyez votre demande à tous en bas du formulaire, ou cliquez sur un restaurant pour voir sa fiche et lui écrire directement.",
-                "Send your request to all of them at the bottom of the form, or click a venue to see its page and write to it directly.",
-              )}
+            : lieux.length === 1
+              ? t(
+                  "Envoyez-lui votre demande avec le bouton ci-dessous, ou cliquez dessus pour voir sa fiche.",
+                  "Send it your request with the button below, or click it to see its page.",
+                )
+              : t(
+                  `Cliquez sur l'établissement qui vous plaît pour lui envoyer une demande, ou envoyez votre demande à ces ${lieux.length} établissements avec le bouton ci-dessous.`,
+                  `Click the venue you like to send it a request, or send your request to all ${lieux.length} venues with the button below.`,
+                )}
         </p>
       </div>
       {lieux.length > 0 ? (
