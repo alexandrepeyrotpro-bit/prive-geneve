@@ -19,7 +19,8 @@ export type DemandeRecue = {
   provenance: "directe" | "tchintchin";
 };
 
-export type MoisStats = { mois: string; vues: number; clics: number; demandes: number };
+export type MoisStats = { mois: string; vues: number; clics: number; apparitions: number; demandes: number };
+export type Stats = { vues: number; clics: number; apparitions: number };
 
 export async function lieuDuJeton(jeton: string): Promise<string | null> {
   if (!/^[a-f0-9]{32}$/.test(jeton)) return null;
@@ -73,18 +74,18 @@ export function moisDe(date: string | Date): string {
 
 export async function statsParMois(lieu: string, demandes: DemandeRecue[]): Promise<MoisStats[]> {
   const lignes =
-    (await lire<{ mois: string; vues: number; clics: number }[]>("rpc/stats_par_mois", {
+    (await lire<({ mois: string } & Stats)[]>("rpc/stats_par_mois", {
       method: "POST",
       body: JSON.stringify({ p_lieu: lieu }),
     })) ?? [];
   const parMois = new Map<string, MoisStats>();
   for (const l of lignes) {
     const mois = l.mois.slice(0, 7);
-    parMois.set(mois, { mois, vues: Number(l.vues), clics: Number(l.clics), demandes: 0 });
+    parMois.set(mois, { mois, vues: Number(l.vues), clics: Number(l.clics), apparitions: Number(l.apparitions ?? 0), demandes: 0 });
   }
   for (const d of demandes) {
     const mois = moisDe(d.created_at);
-    const m = parMois.get(mois) ?? { mois, vues: 0, clics: 0, demandes: 0 };
+    const m = parMois.get(mois) ?? { mois, vues: 0, clics: 0, apparitions: 0, demandes: 0 };
     m.demandes += 1;
     parMois.set(mois, m);
   }
@@ -92,13 +93,13 @@ export async function statsParMois(lieu: string, demandes: DemandeRecue[]): Prom
 }
 
 /** Vues et clics de tous les lieux depuis une date. */
-export async function statsParLieu(depuis: Date): Promise<Record<string, { vues: number; clics: number }>> {
+export async function statsParLieu(depuis: Date): Promise<Record<string, Stats>> {
   const lignes =
-    (await lire<{ lieu: string; vues: number; clics: number }[]>("rpc/stats_par_lieu", {
+    (await lire<({ lieu: string } & Stats)[]>("rpc/stats_par_lieu", {
       method: "POST",
       body: JSON.stringify({ p_depuis: depuis.toISOString() }),
     })) ?? [];
-  return Object.fromEntries(lignes.map((l) => [l.lieu, { vues: Number(l.vues), clics: Number(l.clics) }]));
+  return Object.fromEntries(lignes.map((l) => [l.lieu, { vues: Number(l.vues), clics: Number(l.clics), apparitions: Number(l.apparitions ?? 0) }]));
 }
 
 export type DemandeAdmin = LigneDemande & {

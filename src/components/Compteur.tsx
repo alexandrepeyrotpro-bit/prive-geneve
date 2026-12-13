@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, type ComponentProps } from "react";
 
 /** Statistiques des fiches pour l'espace restaurants (voir src/app/api/stat/route.ts). */
-function envoyer(lieu: string, type: "vue" | "clic_devis") {
+function envoyer(lieu: string | string[], type: "vue" | "clic_devis" | "apparition") {
   try {
-    const corps = JSON.stringify({ lieu, type });
+    const corps = JSON.stringify(Array.isArray(lieu) ? { lieux: lieu, type } : { lieu, type });
     if (!navigator.sendBeacon?.("/api/stat", new Blob([corps], { type: "text/plain" }))) {
       fetch("/api/stat", { method: "POST", body: corps, keepalive: true }).catch(() => {});
     }
@@ -37,4 +37,22 @@ export function LienDevis({ lieu, onClick, ...props }: ComponentProps<typeof Lin
       }}
     />
   );
+}
+
+/**
+ * Lieux proposés au client après qu'il a saisi des critères (filtre de cuisine ou recherche sur /lieux) :
+ * chaque lieu affiché compte une « apparition », une fois par visite et par recherche.
+ */
+export function CompteurApparitions({ lieux, criteres }: { lieux: string[]; criteres: string }) {
+  const liste = lieux.join(",");
+  useEffect(() => {
+    if (!criteres || !liste) return;
+    const cle = `tchin-apparition-${criteres}`;
+    try {
+      if (sessionStorage.getItem(cle)) return;
+      sessionStorage.setItem(cle, "1");
+    } catch {}
+    envoyer(liste.split(","), "apparition");
+  }, [liste, criteres]);
+  return null;
 }
