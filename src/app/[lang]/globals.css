@@ -277,3 +277,112 @@ details[open] > .faq-reponse {
     break-after: avoid;
   }
 }
+
+/* ===== Mode clair au choix (13 déc. 2026) ===== */
+/* L'ardoise reste par défaut ; la classe « clair » sur <html> (bouton ChoixTheme) passe sur un fond crème,
+   texte noir. Mêmes noms de jetons, valeurs inversées. Les bandeaux foncés (photos, pied de page,
+   encadrés) gardent les couleurs de l'ardoise pour que leur texte blanc reste lisible. */
+html.clair {
+  --color-creme: #faf7f2;
+  --color-sable: #f0eae0;
+  --color-taupe: #e5ded2;
+  --color-or: #e8432a;
+  --color-or-fonce: #d63a22;
+  --color-jaune: #e0a100;
+  --color-brun: #161616;
+  --color-brun-moyen: #33302c;
+  --color-texte-doux: #57534d;
+  --color-etiquette: #75706a;
+  color-scheme: light;
+}
+/* Photos du haut et petits encadrés foncés (fiche, tarif, agenda) : ils restent en ardoise. */
+html.clair .isolate.bg-brun-nuit,
+html.clair main div.bg-brun-nuit,
+html.clair main aside.bg-brun-nuit,
+html.clair main [class*="bg-brun-nuit/"] {
+  --color-creme: #1e2321;
+  --color-sable: #272d2a;
+  --color-taupe: #323935;
+  --color-or: #ff6a4d;
+  --color-jaune: #ffd166;
+  --color-brun: #f1ede4;
+  --color-brun-moyen: #d9d4ca;
+  --color-texte-doux: #bdb8ae;
+  --color-etiquette: #8f8b83;
+  color-scheme: dark;
+}
+/* Bandeaux pleine largeur et pied de page : fond sable clair, texte noir. */
+html.clair section.bg-brun-nuit:not(.isolate) {
+  background: linear-gradient(
+    to bottom,
+    rgb(229 222 210 / 0),
+    rgb(229 222 210 / 0.85) min(120px, 38%),
+    rgb(229 222 210 / 0.85) max(calc(100% - 120px), 62%),
+    rgb(229 222 210 / 0)
+  );
+}
+html.clair footer.bg-brun-nuit {
+  background: linear-gradient(to bottom, rgb(229 222 210 / 0), rgb(229 222 210 / 0.9) 160px);
+}
+html.clair section.bg-brun-nuit:not(.isolate) .text-white,
+html.clair section.bg-brun-nuit:not(.isolate) .text-creme-texte:not(.isolate *),
+html.clair footer .text-creme-texte,
+html.clair footer .hover\:text-creme-texte:hover {
+  color: var(--color-brun);
+}
+html.clair section.bg-brun-nuit:not(.isolate) .hover\:text-white:hover {
+  color: var(--color-or);
+}
+html.clair section.bg-brun-nuit:not(.isolate) .bouton-pop-sombre {
+  border-color: var(--color-brun);
+}
+/* Logo du pied de page (craie blanche) et logos partenaires blancs : passés en noir. */
+html.clair footer svg [fill="#F4F1EA"] {
+  fill: var(--color-brun);
+}
+html.clair section.bg-brun-nuit:not(.isolate) img[src*="partenaires"] {
+  filter: invert(1);
+}
+html.clair body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.clair header.bg-creme\/95 {
+  background-color: rgb(250 247 242 / 0.92);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.25);
+}
+html.clair input,
+html.clair select,
+html.clair textarea {
+  color-scheme: light;
+}
+html.clair main h1,
+html.clair main h2,
+html.clair main h3 {
+  text-shadow: none;
+}
+html.clair main .bg-black\/25 {
+  background-color: rgb(0 0 0 / 0.045);
+}
+html.clair main .bg-black\/35,
+html.clair main details[open].open\:bg-black\/35 {
+  background-color: rgb(0 0 0 / 0.07);
+}
+html.clair main .hover\:bg-white\/5:hover {
+  background-color: rgb(0 0 0 / 0.04);
+}
+html.clair main [role="alert"] {
+  background-color: rgb(254 226 226);
+  color: rgb(153 27 27);
+}
+html.clair main .text-red-400 {
+  color: rgb(185 28 28);
+}
+/* Ombres noires très marquées de l'ardoise : adoucies sur fond clair. */
+html.clair .cadre-pop {
+  box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.35);
+}
+/* Transitions entre sections : dégradé crème au lieu du noir. */
+html.clair .fondu-separateur::before {
+  box-shadow: 0 0 40px 12px rgb(0 0 0 / 0.08);
+}

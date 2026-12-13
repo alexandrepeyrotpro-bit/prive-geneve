@@ -5,6 +5,7 @@ import { Logo } from "./Logo";
 import { PastilleBlog } from "./Nouveau";
 import { ChoixLangue } from "./ChoixLangue";
 import { MenuMobile } from "./MenuMobile";
+import { ChoixTheme } from "./ChoixTheme";
 import { getLangue } from "@/lib/langue";
 import { lien, tr } from "@/lib/i18n";
 
@@ -41,6 +42,7 @@ export async function Header() {
             </LienNav>
           ))}
           <ChoixLangue langue={langue} className="whitespace-nowrap text-[13px] text-brun hover:text-texte-doux" />
+          <ChoixTheme langue={langue} className="text-brun hover:text-texte-doux" />
           <Link
             href={lien(langue, "/demande")}
             className="whitespace-nowrap rounded-[24px] bg-creme px-5 py-3 text-[14px] font-semibold text-brun bouton-pop"
@@ -66,6 +68,7 @@ export async function Header() {
               </Link>
             ))}
             <ChoixLangue langue={langue} className="rounded-lg px-3 py-2 text-[15px] text-brun hover:bg-sable" />
+            <ChoixTheme langue={langue} className="rounded-lg px-3 py-2 text-left text-[15px] text-brun hover:bg-sable" />
             <Link
               href={lien(langue, "/demande")}
               className="mt-1 rounded-[24px] bg-creme px-5 py-3 text-center text-[14px] font-semibold text-brun bouton-pop"
