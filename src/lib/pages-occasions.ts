@@ -52,7 +52,7 @@ export const PAGES_OCCASIONS: PageOccasion[] = [
         {
           titre: "Gâteau, DJ, décoration : dites-le tout de suite",
           texte:
-            "Gâteau d'anniversaire, playlist ou DJ, micro pour les discours, décoration, photographe : cochez ce dont vous avez besoin dans le formulaire. Les lieux vous diront ce qu'ils proposent et ce que vous pouvez apporter.",
+            "Gâteau d'anniversaire, playlist ou DJ, micro pour les discours, décoration, photographe : dites-nous ce dont vous avez besoin dans votre message. Les lieux vous diront ce qu'ils proposent et ce que vous pouvez apporter.",
         },
         {
           titre: "Un budget par personne, pas de mauvaise surprise",
@@ -96,7 +96,7 @@ export const PAGES_OCCASIONS: PageOccasion[] = [
         {
           titre: "Cake, DJ, decorations: say so upfront",
           texte:
-            "Birthday cake, a playlist or a DJ, a mic for speeches, decorations, a photographer: tick what you need in the form. Venues will tell you what they offer and what you can bring.",
+            "Birthday cake, a playlist or a DJ, a mic for speeches, decorations, a photographer: mention what you need in your message. Venues will tell you what they offer and what you can bring.",
         },
         {
           titre: "A budget per person, no nasty surprises",
@@ -145,7 +145,7 @@ export const PAGES_OCCASIONS: PageOccasion[] = [
         {
           titre: "Micro, écran, DJ : tout se demande",
           texte:
-            "Discours du patron, vidéo de l'année, DJ pour la suite : cochez les animations et le matériel dont vous avez besoin. Les lieux vous diront ce qu'ils ont sur place.",
+            "Discours du patron, vidéo de l'année, DJ pour la suite : précisez dans votre message les animations et le matériel dont vous avez besoin. Les lieux vous diront ce qu'ils ont sur place.",
         },
         {
           titre: "Une offre claire pour la compta",
@@ -189,7 +189,7 @@ export const PAGES_OCCASIONS: PageOccasion[] = [
         {
           titre: "Mic, screen, DJ: just ask",
           texte:
-            "The boss's speech, the year-in-review video, a DJ for later: tick the entertainment and equipment you need. Venues will tell you what they have on site.",
+            "The boss's speech, the year-in-review video, a DJ for later: mention the entertainment and equipment you need in your message. Venues will tell you what they have on site.",
         },
         {
           titre: "A clear offer for accounts",
@@ -238,7 +238,7 @@ export const PAGES_OCCASIONS: PageOccasion[] = [
         {
           titre: "Karaoké, DJ, photographe",
           texte:
-            "Cochez les animations qui feront de la soirée un souvenir (ou un dossier) : karaoké, DJ, photobooth, photographe, décoration. Les lieux vous disent ce qui est possible chez eux.",
+            "Dites-nous dans votre message ce qui fera de la soirée un souvenir (ou un dossier) : karaoké, DJ, photobooth, photographe, décoration. Les lieux vous disent ce qui est possible chez eux.",
         },
         {
           titre: "Un budget par personne, pour une cagnotte sereine",
@@ -282,7 +282,7 @@ export const PAGES_OCCASIONS: PageOccasion[] = [
         {
           titre: "Karaoke, DJ, photographer",
           texte:
-            "Tick the entertainment that will make the night a memory (or evidence): karaoke, DJ, photo booth, photographer, decorations. Venues tell you what they can do.",
+            "Tell us in your message what will make the night a memory (or evidence): karaoke, DJ, photo booth, photographer, decorations. Venues tell you what they can do.",
         },
         {
           titre: "A budget per person, for a stress-free kitty",

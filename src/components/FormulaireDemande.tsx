@@ -4,7 +4,7 @@ import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
-import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, libelle } from "@/lib/occasions";
+import { AFFICHER_ANIMATIONS, ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, libelle } from "@/lib/occasions";
 import { lien, tr, type Langue } from "@/lib/i18n";
 import { BoutonEnvoi, Champ, ChampPiege, classeSaisie, useFocusErreur, useFocusSucces } from "./champs";
 import { ChampSuivi } from "./Suivi";
@@ -159,6 +159,7 @@ export function FormulaireDemande({
             choisis={cuisinesChoisies}
           />
         )}
+{AFFICHER_ANIMATIONS ? (
         <ChoixMultiples
           legende={t("Animations et services (facultatif, plusieurs choix possibles)", "Entertainment and extras (optional, pick as many as you like)")}
           nom="animations"
@@ -166,6 +167,7 @@ export function FormulaireDemande({
           langue={langue}
           choisis={animationsChoisies}
         />
+        ) : null}
         {lieuFixe ? null : (
         <ChoixMultiples
             legende={t("Type d'établissement (facultatif, plusieurs choix possibles)", "Type of venue (optional, pick as many as you like)")}

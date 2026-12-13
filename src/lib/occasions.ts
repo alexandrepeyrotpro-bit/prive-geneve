@@ -69,6 +69,12 @@ export const TYPES_ETABLISSEMENT = [
   { value: "atypique", label: "Lieu atypique", en: "Unusual venue" },
 ];
 
+/**
+ * Choix « Animations et services » masqué dans le formulaire (Alexandre, 13 déc. 2026 :
+ * pas encore de prestataires). Remettre à true pour le réafficher.
+ */
+export const AFFICHER_ANIMATIONS = false;
+
 /** Animations et services souhaités, proposés dans le formulaire de demande (plusieurs choix possibles). */
 export const ANIMATIONS = [
   { value: "dj", label: "DJ", en: "DJ" },
