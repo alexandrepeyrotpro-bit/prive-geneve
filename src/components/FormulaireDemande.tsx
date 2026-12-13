@@ -178,15 +178,16 @@ export function FormulaireDemande({
           />
         )}
         <Champ
-          libelle={t("Votre événement en quelques mots (facultatif)", "Your event in a few words (optional)")}
+          libelle={t("Votre événement en quelques mots", "Your event in a few words")}
           nom="envies"
+          erreur={e.envies}
           aide={t(
             "Racontez-nous la fête : l'ambiance rêvée, le menu, la playlist, le dress code, les surprises…",
             "Tell us about the party: the dream vibe, the menu, the playlist, the dress code, the surprises…",
           )}
           className="sm:col-span-2"
         >
-          <textarea id="envies" name="envies" rows={4} maxLength={2000} defaultValue={v.envies} placeholder={t("Ex. : les 40 ans de Julie, apéro qui s'éternise, DJ à partir de 22 h et gâteau surprise au dessert.", "E.g. Julie's 40th, drinks that go on forever, a DJ from 10 pm and a surprise cake for dessert.")} className={classeSaisie} />
+          <textarea id="envies" name="envies" rows={4} maxLength={2000} required aria-required="true" defaultValue={v.envies} placeholder={t("Ex. : les 40 ans de Julie, apéro qui s'éternise, DJ à partir de 22 h et gâteau surprise au dessert.", "E.g. Julie's 40th, drinks that go on forever, a DJ from 10 pm and a surprise cake for dessert.")} className={classeSaisie} {...invalide("envies")} />
         </Champ>
       </fieldset>
 
