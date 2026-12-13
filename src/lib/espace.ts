@@ -15,8 +15,10 @@ export type DemandeRecue = {
   occasion: string;
   invites: number;
   date_evenement: string | null;
-  /** directe : depuis la fiche du lieu (ou un article qui y mène) ; tchintchin : demande générale transmise. */
-  provenance: "directe" | "tchintchin";
+  /** directe : le client a choisi ce lieu seul ; groupee : envoyée à plusieurs lieux qui correspondaient ; tchintchin : ancien routage. */
+  provenance: "directe" | "groupee" | "tchintchin";
+  /** Nombre de lieux qui ont reçu la même demande. */
+  nbLieux: number;
 };
 
 export type MoisStats = { mois: string; vues: number; clics: number; apparitions: number; demandes: number };
@@ -44,7 +46,7 @@ export async function jetonsDesLieux(): Promise<Record<string, string>> {
   return Object.fromEntries(existants.map((e) => [e.lieu, e.jeton]));
 }
 
-type LigneDemande = Omit<DemandeRecue, "provenance"> & { lieu?: string | null };
+type LigneDemande = Omit<DemandeRecue, "provenance" | "nbLieux"> & { lieu?: string | null };
 const CHAMPS = "id,created_at,occasion,invites,date_evenement";
 
 /** Demandes reçues par un lieu : celles faites depuis sa fiche + les demandes générales qui lui ont été transmises. */
@@ -59,8 +61,19 @@ export async function demandesDuLieu(lieu: string): Promise<DemandeRecue[]> {
     // « le-patio » ne doit pas compter les demandes de « le-patio-private » : on compare les slugs exacts.
     ...(directes ?? [])
       .filter((d) => (d.lieu ?? "").split(",").includes(lieu))
-      .map((d) => ({ id: d.id, created_at: d.created_at, occasion: d.occasion, invites: d.invites, date_evenement: d.date_evenement, provenance: "directe" as const })),
-    ...(transmises ?? []).flatMap((t) => (t.demandes ? [{ ...t.demandes, provenance: "tchintchin" as const }] : [])),
+      .map((d) => {
+        const nbLieux = (d.lieu ?? "").split(",").filter(Boolean).length;
+        return {
+          id: d.id,
+          created_at: d.created_at,
+          occasion: d.occasion,
+          invites: d.invites,
+          date_evenement: d.date_evenement,
+          provenance: nbLieux > 1 ? ("groupee" as const) : ("directe" as const),
+          nbLieux,
+        };
+      }),
+    ...(transmises ?? []).flatMap((t) => (t.demandes ? [{ ...t.demandes, provenance: "tchintchin" as const, nbLieux: 0 }] : [])),
   ];
   return toutes.sort((a, b) => b.created_at.localeCompare(a.created_at));
 }

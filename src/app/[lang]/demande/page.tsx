@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { lieuxPourFormulaire } from "@/lib/lieux-formulaire";
 import { FormulaireDemande, type ValeursDemande } from "@/components/FormulaireDemande";
-import { getVenue, VENUES } from "@/lib/venues";
+import { getVenue } from "@/lib/venues";
 import { getLangue } from "@/lib/langue";
 import { alternates, tr, type Langue } from "@/lib/i18n";
 import { openGraph } from "@/lib/seo";
@@ -22,7 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const LIEUX = VENUES.map((v) => ({ slug: v.slug, nom: v.nom }));
 
 function premier(valeur: string | string[] | undefined) {
   return Array.isArray(valeur) ? valeur[0] : valeur;
@@ -49,7 +49,7 @@ async function FormulaireAvecParametres({
           {tr(langue, "Demande pour", "Request for")} <strong className="text-brun">{lieu.nom}</strong>.
         </p>
       ) : null}
-      <FormulaireDemande initial={initial} lieux={LIEUX} langue={langue} />
+      <FormulaireDemande initial={initial} lieux={lieuxPourFormulaire(langue)} langue={langue} />
     </>
   );
 }

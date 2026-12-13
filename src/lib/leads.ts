@@ -94,11 +94,22 @@ async function stocker(table: Table, enregistrement: Record<string, unknown>): P
  * (FormSubmit a été essayé le 11 déc. 2026 : bloqué par son anti-robot depuis Vercel.)
  * Un échec d'envoi n'empêche jamais l'enregistrement de la demande.
  */
-async function notifier(table: Table, e: Record<string, unknown>) {
+async function notifier(table: Table, brut: Record<string, unknown>) {
+  // Lieux en clair (noms), et rappel que rien n'est envoyé aux restaurants : c'est l'équipe qui transmet.
+  const slugs = typeof brut.lieu === "string" ? brut.lieu.split(",").filter(Boolean) : [];
+  const e: Record<string, unknown> =
+    table === "demandes" && slugs.length > 0
+      ? {
+          ...brut,
+          lieu: undefined,
+          "Lieux choisis (rien ne leur a été envoyé)": slugs.map((s) => getVenue(s)?.nom ?? s).join(", "),
+        }
+      : brut;
+  const lieuSujet = slugs.length > 1 ? `${slugs.length} lieux` : slugs[0] ? (getVenue(slugs[0])?.nom ?? slugs[0]) : "";
   const nom = [e.prenom, e.nom].filter(Boolean).join(" ") || String(e.contact ?? "");
   const sujet =
     table === "demandes"
-      ? `Nouvelle demande : ${e.occasion ?? "événement"}${e.lieu ? ` · ${e.lieu}` : ""} (${nom || "sans nom"})`
+      ? `Nouvelle demande : ${e.occasion ?? "événement"}${lieuSujet ? ` · ${lieuSujet}` : ""} (${nom || "sans nom"})`
       : `Nouveau restaurant candidat : ${e.etablissement ?? (nom || "sans nom")}`;
   const lignes = Object.entries(e)
     .filter(([, v]) => v !== null && v !== undefined && v !== "" && !(Array.isArray(v) && v.length === 0))

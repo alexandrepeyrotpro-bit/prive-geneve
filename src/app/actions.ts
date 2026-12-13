@@ -3,7 +3,6 @@
 import { enregistrer } from "@/lib/leads";
 import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
 import { getVenue } from "@/lib/venues";
-import { lieuxPourDemande } from "@/lib/routage";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import { estLangue, type Langue } from "@/lib/i18n";
 
@@ -112,9 +111,9 @@ function choixDe(fd: FormData, cle: string, liste: { value: string }[]): string[
 }
 
 /** Lieux cochés (slugs valides, sans doublon), dans l'ordre du formulaire. */
-function lieuxDe(fd: FormData): string[] {
+function lieuxDe(fd: FormData, cle = "lieu"): string[] {
   const slugs = fd
-    .getAll("lieu")
+    .getAll(cle)
     .flatMap((x) => String(x).split(","))
     .map((x) => x.trim())
     .filter((x) => x && getVenue(x));
@@ -136,7 +135,8 @@ export async function envoyerDemande(
     date_flexible: fd.get("date_flexible") === "on",
     invites: Number.parseInt(texte(fd, "invites", 5), 10),
     budget: texte(fd, "budget", 20),
-    lieu: lieuxDe(fd).join(",") || null,
+    // Lieu fixé (venu d'une fiche) ou, sinon, les restaurants qui correspondent, affichés sous les critères.
+    lieu: (lieuxDe(fd).length > 0 ? lieuxDe(fd) : lieuxDe(fd, "lieux_proposes")).join(",") || null,
     cuisines: choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",") || null,
     types_etablissement: choixDe(fd, "types_etablissement", TYPES_ETABLISSEMENT).join(",") || null,
     animations: choixDe(fd, "animations", ANIMATIONS).join(",") || null,
@@ -180,8 +180,7 @@ export async function envoyerDemande(
   }
 
   try {
-    // Sans lieu précis (accueil, page devis) : transmise automatiquement aux lieux qui correspondent.
-    await enregistrer("demandes", donnees, { transmettreA: donnees.lieu ? [] : lieuxPourDemande(donnees) });
+    await enregistrer("demandes", donnees);
   } catch (e) {
     console.error("[demande]", e);
     return {
