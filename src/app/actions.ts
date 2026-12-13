@@ -54,6 +54,7 @@ const MESSAGES = {
     date48h: "Prévoyez au moins 48 h : les lieux ont besoin d'un peu de temps pour mettre les petits plats dans les grands.",
     invites: "Indiquez un nombre d'invités (2 minimum).",
     budget: "Choisissez un budget.",
+    envies: "Décrivez votre événement en quelques mots (10 caractères minimum).",
     prenom: "Indiquez votre prénom.",
     nom: "Indiquez votre nom.",
     email: "Indiquez un e-mail valide.",
@@ -71,6 +72,7 @@ const MESSAGES = {
     date48h: "Give the venues at least 48 hours: they need a little time to roll out the red carpet.",
     invites: "Enter a number of guests (2 minimum).",
     budget: "Pick a budget.",
+    envies: "Tell us about your event in a few words (10 characters minimum).",
     prenom: "Enter your first name.",
     nom: "Enter your last name.",
     email: "Enter a valid email address.",
@@ -161,6 +163,8 @@ export async function envoyerDemande(
     erreurs.invites = m.invites;
   }
   if (!BUDGETS.some((b) => b.value === donnees.budget)) erreurs.budget = m.budget;
+  // Description obligatoire depuis le 13 déc. 2026 (demande d'Alexandre).
+  if (!donnees.envies || donnees.envies.length < 10) erreurs.envies = m.envies;
   if (!donnees.prenom) erreurs.prenom = m.prenom;
   if (!donnees.nom) erreurs.nom = m.nom;
   if (!EMAIL.test(donnees.email)) erreurs.email = m.email;
