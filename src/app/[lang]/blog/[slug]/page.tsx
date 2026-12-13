@@ -9,7 +9,7 @@ import { alternates, lien, tr } from "@/lib/i18n";
 import { getVenue } from "@/lib/venues";
 import { EtiquetteNouveau } from "@/components/Nouveau";
 import { BarreLecture, BoutonCopier, BoutonImprimer } from "@/components/Finitions";
-import { articleBlog, evenements, filAriane, JsonLd, openGraph } from "@/lib/seo";
+import { articleBlog, evenements, faq, filAriane, JsonLd, openGraph } from "@/lib/seo";
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
@@ -61,6 +61,7 @@ export default async function PageArticle({
             ["Blog", "/blog"],
             [article.titre, `/blog/${article.slug}`],
           ]),
+          ...(article.faq?.length ? [faq(article.faq)] : []),
           ...EVENEMENTS.filter((e) => e.article === article.slug).flatMap((e) =>
             evenements(langue, localiserEvenement(e, langue), venue?.nom ?? article.nomLieu ?? MARQUE),
           ),
@@ -122,6 +123,34 @@ export default async function PageArticle({
                 className="h-auto w-full rounded-2xl"
               />
             ))}
+          </div>
+        )}
+
+        {article.faq && article.faq.length > 0 && (
+          <section className="flex flex-col gap-5">
+            <h2 className="text-[22px] text-brun sm:text-[28px]">{t("Questions fréquentes", "FAQ")}</h2>
+            <dl className="flex flex-col gap-5">
+              {article.faq.map((f) => (
+                <div key={f.q} className="flex flex-col gap-1">
+                  <dt className="text-[17px] font-semibold text-brun">{f.q}</dt>
+                  <dd className="text-[16px] text-texte-doux">{f.r}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {!venue && article.nomLieu === MARQUE && (
+          <div className="flex flex-col gap-4 rounded-2xl bg-creme p-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[16px] text-brun">
+              {t("Envie de privatiser un lieu pour votre événement ?", "Fancy booking a venue for your event?")}
+            </p>
+            <Link
+              href={lien(langue, article.occasion ? `/occasions/${article.occasion}#formulaire` : `/demande?source=blog-${article.slug}`)}
+              className="w-fit rounded-[24px] bg-brun px-5 py-3 text-[14px] font-semibold text-creme bouton-pop"
+            >
+              {t("Décrire ma fête", "Describe my party")}
+            </Link>
           </div>
         )}
 

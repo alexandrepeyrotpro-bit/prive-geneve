@@ -1,0 +1,274 @@
+import Link from "next/link";
+import type { Article } from "./blog";
+import type { ArticleEn } from "./blog-en";
+
+/**
+ * Guides du blog (SEO, 13 déc. 2026, validés par Alexandre) : un guide par occasion,
+ * construit autour des questions que les gens posent à Google, avec une FAQ (JSON-LD FAQPage).
+ * Seuls les lieux dont les infos sont validées sont cités. Pas de prix, pas de délai promis.
+ * Fichier généré puis relu ; on peut l'éditer à la main.
+ */
+
+const lien = "font-semibold text-brun underline decoration-or decoration-2 underline-offset-4 hover:text-or";
+
+export const GUIDES: Article[] = [
+  {
+    slug: "ou-feter-son-anniversaire-a-geneve",
+    titre: "O\u00f9 f\u00eater son anniversaire \u00e0 Gen\u00e8ve ? 4 lieux \u00e0 privatiser",
+    date: "2026-12-13",
+    resume: "30 ans, 40 ans, 60 ans de papa : o\u00f9 f\u00eater un anniversaire \u00e0 Gen\u00e8ve, pour 15 ou 200 invit\u00e9s ? Nos r\u00e9ponses, avec quatre lieux qui se privatisent.",
+    lieu: "",
+    nomLieu: "Tchintchin",
+    occasion: "anniversaire",
+    couverture: { src: "/lieux/les-trois-verres/dessert.jpg", alt: "Moelleux au chocolat, cr\u00e8me et cerises aux Trois Verres" },
+    visuels: [
+      { src: "/lieux/fresha/salle.jpg", alt: "La grande salle lumineuse de Fresha, tables dress\u00e9es et baies vitr\u00e9es" },
+      { src: "/lieux/le-bolero/bruschetta.jpg", alt: "Planche de bruschettas tomate, burrata et pesto au Bol\u00e9ro" },
+      { src: "/lieux/creperie-du-molard/galettes.jpg", alt: "Galettes de sarrasin et bol\u00e9es de cidre \u00e0 la Cr\u00eaperie du Molard" },
+    ],
+    faq: [
+      { q: "Peut-on apporter son propre g\u00e2teau d'anniversaire ?", r: "Cela d\u00e9pend du lieu. Aux Trois Verres, le g\u00e2teau peut faire partie du menu de groupe. Ailleurs, pr\u00e9cisez-le dans votre demande, la r\u00e9ponse viendra avec l'offre." },
+      { q: "Faut-il privatiser tout le restaurant ?", r: "Non. La plupart des lieux proposent un espace ou une grande tabl\u00e9e pour un groupe, et se privatisent en entier seulement pour les grandes f\u00eates." },
+      { q: "La demande sur Tchintchin est-elle payante ?", r: "Non, elle est gratuite et sans engagement. Vous recevez des offres des lieux et vous choisissez." },
+    ],
+    contenu: (
+      <>
+        <p>Vous avez un âge rond qui approche et une seule certitude : pas question de faire ça dans votre salon. Voici les questions qu&apos;on nous pose le plus, et quatre lieux de notre sélection dont les infos ont été validées avec chaque établissement.</p>
+        <h2>Où fêter ses 30 ou 40 ans à Genève ?</h2>
+        <p>Pour un dîner qui se termine tard, <Link href="/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link> cochent toutes les cases : un bistrot italien chic à Plainpalais, des lustres en verre de Murano, une cave de plus de 240 vins et un repas de groupe dès 16 personnes qui peut inclure le gâteau d&apos;anniversaire. Le vendredi et le samedi, on peut rester jusqu&apos;à 2 h.</p>
+        <p>Vous voulez danser ? <Link href="/lieux/fresha" className={lien}>Fresha</Link>, à Plan-les-Ouates, propose un cocktail avec piste de danse dans sa grande salle, et une équipe events qui s&apos;occupe de la déco et des animations.</p>
+        <h2>Où fêter un anniversaire avec beaucoup d&apos;invités ?</h2>
+        <p>Quand la liste dépasse la centaine, il faut de la place. <Link href="/lieux/fresha" className={lien}>Fresha</Link> réunit six espaces, dont deux terrasses, à privatiser ensemble ou séparément. <Link href="/lieux/le-bolero" className={lien}>Le Boléro</Link>, à Versoix, se privatise en partie ou en entier, avec une terrasse plantée d&apos;agrumes, des cocktails dînatoires et des buffets.</p>
+        <h2>Et pour un anniversaire plus simple, ou en famille ?</h2>
+        <p>En plein centre, la <Link href="/lieux/creperie-du-molard" className={lien}>Crêperie du Molard</Link> propose un menu groupe dès 20 personnes : une galette de sarrasin sans gluten, une crêpe bretonne et une boisson. Options végétariennes, véganes et halal : tout le monde mange, même la cousine qui ne mange rien.</p>
+        <h2>Combien de temps à l&apos;avance réserver ?</h2>
+        <p>Le plus tôt possible pour un vendredi ou un samedi soir : quelques semaines d&apos;avance vous laissent le choix. Indiquez dans votre demande le nombre d&apos;invités, un budget par personne et ce dont vous avez besoin (DJ, gâteau, micro pour les discours).</p>
+        <p>Prêt à lancer les invitations ? Décrivez la fête sur notre page <Link href="/occasions/anniversaire" className={lien}>anniversaire</Link>, les lieux disponibles vous répondent avec une offre.</p>
+      </>
+    ),
+  },
+  {
+    slug: "ou-faire-un-evjf-ou-un-evg-a-geneve",
+    titre: "O\u00f9 faire un EVJF ou un EVG \u00e0 Gen\u00e8ve ? Nos 3 adresses",
+    date: "2026-12-13",
+    resume: "Ap\u00e9ro, d\u00eener, soir\u00e9e qui d\u00e9borde : o\u00f9 organiser un enterrement de vie de jeune fille ou de gar\u00e7on \u00e0 Gen\u00e8ve, et comment s'y prendre ? Nos r\u00e9ponses.",
+    lieu: "",
+    nomLieu: "Tchintchin",
+    occasion: "evjf-evg",
+    couverture: { src: "/lieux/le-bolero/salle-2.jpg", alt: "Tables hautes devant les baies vitr\u00e9es du Bol\u00e9ro" },
+    visuels: [
+      { src: "/lieux/le-bolero/calamars.jpg", alt: "Calamars frits, panisses et verre de blanc au Bol\u00e9ro" },
+      { src: "/lieux/fresha/banquettes.jpg", alt: "Coin banquettes, mur de pierre et mur v\u00e9g\u00e9tal chez Fresha" },
+      { src: "/lieux/creperie-du-molard/salle.jpg", alt: "La salle de la Cr\u00eaperie du Molard, banquette en cuir et grandes vitrines" },
+    ],
+    faq: [
+      { q: "Peut-on venir d\u00e9guis\u00e9s ?", r: "On n'a jamais vu un lieu refuser un voile ou une couronne. Pour les costumes plus ambitieux, pr\u00e9cisez-le dans la demande." },
+      { q: "Peut-on pr\u00e9voir un karaok\u00e9 ou un DJ ?", r: "Oui, cochez les animations souhait\u00e9es dans le formulaire (DJ, karaok\u00e9, photobooth, photographe). Chaque lieu vous dit ce qui est possible chez lui." },
+      { q: "Combien co\u00fbte la demande ?", r: "Rien : la demande est gratuite et sans engagement." },
+    ],
+    contenu: (
+      <>
+        <p>La future mariée ou le futur marié mérite mieux qu&apos;une table coincée entre deux anniversaires. Voici les questions qu&apos;on se pose en organisant un EVJF ou un EVG, et trois lieux de notre sélection, aux infos validées, qui jouent le jeu.</p>
+        <h2>Où enchaîner apéro, dîner et soirée au même endroit ?</h2>
+        <p>À Versoix, <Link href="/lieux/le-bolero" className={lien}>Le Boléro</Link> a tout pour une soirée qui dure : cocktails, tapas, menus de fête ou buffets, et le soir jusqu&apos;à 2 h. Pour marquer le coup, il propose aussi des ateliers comme le bar à huîtres ou la découpe de jambon ibérique.</p>
+        <p>À Plan-les-Ouates, <Link href="/lieux/fresha" className={lien}>Fresha</Link> enchaîne le bar et le coin lounge pour l&apos;apéro, puis la grande salle pour un dîner ou un cocktail avec piste de danse. Ses espaces se privatisent dès 20 personnes.</p>
+        <h2>Une adresse décontractée en plein centre ?</h2>
+        <p>La <Link href="/lieux/creperie-du-molard" className={lien}>Crêperie du Molard</Link>, dans les Rues Basses, sert galettes de sarrasin, crêpes et cidre breton, avec un menu groupe dès 20 personnes. Parfait pour un déjeuner avant l&apos;après-midi d&apos;activités, ou pour un EVJF qui change.</p>
+        <h2>Comment venir quand le groupe arrive de partout ?</h2>
+        <p>Le Boléro est accessible en train (CFF et Léman Express) et dispose d&apos;un grand parking souterrain. Pratique quand la moitié du groupe vient de Lausanne et que personne ne veut être le conducteur désigné.</p>
+        <h2>Combien de temps à l&apos;avance réserver ?</h2>
+        <p>Quelques semaines avant si possible, surtout pour un samedi soir. Indiquez un budget par personne : les offres seront faciles à partager avec le groupe avant de valider la cagnotte.</p>
+        <p>Le programme est prêt ? Décrivez-le sur notre page <Link href="/occasions/evjf-evg" className={lien}>EVJF / EVG</Link>, les lieux disponibles vous répondent avec une offre.</p>
+      </>
+    ),
+  },
+  {
+    slug: "ou-organiser-un-repas-de-bapteme-a-geneve",
+    titre: "O\u00f9 organiser un repas de bapt\u00eame \u00e0 Gen\u00e8ve ?",
+    date: "2026-12-13",
+    resume: "D\u00e9jeuner du dimanche, enfants \u00e0 table, grands-parents \u00e0 m\u00e9nager : o\u00f9 organiser le repas de bapt\u00eame \u00e0 Gen\u00e8ve ? Nos r\u00e9ponses et quatre lieux \u00e0 privatiser.",
+    lieu: "",
+    nomLieu: "Tchintchin",
+    occasion: "",
+    couverture: { src: "/lieux/fresha/salle-2.jpg", alt: "La salle de Fresha, banquettes bleues et bonsa\u00ef devant les baies vitr\u00e9es" },
+    visuels: [
+      { src: "/lieux/le-bolero/salle.jpg", alt: "La salle du Bol\u00e9ro, grandes tables hautes, suspensions et fleurs" },
+      { src: "/lieux/les-trois-verres/table.jpg", alt: "Table dress\u00e9e aux Trois Verres, plats et verres de vin" },
+      { src: "/lieux/creperie-du-molard/galettes.jpg", alt: "Galettes de sarrasin et bol\u00e9es de cidre \u00e0 la Cr\u00eaperie du Molard" },
+    ],
+    faq: [
+      { q: "Peut-on pr\u00e9voir une animation pour les enfants ?", r: "Oui, cochez \u00ab Animation enfants \u00bb dans le formulaire. Le lieu vous dira ce qu'il propose ou ce que vous pouvez faire venir." },
+      { q: "Peut-on apporter la drag\u00e9e ou le g\u00e2teau du bapt\u00eame ?", r: "Cela d\u00e9pend du lieu : pr\u00e9cisez-le dans votre demande, la r\u00e9ponse viendra avec l'offre." },
+      { q: "Faut-il privatiser tout le restaurant ?", r: "Pas forc\u00e9ment : un espace ou une grande tabl\u00e9e suffit souvent. Pour un dimanche au Bol\u00e9ro, c'est la privatisation compl\u00e8te." },
+    ],
+    contenu: (
+      <>
+        <p>Après la cérémonie, tout le monde a faim, les enfants courent partout et tante Monique cherche une chaise. Voici les questions à se poser pour le repas de baptême, et quatre lieux de notre sélection aux infos validées.</p>
+        <h2>Peut-on privatiser un restaurant le dimanche midi ?</h2>
+        <p>Oui, mais pas partout. <Link href="/lieux/le-bolero" className={lien}>Le Boléro</Link>, à Versoix, ouvre le dimanche uniquement en privatisation complète : idéal pour un baptême où la famille a le lieu pour elle. En semaine et le samedi, il reçoit à midi jusqu&apos;à 16 h 30. <Link href="/lieux/fresha" className={lien}>Fresha</Link>, à Plan-les-Ouates, est ouvert tous les jours dès 8 h, avec des horaires adaptables sur demande.</p>
+        <h2>Repas assis ou buffet ?</h2>
+        <p>Avec des enfants, le buffet a souvent la cote : chacun se sert à son rythme. Le Boléro propose des buffets (antipasti, burrata, grillades, risotto, desserts maison), Fresha un walking buffet en terrasse. Pour un déjeuner assis plus classique, <Link href="/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link> proposent un menu de groupe dès 16 personnes.</p>
+        <h2>Un lieu qui convient à tous les régimes ?</h2>
+        <p>La <Link href="/lieux/creperie-du-molard" className={lien}>Crêperie du Molard</Link> a des options végétariennes, véganes et halal, et ses galettes 100 % sarrasin sont sans gluten. Et les crêpes au caramel au beurre salé maison mettent les enfants d&apos;accord.</p>
+        <h2>Combien de temps à l&apos;avance réserver ?</h2>
+        <p>Dès que la date de la cérémonie est fixée. Indiquez le nombre d&apos;adultes et d&apos;enfants, l&apos;heure de fin de la cérémonie et un budget par personne : les lieux vous répondent avec une offre adaptée.</p>
+        <p>Envoyez votre <Link href="/demande" className={lien}>demande</Link> : elle est gratuite et sans engagement.</p>
+      </>
+    ),
+  },
+  {
+    slug: "ou-feter-ses-fiancailles-a-geneve",
+    titre: "O\u00f9 f\u00eater ses fian\u00e7ailles \u00e0 Gen\u00e8ve ? 3 lieux \u00e0 privatiser",
+    date: "2026-12-13",
+    resume: "D\u00eener intime ou grande f\u00eate pour annoncer la nouvelle : o\u00f9 f\u00eater ses fian\u00e7ailles \u00e0 Gen\u00e8ve, et comment l'organiser ? Nos r\u00e9ponses et trois lieux valid\u00e9s.",
+    lieu: "",
+    nomLieu: "Tchintchin",
+    occasion: "",
+    couverture: { src: "/lieux/les-trois-verres/bar.jpg", alt: "Le bar et les lustres des Trois Verres" },
+    visuels: [
+      { src: "/lieux/les-trois-verres/oeufs-truffe.jpg", alt: "Truffe r\u00e2p\u00e9e sur des \u0153ufs au plat aux Trois Verres" },
+      { src: "/lieux/le-bolero/salle-2.jpg", alt: "Tables hautes devant les baies vitr\u00e9es du Bol\u00e9ro" },
+      { src: "/lieux/fresha/salle-banquettes.jpg", alt: "Banquettes en velours bleu et mur v\u00e9g\u00e9tal chez Fresha" },
+    ],
+    faq: [
+      { q: "Peut-on f\u00eater ses fian\u00e7ailles dans un restaurant sans le privatiser enti\u00e8rement ?", r: "Oui. Selon le nombre d'invit\u00e9s, un espace ou une grande tabl\u00e9e suffit souvent." },
+      { q: "Peut-on choisir les vins ?", r: "Oui, les lieux proposent leurs formules boissons avec l'offre. Aux Trois Verres, la cave compte plus de 240 r\u00e9f\u00e9rences." },
+      { q: "La demande engage-t-elle \u00e0 quelque chose ?", r: "Non, elle est gratuite et sans engagement : vous comparez les offres avant de dire oui (une deuxi\u00e8me fois)." },
+    ],
+    contenu: (
+      <>
+        <p>Elle a dit oui (ou il a dit oui). Reste à l&apos;annoncer à tout le monde, de préférence autour d&apos;une belle table. Voici les questions qu&apos;on se pose, et trois lieux de notre sélection aux infos validées.</p>
+        <h2>Où organiser un dîner de fiançailles élégant ?</h2>
+        <p><Link href="/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link>, à Plainpalais, c&apos;est le décor qu&apos;il faut pour trinquer : pierres apparentes, lustres en verre de Murano et une cave de plus de 240 vins d&apos;Italie, de Suisse et de France. Déjeuner ou dîner assis dès 16 personnes, ou cocktail dînatoire.</p>
+        <h2>Et pour une grande fête avec les deux familles ?</h2>
+        <p><Link href="/lieux/le-bolero" className={lien}>Le Boléro</Link>, à Versoix, se privatise en partie ou en entier, avec quatre ambiances dont une terrasse plantée d&apos;agrumes. Les ateliers (bar à huîtres, pâtes dans la meule de parmesan) donnent à la soirée un air de fête. <Link href="/lieux/fresha" className={lien}>Fresha</Link>, à Plan-les-Ouates, a un salon privé pour un dîner assis et une grande salle pour un cocktail avec piste de danse.</p>
+        <h2>Comment faire une annonce surprise ?</h2>
+        <p>Dites-le dans votre demande : les lieux ont l&apos;habitude des discours et des surprises. Cochez le micro, la décoration ou le photographe dans le formulaire, et précisez le moment de l&apos;annonce.</p>
+        <h2>Combien de temps à l&apos;avance réserver ?</h2>
+        <p>Quelques semaines si possible, surtout pour un week-end. Donnez une fourchette d&apos;invités et un budget par personne, même approximatifs.</p>
+        <p>Envoyez votre <Link href="/demande" className={lien}>demande</Link> : elle est gratuite et sans engagement.</p>
+      </>
+    ),
+  },
+];
+
+export const GUIDES_EN: Record<string, ArticleEn> = {
+  "ou-feter-son-anniversaire-a-geneve": {
+    titre: "Where to celebrate a birthday in Geneva? 4 venues to book",
+    resume: "A 30th, a 40th or dad's 60th: where to celebrate a birthday in Geneva, for 15 or 200 guests? Our answers, with four venues you can book.",
+    alts: {
+      "/lieux/les-trois-verres/dessert.jpg": "Chocolate fondant, cream and cherries at Les Trois Verres",
+      "/lieux/fresha/salle.jpg": "Fresha's big bright dining room, tables set and bay windows",
+      "/lieux/le-bolero/bruschetta.jpg": "Board of tomato, burrata and pesto bruschetta at Le Bol\u00e9ro",
+      "/lieux/creperie-du-molard/galettes.jpg": "Buckwheat galettes and bowls of cider at Cr\u00eaperie du Molard",
+    },
+    faq: [
+      { q: "Can you bring your own birthday cake?", r: "It depends on the venue. At Les Trois Verres, the cake can be part of the group menu. Elsewhere, mention it in your request and the answer will come with the offer." },
+      { q: "Do you have to book the whole restaurant?", r: "No. Most venues offer a space or a long table for a group, and are booked in full only for big parties." },
+      { q: "Does a request on Tchintchin cost anything?", r: "No, it's free and without commitment. You get offers from venues and you choose." },
+    ],
+    contenu: (
+      <>
+        <p>A round number is coming up and you&apos;re sure of one thing: you&apos;re not doing it in your living room. Here are the questions we get asked most, and four venues from our selection whose details have been checked with each venue.</p>
+        <h2>Where to celebrate a 30th or 40th in Geneva?</h2>
+        <p>For a dinner that runs late, <Link href="/en/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link> ticks every box: a chic Italian bistro in Plainpalais, Murano glass chandeliers, a cellar of over 240 wines and a group meal from 16 guests that can include the birthday cake. On Fridays and Saturdays you can stay until 2 am.</p>
+        <p>Want to dance? <Link href="/en/lieux/fresha" className={lien}>Fresha</Link>, in Plan-les-Ouates, offers drinks with a dance floor in its big room, and an events team that handles decorations and entertainment.</p>
+        <h2>Where to celebrate a birthday with lots of guests?</h2>
+        <p>When the list tops a hundred, you need space. <Link href="/en/lieux/fresha" className={lien}>Fresha</Link> has six spaces, including two terraces, to book together or separately. <Link href="/en/lieux/le-bolero" className={lien}>Le Boléro</Link>, in Versoix, can be booked in part or in full, with a terrace planted with citrus trees, standing dinners and buffets.</p>
+        <h2>And for a simpler or family birthday?</h2>
+        <p>Right in the centre, <Link href="/en/lieux/creperie-du-molard" className={lien}>Crêperie du Molard</Link> offers a group menu from 20 guests: a gluten-free buckwheat galette, a Breton crêpe and a drink. Vegetarian, vegan and halal options: everyone eats, even the cousin who eats nothing.</p>
+        <h2>How far ahead should you book?</h2>
+        <p>As early as you can for a Friday or Saturday night: a few weeks&apos; notice gives you choice. In your request, give the number of guests, a budget per person and what you need (DJ, cake, mic for speeches).</p>
+        <p>Ready to send the invitations? Tell us about the party on our <Link href="/en/occasions/anniversaire" className={lien}>birthday</Link> page and available venues reply with an offer.</p>
+      </>
+    ),
+  },
+  "ou-faire-un-evjf-ou-un-evg-a-geneve": {
+    titre: "Where to have a hen or stag party in Geneva? Our 3 picks",
+    resume: "Drinks, dinner, a night that gets out of hand: where to throw a hen or stag party in Geneva, and how to go about it? Our answers.",
+    alts: {
+      "/lieux/le-bolero/salle-2.jpg": "High tables in front of the bay windows at Le Bol\u00e9ro",
+      "/lieux/le-bolero/calamars.jpg": "Fried squid, panisse and a glass of white at Le Bol\u00e9ro",
+      "/lieux/fresha/banquettes.jpg": "Banquette corner, stone wall and green wall at Fresha",
+      "/lieux/creperie-du-molard/salle.jpg": "The dining room at Cr\u00eaperie du Molard, leather banquette and large windows",
+    },
+    faq: [
+      { q: "Can we come in fancy dress?", r: "We've never seen a venue turn away a veil or a crown. For more ambitious costumes, mention it in the request." },
+      { q: "Can we have karaoke or a DJ?", r: "Yes, tick the entertainment you want in the form (DJ, karaoke, photo booth, photographer). Each venue tells you what it can do." },
+      { q: "How much does the request cost?", r: "Nothing: the request is free and without commitment." },
+    ],
+    contenu: (
+      <>
+        <p>The bride or groom-to-be deserves better than a table squeezed between two birthday parties. Here are the questions people ask when planning a hen or stag party, and three venues from our selection, with checked details, that are up for it.</p>
+        <h2>Where to go from drinks to dinner to party in one place?</h2>
+        <p>In Versoix, <Link href="/en/lieux/le-bolero" className={lien}>Le Boléro</Link> has everything for a long night: cocktails, tapas, festive menus or buffets, and evenings until 2 am. To make it memorable, it also offers showpieces such as an oyster bar or Iberian ham carving.</p>
+        <p>In Plan-les-Ouates, <Link href="/en/lieux/fresha" className={lien}>Fresha</Link> goes from the bar and lounge corner for drinks to the big room for dinner or drinks with a dance floor. Its spaces can be booked from 20 guests.</p>
+        <h2>A laid-back spot in the city centre?</h2>
+        <p><Link href="/en/lieux/creperie-du-molard" className={lien}>Crêperie du Molard</Link>, in the old town shopping streets, serves buckwheat galettes, crêpes and Breton cider, with a group menu from 20 guests. Perfect for lunch before an afternoon of activities, or for something different.</p>
+        <h2>How do you get there when the group comes from all over?</h2>
+        <p>Le Boléro can be reached by train (CFF and Léman Express) and has a big underground car park. Handy when half the group is coming from Lausanne and nobody wants to be the designated driver.</p>
+        <h2>How far ahead should you book?</h2>
+        <p>A few weeks ahead if possible, especially for a Saturday night. Give a budget per person: the offers will be easy to share with the group before you confirm the kitty.</p>
+        <p>Plan ready? Describe it on our <Link href="/en/occasions/evjf-evg" className={lien}>hen / stag party</Link> page and available venues reply with an offer.</p>
+      </>
+    ),
+  },
+  "ou-organiser-un-repas-de-bapteme-a-geneve": {
+    titre: "Where to hold a christening lunch in Geneva?",
+    resume: "Sunday lunch, children at the table, grandparents to look after: where to hold a christening lunch in Geneva? Our answers and four venues to book.",
+    alts: {
+      "/lieux/fresha/salle-2.jpg": "Fresha's dining room, blue banquettes and a bonsai in front of the bay windows",
+      "/lieux/le-bolero/salle.jpg": "Le Bol\u00e9ro's dining room, high tables, pendant lights and flowers",
+      "/lieux/les-trois-verres/table.jpg": "Table set at Les Trois Verres, dishes and glasses of wine",
+      "/lieux/creperie-du-molard/galettes.jpg": "Buckwheat galettes and bowls of cider at Cr\u00eaperie du Molard",
+    },
+    faq: [
+      { q: "Can we plan entertainment for the children?", r: "Yes, tick \"Kids' entertainment\" in the form. The venue will tell you what it offers or what you can bring in." },
+      { q: "Can we bring the sugared almonds or the christening cake?", r: "It depends on the venue: mention it in your request and the answer will come with the offer." },
+      { q: "Do we have to book the whole restaurant?", r: "Not necessarily: a space or a long table is often enough. For a Sunday at Le Bol\u00e9ro, it's full private hire." },
+    ],
+    contenu: (
+      <>
+        <p>After the ceremony, everyone is hungry, the kids are running around and Aunt Monique is looking for a chair. Here are the questions to ask for the christening lunch, and four venues from our selection with checked details.</p>
+        <h2>Can you book a restaurant for Sunday lunch?</h2>
+        <p>Yes, but not everywhere. <Link href="/en/lieux/le-bolero" className={lien}>Le Boléro</Link>, in Versoix, opens on Sundays only for full private hire: ideal for a christening where the family has the place to itself. On weekdays and Saturdays it hosts lunches until 4.30 pm. <Link href="/en/lieux/fresha" className={lien}>Fresha</Link>, in Plan-les-Ouates, is open every day from 8 am, with timings adjustable on request.</p>
+        <h2>Seated meal or buffet?</h2>
+        <p>With children, a buffet often wins: everyone helps themselves at their own pace. Le Boléro offers buffets (antipasti, burrata, grilled meats, risotto, homemade desserts), Fresha a walking buffet on the terrace. For a more classic seated lunch, <Link href="/en/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link> offers a group menu from 16 guests.</p>
+        <h2>A venue that suits every diet?</h2>
+        <p><Link href="/en/lieux/creperie-du-molard" className={lien}>Crêperie du Molard</Link> has vegetarian, vegan and halal options, and its 100% buckwheat galettes are gluten-free. And the homemade salted butter caramel crêpes win the kids over.</p>
+        <h2>How far ahead should you book?</h2>
+        <p>As soon as the ceremony date is set. Give the number of adults and children, when the ceremony ends and a budget per person: venues reply with a tailored offer.</p>
+        <p>Send your <Link href="/en/demande" className={lien}>request</Link>: it&apos;s free and without commitment.</p>
+      </>
+    ),
+  },
+  "ou-feter-ses-fiancailles-a-geneve": {
+    titre: "Where to celebrate an engagement in Geneva? 3 venues to book",
+    resume: "An intimate dinner or a big party to share the news: where to celebrate an engagement in Geneva, and how to plan it? Our answers and three checked venues.",
+    alts: {
+      "/lieux/les-trois-verres/bar.jpg": "The bar and chandeliers at Les Trois Verres",
+      "/lieux/les-trois-verres/oeufs-truffe.jpg": "Truffle grated over fried eggs at Les Trois Verres",
+      "/lieux/le-bolero/salle-2.jpg": "High tables in front of the bay windows at Le Bol\u00e9ro",
+      "/lieux/fresha/salle-banquettes.jpg": "Blue velvet banquettes and a green wall at Fresha",
+    },
+    faq: [
+      { q: "Can you celebrate an engagement in a restaurant without booking all of it?", r: "Yes. Depending on the number of guests, a space or a long table is often enough." },
+      { q: "Can we choose the wines?", r: "Yes, venues include their drinks options with the offer. At Les Trois Verres, the cellar has over 240 wines." },
+      { q: "Does the request commit us to anything?", r: "No, it's free and without commitment: you compare offers before saying yes (a second time)." },
+    ],
+    contenu: (
+      <>
+        <p>They said yes. Now you have to tell everyone, ideally around a lovely table. Here are the questions people ask, and three venues from our selection with checked details.</p>
+        <h2>Where to host an elegant engagement dinner?</h2>
+        <p><Link href="/en/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link>, in Plainpalais, is the setting for a toast: exposed stone, Murano glass chandeliers and a cellar of over 240 wines from Italy, Switzerland and France. Seated lunch or dinner from 16 guests, or standing drinks.</p>
+        <h2>And for a big party with both families?</h2>
+        <p><Link href="/en/lieux/le-bolero" className={lien}>Le Boléro</Link>, in Versoix, can be booked in part or in full, with four settings including a terrace planted with citrus trees. Its showpieces (oyster bar, pasta in a wheel of parmesan) give the night a festive feel. <Link href="/en/lieux/fresha" className={lien}>Fresha</Link>, in Plan-les-Ouates, has a private lounge for a seated dinner and a big room for drinks with a dance floor.</p>
+        <h2>How do you make a surprise announcement?</h2>
+        <p>Say so in your request: venues are used to speeches and surprises. Tick the mic, decorations or photographer in the form, and say when the announcement will happen.</p>
+        <h2>How far ahead should you book?</h2>
+        <p>A few weeks if possible, especially for a weekend. Give a rough guest count and budget per person.</p>
+        <p>Send your <Link href="/en/demande" className={lien}>request</Link>: it&apos;s free and without commitment.</p>
+      </>
+    ),
+  },
+};

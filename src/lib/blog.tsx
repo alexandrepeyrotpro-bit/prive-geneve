@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ARTICLES_EN, EVENEMENTS_EN } from "./blog-en";
+import { GUIDES, GUIDES_EN } from "./blog-guides";
 import { locale, type Langue } from "./i18n";
 
 /**
@@ -28,6 +29,10 @@ export type Article = {
   /** Visuels de la publication (affiches, stories), montrés en grille dans leur format. */
   visuels?: Image[];
   contenu: ReactNode;
+  /** Questions fréquentes affichées en fin d'article (et en JSON-LD FAQPage). */
+  faq?: { q: string; r: string }[];
+  /** Page d'occasion (slug de PAGES_OCCASIONS) vers laquelle renvoie l'encadré final, pour les guides sans lieu unique. */
+  occasion?: string;
 };
 
 export type Evenement = {
@@ -44,6 +49,7 @@ export type Evenement = {
 const lien = "font-semibold text-brun underline decoration-or decoration-2 underline-offset-4 hover:text-or";
 
 export const ARTICLES: Article[] = [
+  ...GUIDES,
   {
     slug: "repas-fin-annee-geneve-4-lieux",
     titre: "Repas de fin d'année : 4 lieux à privatiser à Genève",
@@ -52,6 +58,7 @@ export const ARTICLES: Article[] = [
       "Grande salle, cave à vins, terrasse d'agrumes ou galettes bretonnes : 4 lieux à Genève et autour pour le repas d'équipe ou la fête de fin d'année.",
     lieu: "",
     nomLieu: "Tchintchin",
+    occasion: "repas-entreprise",
     couverture: { src: "/lieux/les-trois-verres/salle.jpg", alt: "La salle des Trois Verres, lustre, murs en pierre et grande fresque" },
     visuels: [
       { src: "/lieux/fresha/tables.jpg", alt: "Longues tables dressées dans la salle de Fresha" },
@@ -396,13 +403,14 @@ const traduireImage = (img: Image, alts: Record<string, string>): Image => ({ ..
 
 /** Article dans la langue de la page (textes anglais dans blog-en.tsx). */
 export function localiserArticle(a: Article, langue: Langue): Article {
-  const en = langue === "en" ? ARTICLES_EN[a.slug] : undefined;
+  const en = langue === "en" ? (ARTICLES_EN[a.slug] ?? GUIDES_EN[a.slug]) : undefined;
   if (!en) return a;
   return {
     ...a,
     titre: en.titre,
     resume: en.resume,
     contenu: en.contenu,
+    faq: en.faq ?? a.faq,
     couverture: traduireImage(a.couverture, en.alts),
     visuels: a.visuels?.map((v) => traduireImage(v, en.alts)),
   };
