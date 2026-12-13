@@ -3,6 +3,7 @@
 import { enregistrer } from "@/lib/leads";
 import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
 import { getVenue } from "@/lib/venues";
+import { lieuxPourDemande } from "@/lib/routage";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import { estLangue, type Langue } from "@/lib/i18n";
 
@@ -175,7 +176,8 @@ export async function envoyerDemande(
   }
 
   try {
-    await enregistrer("demandes", donnees);
+    // Sans lieu précis (accueil, page devis) : transmise automatiquement aux lieux qui correspondent.
+    await enregistrer("demandes", donnees, { transmettreA: donnees.lieu ? [] : lieuxPourDemande(donnees) });
   } catch (e) {
     console.error("[demande]", e);
     return {

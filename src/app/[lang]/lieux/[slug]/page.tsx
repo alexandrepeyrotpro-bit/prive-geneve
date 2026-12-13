@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Galerie } from "@/components/Galerie";
 import { VenueCard } from "@/components/VenueCard";
 import { BoutonCopier, BoutonImprimer } from "@/components/Finitions";
+import { CompteurVue, LienDevis } from "@/components/Compteur";
 import { occasionLabel } from "@/lib/occasions";
 import { AFFICHER_CAPACITES, estALaUne, getVenue, libelleCuisine, localiser, VENUES } from "@/lib/venues";
 import { MARQUE } from "@/lib/marque";
@@ -69,6 +70,7 @@ export default async function FicheLieu({
 
   return (
     <article className="bg-creme">
+      <CompteurVue lieu={venue.slug} />
       <JsonLd
         data={[
           lieu(langue, venue, libelleCuisine(venue.cuisine, langue)),
@@ -188,12 +190,13 @@ export default async function FicheLieu({
                 {t(`Jusqu'à ${venue.capaciteMax} invités`, `Up to ${venue.capaciteMax} guests`)}
               </p>
             ) : null}
-            <Link
+            <LienDevis
+              lieu={venue.slug}
               href={lienDemande}
               className="mt-6 block rounded-[32px] bg-creme px-8 py-4 text-center text-[16px] font-semibold text-brun hover:bg-sable bouton-pop-sombre"
             >
               {t("Demander une offre", "Request an offer")}
-            </Link>
+            </LienDevis>
             <p className="mt-4 text-[13px] text-creme-texte">
               {t(
                 "Réponse directe du lieu. Gratuit, sans engagement et sans mal de crâne.",
@@ -232,12 +235,13 @@ export default async function FicheLieu({
               {t("Gratuit et sans engagement", "Free, no strings attached")}
             </span>
           </div>
-          <Link
+          <LienDevis
+            lieu={venue.slug}
             href={lienDemande}
             className="shrink-0 whitespace-nowrap rounded-[32px] bg-creme px-5 py-3 text-[15px] font-semibold text-brun hover:bg-sable bouton-pop"
           >
             {t("Demander une offre", "Request an offer")}
-          </Link>
+          </LienDevis>
         </div>
       </div>
     </article>

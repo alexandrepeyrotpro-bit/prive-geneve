@@ -51,3 +51,58 @@ select date_trunc('month', created_at) as mois,
 from public.demandes
 group by 1, 2
 order by 1 desc, 3 desc;
+
+-- ─── Espace restaurants (13 déc. 2026) ───────────────────────────────────────
+-- Vues des fiches et clics sur « Demander une offre », comptés par le site (/api/stat).
+create table if not exists public.statistiques (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  lieu text not null,      -- slug du lieu
+  type text not null check (type in ('vue', 'clic_devis'))
+);
+create index if not exists statistiques_lieu_date on public.statistiques (lieu, created_at);
+
+-- Lien privé de chaque restaurant vers son espace (/espace/<jeton>). lieu = 'admin' : vue d'ensemble de Tchintchin.
+create table if not exists public.acces_espace (
+  jeton text primary key default replace(gen_random_uuid()::text, '-', ''),
+  lieu text not null unique,
+  created_at timestamptz not null default now()
+);
+
+-- Demandes (de l'accueil ou de la page devis) transmises par Tchintchin à un restaurant.
+create table if not exists public.transmissions (
+  demande_id bigint not null references public.demandes (id) on delete cascade,
+  lieu text not null,
+  created_at timestamptz not null default now(),
+  primary key (demande_id, lieu)
+);
+
+alter table public.statistiques enable row level security;
+alter table public.acces_espace enable row level security;
+alter table public.transmissions enable row level security;
+grant select, insert, update, delete on public.statistiques, public.acces_espace, public.transmissions to service_role;
+
+-- Vues et clics par mois (heure de Genève) pour un lieu.
+create or replace function public.stats_par_mois(p_lieu text)
+returns table (mois date, vues bigint, clics bigint)
+language sql stable set search_path = public as $$
+  select date_trunc('month', created_at at time zone 'Europe/Zurich')::date as mois,
+         count(*) filter (where type = 'vue') as vues,
+         count(*) filter (where type = 'clic_devis') as clics
+  from statistiques where lieu = p_lieu
+  group by 1 order by 1 desc;
+$$;
+
+-- Vues et clics de tous les lieux depuis une date (vue d'ensemble admin).
+create or replace function public.stats_par_lieu(p_depuis timestamptz)
+returns table (lieu text, vues bigint, clics bigint)
+language sql stable set search_path = public as $$
+  select lieu,
+         count(*) filter (where type = 'vue') as vues,
+         count(*) filter (where type = 'clic_devis') as clics
+  from statistiques where created_at >= p_depuis
+  group by 1;
+$$;
+
+revoke execute on function public.stats_par_mois(text), public.stats_par_lieu(timestamptz) from public, anon, authenticated;
+grant execute on function public.stats_par_mois(text), public.stats_par_lieu(timestamptz) to service_role;

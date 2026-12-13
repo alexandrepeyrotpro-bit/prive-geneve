@@ -2,6 +2,7 @@ import "server-only";
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { EMAIL_CONTACT } from "@/lib/marque";
+import { supabase } from "@/lib/supabase";
 
 /**
  * Enregistrement des demandes (leads) et des candidatures restaurants.
@@ -14,13 +15,35 @@ import { EMAIL_CONTACT } from "@/lib/marque";
  */
 export type Table = "demandes" | "partenaires";
 
-export async function enregistrer(table: Table, ligne: Record<string, unknown>) {
+export async function enregistrer(
+  table: Table,
+  ligne: Record<string, unknown>,
+  options: { transmettreA?: string[] } = {},
+) {
   const enregistrement = { ...ligne, created_at: new Date().toISOString() };
-  await stocker(table, enregistrement);
-  await notifier(table, enregistrement);
+  const id = await stocker(table, enregistrement);
+  const lieux = options.transmettreA ?? [];
+  if (id !== null && lieux.length > 0) await enregistrerTransmissions(id, lieux);
+  // Les lieux destinataires figurent dans l'e-mail : ce qui est transmis = ce qui est compté.
+  await notifier(table, lieux.length > 0 ? { ...enregistrement, transmise_a: lieux } : enregistrement);
 }
 
-async function stocker(table: Table, enregistrement: Record<string, unknown>) {
+/** Lieux à qui une demande sans lieu précis est transmise (voir src/lib/routage.ts). Un échec ne bloque pas la demande. */
+async function enregistrerTransmissions(demandeId: number, lieux: string[]) {
+  try {
+    const res = await supabase("transmissions", {
+      method: "POST",
+      headers: { Prefer: "return=minimal,resolution=ignore-duplicates" },
+      body: JSON.stringify(lieux.map((lieu) => ({ demande_id: demandeId, lieu }))),
+    });
+    if (res && !res.ok) console.error(`[leads] transmissions non enregistrées (${res.status}) : ${await res.text()}`);
+  } catch (err) {
+    console.error("[leads] transmissions non enregistrées", err);
+  }
+}
+
+/** Renvoie l'identifiant de la ligne créée dans Supabase (null hors Supabase). */
+async function stocker(table: Table, enregistrement: Record<string, unknown>): Promise<number | null> {
   const url = process.env.SUPABASE_URL;
   const cle = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -32,7 +55,7 @@ async function stocker(table: Table, enregistrement: Record<string, unknown>) {
         // Les anciennes clés service_role sont des JWT ; les nouvelles clés secrètes (sb_secret_…) passent seulement dans apikey.
         ...(cle.startsWith("eyJ") ? { Authorization: `Bearer ${cle}` } : {}),
         "Content-Type": "application/json",
-        Prefer: "return=minimal",
+        Prefer: "return=representation",
       },
       body: JSON.stringify(enregistrement),
       cache: "no-store",
@@ -40,18 +63,20 @@ async function stocker(table: Table, enregistrement: Record<string, unknown>) {
     if (!res.ok) {
       throw new Error(`Supabase a refusé l'insertion (${res.status}) : ${await res.text()}`);
     }
-    return;
+    const lignes = (await res.json().catch(() => [])) as { id?: number }[];
+    return typeof lignes[0]?.id === "number" ? lignes[0].id : null;
   }
 
   if (process.env.NODE_ENV !== "production") {
     const dossier = path.join(process.cwd(), ".data");
     await mkdir(dossier, { recursive: true });
     await appendFile(path.join(dossier, `${table}.jsonl`), JSON.stringify(enregistrement) + "\n");
-    return;
+    return null;
   }
 
   console.warn(`[leads] Supabase non configuré : ${table} écrit uniquement dans les logs.`);
   console.log(`[leads:${table}]`, JSON.stringify(enregistrement));
+  return null;
 }
 
 /**
