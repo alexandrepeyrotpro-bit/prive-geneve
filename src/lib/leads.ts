@@ -3,6 +3,7 @@ import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { EMAIL_CONTACT } from "@/lib/marque";
 import { supabase } from "@/lib/supabase";
+import { getVenue } from "@/lib/venues";
 
 /**
  * Enregistrement des demandes (leads) et des candidatures restaurants.
@@ -24,8 +25,14 @@ export async function enregistrer(
   const id = await stocker(table, enregistrement);
   const lieux = options.transmettreA ?? [];
   if (id !== null && lieux.length > 0) await enregistrerTransmissions(id, lieux);
-  // Les lieux destinataires figurent dans l'e-mail : ce qui est transmis = ce qui est compté.
-  await notifier(table, lieux.length > 0 ? { ...enregistrement, transmise_a: lieux } : enregistrement);
+  // Lieux qui correspondent aux critères, pour information : rien n'est envoyé aux restaurants (13 déc. 2026).
+  const correspondants = lieux.map((s) => getVenue(s)?.nom ?? s).join(", ");
+  await notifier(
+    table,
+    lieux.length > 0
+      ? { ...enregistrement, "Lieux qui correspondent (rien ne leur a été envoyé)": correspondants }
+      : enregistrement,
+  );
 }
 
 /** Lieux à qui une demande sans lieu précis est transmise (voir src/lib/routage.ts). Un échec ne bloque pas la demande. */
