@@ -106,3 +106,14 @@ $$;
 
 revoke execute on function public.stats_par_mois(text), public.stats_par_lieu(timestamptz) from public, anon, authenticated;
 grant execute on function public.stats_par_mois(text), public.stats_par_lieu(timestamptz) to service_role;
+
+-- Connexion à la page admin de l'espace (13 déc. 2026) : un lien à usage unique est envoyé à contact@,
+-- il ouvre une session (cookie) de 30 jours. type = 'code' (15 min, usage unique) ou 'session'.
+create table if not exists public.sessions_admin (
+  jeton text primary key default replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', ''),
+  type text not null check (type in ('code', 'session')),
+  expire_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+alter table public.sessions_admin enable row level security;
+grant select, insert, delete on public.sessions_admin to service_role;

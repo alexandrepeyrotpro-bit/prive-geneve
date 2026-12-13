@@ -88,10 +88,6 @@ async function stocker(table: Table, enregistrement: Record<string, unknown>): P
  * Un échec d'envoi n'empêche jamais l'enregistrement de la demande.
  */
 async function notifier(table: Table, e: Record<string, unknown>) {
-  const cle = process.env.RESEND_API_KEY;
-  const webhook = process.env.NOTIF_WEBHOOK_URL;
-  if (!cle && !webhook) return;
-  const destinataire = process.env.NOTIF_DESTINATAIRE || EMAIL_CONTACT;
   const nom = [e.prenom, e.nom].filter(Boolean).join(" ") || String(e.contact ?? "");
   const sujet =
     table === "demandes"
@@ -100,20 +96,30 @@ async function notifier(table: Table, e: Record<string, unknown>) {
   const lignes = Object.entries(e)
     .filter(([, v]) => v !== null && v !== undefined && v !== "" && !(Array.isArray(v) && v.length === 0))
     .map(([k, v]) => `${k} : ${Array.isArray(v) ? v.join(", ") : String(v)}`);
+  await envoyerAEquipe(sujet, lignes, typeof e.email === "string" ? e.email : "");
+}
+
+/** E-mail à l'équipe (contact@), par le script Google ou Resend. Renvoie true si l'envoi a réussi. */
+export async function envoyerAEquipe(sujet: string, lignes: string[], email = ""): Promise<boolean> {
+  const cle = process.env.RESEND_API_KEY;
+  const webhook = process.env.NOTIF_WEBHOOK_URL;
+  if (!cle && !webhook) return false;
+  const destinataire = process.env.NOTIF_DESTINATAIRE || EMAIL_CONTACT;
   try {
     if (webhook) {
       // Script Google Apps Script du compte contact@ : il envoie l'e-mail depuis Gmail (destinataire fixé dans le script).
       const res = await fetch(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sujet, lignes, email: typeof e.email === "string" ? e.email : "" }),
+        body: JSON.stringify({ sujet, lignes, email }),
         redirect: "follow",
         signal: AbortSignal.timeout(10000),
         cache: "no-store",
       });
       const texte = await res.text();
-      if (!res.ok || texte.trim() !== "ok") console.error(`[leads] e-mail non envoyé (${res.status}) : ${texte.slice(0, 300)}`);
-      return;
+      const ok = res.ok && texte.trim() === "ok";
+      if (!ok) console.error(`[leads] e-mail non envoyé (${res.status}) : ${texte.slice(0, 300)}`);
+      return ok;
     }
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -121,7 +127,7 @@ async function notifier(table: Table, e: Record<string, unknown>) {
       body: JSON.stringify({
         from: process.env.NOTIF_EXPEDITEUR || "Tchintchin <onboarding@resend.dev>",
         to: [destinataire],
-        reply_to: typeof e.email === "string" && e.email ? e.email : undefined,
+        reply_to: email || undefined,
         subject: sujet,
         text: lignes.join("\n"),
       }),
@@ -129,7 +135,9 @@ async function notifier(table: Table, e: Record<string, unknown>) {
       cache: "no-store",
     });
     if (!res.ok) console.error(`[leads] e-mail non envoyé (${res.status}) : ${await res.text()}`);
+    return res.ok;
   } catch (err) {
     console.error("[leads] e-mail non envoyé", err);
+    return false;
   }
 }
