@@ -45,6 +45,73 @@ const lien = "font-semibold text-brun underline decoration-or decoration-2 under
 
 export const ARTICLES: Article[] = [
   {
+    slug: "repas-fin-annee-geneve-4-lieux",
+    titre: "Repas de fin d'année : 4 lieux à privatiser à Genève",
+    date: "2026-12-13",
+    resume:
+      "Grande salle, cave à vins, terrasse d'agrumes ou galettes bretonnes : 4 lieux à Genève et autour pour le repas d'équipe ou la fête de fin d'année.",
+    lieu: "",
+    nomLieu: "Tchintchin",
+    couverture: { src: "/lieux/les-trois-verres/salle.jpg", alt: "La salle des Trois Verres, lustre, murs en pierre et grande fresque" },
+    visuels: [
+      { src: "/lieux/fresha/tables.jpg", alt: "Longues tables dressées dans la salle de Fresha" },
+      { src: "/lieux/le-bolero/salle.jpg", alt: "La salle du Boléro, grandes tables hautes, suspensions et fleurs" },
+      { src: "/lieux/creperie-du-molard/salle.jpg", alt: "La salle de la Crêperie du Molard, banquette en cuir et grandes vitrines" },
+    ],
+    contenu: (
+      <>
+        <p>
+          Décembre arrive, et avec lui la question qui fâche : « Qui s&apos;occupe du repas de fin
+          d&apos;année ? ». Si c&apos;est vous, bonne nouvelle : voici quatre lieux de notre sélection qui
+          se privatisent pour un repas d&apos;équipe, un cocktail ou une vraie soirée. Leurs infos ont été
+          validées avec chaque établissement.
+        </p>
+        <h2>Fresha, pour les grandes équipes (Plan-les-Ouates)</h2>
+        <p>
+          Restaurant, pizzeria, bar, coffee shop et deux terrasses sous le même toit :{" "}
+          <Link href="/lieux/fresha" className={lien}>Fresha</Link> se privatise par espace ou en entier,
+          dès 20 personnes. Salon privé pour une réunion avant le dîner, grande salle pour un repas assis
+          ou un cocktail avec piste de danse, et une équipe events qui gère la scénographie.
+        </p>
+        <h2>Les Trois Verres, pour les amateurs de vin (Plainpalais)</h2>
+        <p>
+          Un bistrot italien chic à deux pas du Victoria Hall, des lustres en verre de Murano et une cave de
+          plus de 240 vins. <Link href="/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link>{" "}
+          proposent déjeuner ou dîner assis dès 16 personnes, ou cocktail dînatoire avec ou sans piste de
+          danse. Le vendredi et le samedi, on peut rester jusqu&apos;à 2 h.
+        </p>
+        <h2>Le Boléro, pour une soirée qui dure (Versoix)</h2>
+        <p>
+          Quatre ambiances, dont une terrasse plantée d&apos;agrumes, et des animations qui font parler :
+          bar à huîtres, découpe de jambon ibérique, pâtes dans la meule de parmesan.{" "}
+          <Link href="/lieux/le-bolero" className={lien}>Le Boléro</Link> propose cocktails dînatoires,
+          menus de fête, buffets et afterworks. Accès en train et grand parking souterrain : personne
+          n&apos;a d&apos;excuse pour partir tôt.
+        </p>
+        <h2>Crêperie du Molard, pour changer du traditionnel (centre-ville)</h2>
+        <p>
+          En plein cœur des Rues Basses, la{" "}
+          <Link href="/lieux/creperie-du-molard" className={lien}>Crêperie du Molard</Link> sert des
+          galettes 100 % sarrasin sans gluten et du cidre breton. Menu groupe dès 20 personnes (galette,
+          crêpe et boisson), options végétariennes, véganes et halal. Idéal pour une équipe qui ne mange pas
+          tout à fait la même chose.
+        </p>
+        <h2>Nos conseils pour réserver en décembre</h2>
+        <ul>
+          <li>Faites votre demande au plus vite : décembre est le mois le plus chargé de l&apos;année.</li>
+          <li>Donnez plusieurs dates possibles, un midi en semaine est souvent plus facile qu&apos;un vendredi soir.</li>
+          <li>Indiquez un budget par personne et les régimes particuliers dès le départ.</li>
+          <li>Pas de place en décembre ? Le repas de début d&apos;année en janvier a aussi ses fans.</li>
+        </ul>
+        <p>
+          Un seul formulaire suffit : décrivez votre événement sur notre page{" "}
+          <Link href="/occasions/repas-entreprise" className={lien}>repas d&apos;entreprise</Link>, les
+          lieux disponibles vous répondent avec une offre.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "fouad-traiteur-fetes",
     titre: "Fouad cuisine, vous prenez les compliments",
     date: "2026-12-09",

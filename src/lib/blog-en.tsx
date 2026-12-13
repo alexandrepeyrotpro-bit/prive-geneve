@@ -16,6 +16,67 @@ export type ArticleEn = {
 const lien = "font-semibold text-brun underline decoration-or decoration-2 underline-offset-4 hover:text-or";
 
 export const ARTICLES_EN: Record<string, ArticleEn> = {
+  "repas-fin-annee-geneve-4-lieux": {
+    titre: "Christmas party: 4 venues to book in Geneva",
+    resume:
+      "A big dining room, a wine cellar, a citrus-tree terrace or Breton galettes: four venues in and around Geneva for your team dinner or end-of-year party.",
+    alts: {
+      "/lieux/les-trois-verres/salle.jpg": "The dining room at Les Trois Verres, chandelier, stone walls and a large mural",
+      "/lieux/fresha/tables.jpg": "Long tables set in the dining room at Fresha",
+      "/lieux/le-bolero/salle.jpg": "The dining room at Le Boléro, high tables, pendant lights and flowers",
+      "/lieux/creperie-du-molard/salle.jpg": "The dining room at Crêperie du Molard, leather banquette and large windows",
+    },
+    contenu: (
+      <>
+        <p>
+          December is here, and with it the dreaded question: &quot;Who&apos;s sorting out the Christmas
+          party?&quot;. If it&apos;s you, good news: here are four venues from our selection that you can
+          book for a team dinner, drinks or a proper party. Their details have been checked with each venue.
+        </p>
+        <h2>Fresha, for big teams (Plan-les-Ouates)</h2>
+        <p>
+          A restaurant, pizzeria, bar, coffee shop and two terraces under one roof:{" "}
+          <Link href="/en/lieux/fresha" className={lien}>Fresha</Link> can be booked space by space or as a
+          whole, from 20 guests. A private lounge for a meeting before dinner, a big room for a seated meal or
+          drinks with a dance floor, and an events team that takes care of the set-up.
+        </p>
+        <h2>Les Trois Verres, for wine lovers (Plainpalais)</h2>
+        <p>
+          A chic Italian bistro a stone&apos;s throw from Victoria Hall, Murano glass chandeliers and a
+          cellar of over 240 wines. <Link href="/en/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link>{" "}
+          offers seated lunches or dinners from 16 guests, or standing drinks with or without a dance floor.
+          On Fridays and Saturdays you can stay until 2 am.
+        </p>
+        <h2>Le Boléro, for a night that goes on (Versoix)</h2>
+        <p>
+          Four settings, including a terrace planted with citrus trees, and showpieces people talk about: an
+          oyster bar, Iberian ham carving, pasta tossed in a wheel of parmesan.{" "}
+          <Link href="/en/lieux/le-bolero" className={lien}>Le Boléro</Link> offers standing dinners, festive
+          menus, buffets and afterworks. Train access and a big underground car park: nobody has an excuse to
+          leave early.
+        </p>
+        <h2>Crêperie du Molard, for something different (city centre)</h2>
+        <p>
+          In the heart of the old town shopping streets,{" "}
+          <Link href="/en/lieux/creperie-du-molard" className={lien}>Crêperie du Molard</Link> serves 100%
+          buckwheat, gluten-free galettes and Breton cider. A group menu from 20 guests (galette, crêpe and a
+          drink), with vegetarian, vegan and halal options. Ideal for a team that doesn&apos;t all eat the same thing.
+        </p>
+        <h2>Our tips for booking in December</h2>
+        <ul>
+          <li>Send your request as soon as possible: December is the busiest month of the year.</li>
+          <li>Give several possible dates; a weekday lunch is often easier than a Friday night.</li>
+          <li>State a budget per person and any dietary needs from the start.</li>
+          <li>No room in December? A new-year dinner in January has its fans too.</li>
+        </ul>
+        <p>
+          One form is all it takes: tell us about your event on our{" "}
+          <Link href="/en/occasions/repas-entreprise" className={lien}>company dinner</Link> page and available
+          venues reply with an offer.
+        </p>
+      </>
+    ),
+  },
   "fouad-traiteur-fetes": {
     titre: "Fouad cooks, you take the compliments",
     resume:
