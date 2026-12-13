@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Apparitions } from "@/components/Apparitions";
 import { Finitions } from "@/components/Finitions";
 import { SuiviSources } from "@/components/Suivi";
+import { SCRIPT_THEME } from "@/components/ChoixTheme";
 import "./globals.css";
 import { getLangue } from "@/lib/langue";
 import { LANGUES, tr } from "@/lib/i18n";
@@ -64,7 +65,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const langue = await getLangue();
   return (
-    <html lang={tr(langue, "fr-CH", "en")} className={`${dmSans.variable} ${anton.variable} h-full antialiased`}>
+    <html lang={tr(langue, "fr-CH", "en")} className={`${dmSans.variable} ${anton.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Mode clair choisi lors d'une visite précédente : appliqué avant l'affichage. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         {/* Lien d'évitement : au clavier, la touche Tab le fait apparaître en premier. */}
         <a
