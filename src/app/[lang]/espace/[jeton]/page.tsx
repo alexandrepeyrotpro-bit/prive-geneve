@@ -82,7 +82,10 @@ async function ContenuEspace({
 
   const [demandes, stats30] = await Promise.all([demandesDuLieu(lieu), statsParLieu(depuis30Jours())]);
   const mois = await statsParMois(lieu, demandes);
-  const total = mois.reduce((t, m) => ({ vues: t.vues + m.vues, clics: t.clics + m.clics }), { vues: 0, clics: 0 });
+  const total = mois.reduce(
+    (t, m) => ({ vues: t.vues + m.vues, clics: t.clics + m.clics, apparitions: t.apparitions + m.apparitions }),
+    { vues: 0, clics: 0, apparitions: 0 },
+  );
   const limite = depuis30Jours().toISOString();
   const demandes30 = demandes.filter((d) => d.created_at >= limite);
 
@@ -101,7 +104,8 @@ async function ContenuEspace({
           </Link>
         </header>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Tuile titre="Proposé dans les recherches" valeur={stats30[lieu]?.apparitions ?? 0} total={total.apparitions} />
           <Tuile titre="Vues de votre fiche" valeur={stats30[lieu]?.vues ?? 0} total={total.vues} />
           <Tuile titre="Clics « Demander une offre »" valeur={stats30[lieu]?.clics ?? 0} total={total.clics} />
           <Tuile titre="Demandes reçues" valeur={demandes30.length} total={demandes.length} />
@@ -117,6 +121,7 @@ async function ContenuEspace({
                 <thead className="text-[13px] text-etiquette">
                   <tr>
                     <th className="px-3 py-4 sm:px-5 font-semibold">Mois</th>
+                    <th className="px-3 py-4 sm:px-5 text-right font-semibold">Proposé</th>
                     <th className="px-3 py-4 sm:px-5 text-right font-semibold">Vues</th>
                     <th className="px-3 py-4 sm:px-5 text-right font-semibold">Clics</th>
                     <th className="px-3 py-4 sm:px-5 text-right font-semibold">Demandes</th>
@@ -126,6 +131,7 @@ async function ContenuEspace({
                   {mois.map((m) => (
                     <tr key={m.mois} className="odd:bg-white/[0.03]">
                       <td className="px-3 py-3 sm:px-5">{nomMois(m.mois)}</td>
+                      <td className="px-3 py-3 sm:px-5 text-right tabular-nums">{m.apparitions}</td>
                       <td className="px-3 py-3 sm:px-5 text-right tabular-nums">{m.vues}</td>
                       <td className="px-3 py-3 sm:px-5 text-right tabular-nums">{m.clics}</td>
                       <td className="px-3 py-3 sm:px-5 text-right tabular-nums">{m.demandes}</td>
@@ -136,8 +142,9 @@ async function ContenuEspace({
             </div>
           )}
           <p className="text-[13px] text-etiquette">
-            Vues et clics comptés depuis le {DEBUT_COMPTAGE}. Une vue = une visite de votre fiche (un rechargement ne
-            compte pas deux fois).
+            Comptés depuis le {DEBUT_COMPTAGE}. Proposé = votre établissement est apparu dans les résultats d&apos;un
+            client qui a choisi ses critères (type de cuisine, recherche). Une vue = une visite de votre fiche (un
+            rechargement ne compte pas deux fois).
           </p>
         </section>
 
@@ -245,6 +252,7 @@ async function VueAdmin({ espace }: { espace: string }) {
             <thead className="text-[13px] text-etiquette">
               <tr>
                 <th className="px-5 py-4 font-semibold">Lieu</th>
+                <th className="px-5 py-4 text-right font-semibold">Proposé</th>
                 <th className="px-5 py-4 text-right font-semibold">Vues</th>
                 <th className="px-5 py-4 text-right font-semibold">Clics</th>
                 <th className="px-5 py-4 text-right font-semibold">Demandes</th>
@@ -258,6 +266,7 @@ async function VueAdmin({ espace }: { espace: string }) {
                     {v.nom}
                     {v.partenaire ? <span className="ml-2 text-[12px] font-semibold text-jaune">partenaire</span> : null}
                   </td>
+                  <td className="px-5 py-3 text-right tabular-nums">{stats[v.slug]?.apparitions ?? 0}</td>
                   <td className="px-5 py-3 text-right tabular-nums">{stats[v.slug]?.vues ?? 0}</td>
                   <td className="px-5 py-3 text-right tabular-nums">{stats[v.slug]?.clics ?? 0}</td>
                   <td className="px-5 py-3 text-right tabular-nums">{demandesPar(v.slug)}</td>

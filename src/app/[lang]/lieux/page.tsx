@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CompteurApparitions } from "@/components/Compteur";
 import { VenueCard } from "@/components/VenueCard";
 import Link from "next/link";
 import Form from "next/form";
@@ -167,7 +168,13 @@ async function LieuxFiltres({
       </nav>
 
       {lieux.length > 0 ? (
-        <Grille lieux={lieux} langue={langue} />
+        <>
+          <CompteurApparitions
+            lieux={lieux.map((v) => v.slug)}
+            criteres={cuisine || recherche ? `${cuisine ?? ""}|${recherche.toLowerCase()}` : ""}
+          />
+          <Grille lieux={lieux} langue={langue} />
+        </>
       ) : (
         <div className="flex flex-col items-start gap-4 rounded-[24px] bg-black/25 p-8">
           <p className="text-[18px] font-semibold text-brun">

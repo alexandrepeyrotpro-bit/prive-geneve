@@ -58,7 +58,7 @@ create table if not exists public.statistiques (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   lieu text not null,      -- slug du lieu
-  type text not null check (type in ('vue', 'clic_devis'))
+  type text not null check (type in ('vue', 'clic_devis', 'apparition'))  -- apparition : montré dans les résultats d'une recherche (13 déc.)
 );
 create index if not exists statistiques_lieu_date on public.statistiques (lieu, created_at);
 
@@ -83,23 +83,27 @@ alter table public.transmissions enable row level security;
 grant select, insert, update, delete on public.statistiques, public.acces_espace, public.transmissions to service_role;
 
 -- Vues et clics par mois (heure de Genève) pour un lieu.
+drop function if exists public.stats_par_mois(text);
 create or replace function public.stats_par_mois(p_lieu text)
-returns table (mois date, vues bigint, clics bigint)
+returns table (mois date, vues bigint, clics bigint, apparitions bigint)
 language sql stable set search_path = public as $$
   select date_trunc('month', created_at at time zone 'Europe/Zurich')::date as mois,
          count(*) filter (where type = 'vue') as vues,
-         count(*) filter (where type = 'clic_devis') as clics
+         count(*) filter (where type = 'clic_devis') as clics,
+         count(*) filter (where type = 'apparition') as apparitions
   from statistiques where lieu = p_lieu
   group by 1 order by 1 desc;
 $$;
 
 -- Vues et clics de tous les lieux depuis une date (vue d'ensemble admin).
+drop function if exists public.stats_par_lieu(timestamptz);
 create or replace function public.stats_par_lieu(p_depuis timestamptz)
-returns table (lieu text, vues bigint, clics bigint)
+returns table (lieu text, vues bigint, clics bigint, apparitions bigint)
 language sql stable set search_path = public as $$
   select lieu,
          count(*) filter (where type = 'vue') as vues,
-         count(*) filter (where type = 'clic_devis') as clics
+         count(*) filter (where type = 'clic_devis') as clics,
+         count(*) filter (where type = 'apparition') as apparitions
   from statistiques where created_at >= p_depuis
   group by 1;
 $$;
