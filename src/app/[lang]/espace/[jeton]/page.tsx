@@ -4,6 +4,9 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { BoutonCopier } from "@/components/Finitions";
+import { ConnexionAdmin } from "@/components/ConnexionAdmin";
+import { regenererLien, seDeconnecter } from "@/app/espace-actions";
+import { estAdminConnecte } from "@/lib/admin";
 import {
   ADMIN,
   dernieresDemandes,
@@ -31,6 +34,7 @@ export function generateStaticParams() {
 export const metadata: Metadata = {
   title: "Votre espace",
   robots: { index: false, follow: false },
+  referrer: "no-referrer",
 };
 
 /** Les compteurs de vues et de clics tournent depuis la mise en ligne de l'espace. */
@@ -49,21 +53,30 @@ function depuis30Jours() {
   return new Date(Date.now() - 30 * JOUR);
 }
 
-export default function Espace({ params }: PageProps<"/[lang]/espace/[jeton]">) {
+export default function Espace({ params, searchParams }: PageProps<"/[lang]/espace/[jeton]">) {
   return (
     <Suspense fallback={<section className="min-h-[70vh] bg-creme" />}>
-      <ContenuEspace params={params} />
+      <ContenuEspace params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function ContenuEspace({ params }: Pick<PageProps<"/[lang]/espace/[jeton]">, "params">) {
+async function ContenuEspace({
+  params,
+  searchParams,
+}: Pick<PageProps<"/[lang]/espace/[jeton]">, "params" | "searchParams">) {
   // Chiffres en direct : jamais mis en cache.
   await connection();
   const { jeton } = await params;
   const lieu = await lieuDuJeton(jeton);
   if (!lieu) notFound();
-  if (lieu === ADMIN) return <VueAdmin />;
+  if (lieu === ADMIN) {
+    if (!(await estAdminConnecte())) {
+      const { connexion } = await searchParams;
+      return <PageConnexion espace={jeton} expiree={connexion === "expiree"} />;
+    }
+    return <VueAdmin espace={jeton} />;
+  }
   const venue = getVenue(lieu);
   if (!venue) notFound();
 
@@ -182,8 +195,24 @@ function LigneDemande({ d }: { d: DemandeRecue }) {
   );
 }
 
+function PageConnexion({ espace, expiree }: { espace: string; expiree: boolean }) {
+  return (
+    <section className="bg-creme">
+      <div className="mx-auto flex min-h-[60vh] w-full max-w-[640px] flex-col justify-center gap-5 px-4 py-16 sm:px-8">
+        <p className="text-[13px] font-semibold uppercase tracking-wide text-or">Espace {MARQUE} · admin</p>
+        <h1 className="text-[32px] font-bold text-brun sm:text-[40px]">Connexion</h1>
+        <p className="text-[16px] text-texte-doux">
+          Pour entrer, recevez un lien de connexion à usage unique sur contact@tchintchin.ch. Vous restez ensuite
+          connecté 30 jours sur cet appareil.
+        </p>
+        <ConnexionAdmin espace={espace} expiree={expiree} />
+      </div>
+    </section>
+  );
+}
+
 /** Vue d'ensemble de Tchintchin : chiffres de chaque lieu et lien privé à envoyer à chacun. */
-async function VueAdmin() {
+async function VueAdmin({ espace }: { espace: string }) {
   const limite = depuis30Jours();
   const [jetons, stats, demandes] = await Promise.all([jetonsDesLieux(), statsParLieu(limite), dernieresDemandes(200)]);
   const iso = limite.toISOString();
@@ -201,12 +230,18 @@ async function VueAdmin() {
           <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">Tous les lieux</h1>
           <p className="max-w-[680px] text-[16px] text-texte-doux">
             Chiffres des 30 derniers jours. Copiez le lien d&apos;un lieu pour le lui envoyer : il ouvre son espace,
-            sans mot de passe. Ne partagez pas le lien de cette page.
+            sans mot de passe. Si un lien a circulé, « Nouveau lien » le remplace : l&apos;ancien ne marche plus.
           </p>
+          <form action={seDeconnecter}>
+            <input type="hidden" name="espace" value={espace} />
+            <button type="submit" className="text-[14px] font-semibold text-texte-doux underline underline-offset-4">
+              Se déconnecter
+            </button>
+          </form>
         </header>
 
         <div className="overflow-x-auto rounded-[20px] bg-brun-nuit shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)]">
-          <table className="w-full min-w-[640px] text-left text-[15px]">
+          <table className="w-full min-w-[760px] text-left text-[15px]">
             <thead className="text-[13px] text-etiquette">
               <tr>
                 <th className="px-5 py-4 font-semibold">Lieu</th>
@@ -238,6 +273,13 @@ async function VueAdmin() {
                           libelleCopie="Copié"
                           className="font-semibold underline underline-offset-4"
                         />
+                        <form action={regenererLien}>
+                          <input type="hidden" name="espace" value={espace} />
+                          <input type="hidden" name="lieu" value={v.slug} />
+                          <button type="submit" className="font-semibold text-texte-doux underline underline-offset-4">
+                            Nouveau lien
+                          </button>
+                        </form>
                       </span>
                     ) : (
                       <span className="text-etiquette">—</span>
