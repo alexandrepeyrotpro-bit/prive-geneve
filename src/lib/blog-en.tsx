@@ -11,6 +11,7 @@ export type ArticleEn = {
   resume: string;
   contenu: ReactNode;
   alts: Record<string, string>;
+  faq?: { q: string; r: string }[];
 };
 
 const lien = "font-semibold text-brun underline decoration-or decoration-2 underline-offset-4 hover:text-or";
