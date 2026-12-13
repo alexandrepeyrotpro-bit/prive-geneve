@@ -8,6 +8,7 @@ import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
 import { getVenue } from "@/lib/venues";
 import { EtiquetteNouveau } from "@/components/Nouveau";
+import { BarreLecture, BoutonCopier, BoutonImprimer } from "@/components/Finitions";
 import { articleBlog, evenements, filAriane, JsonLd, openGraph } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -29,6 +30,7 @@ export async function generateMetadata({
     openGraph: openGraph(langue, `/blog/${article.slug}`, {
       type: "article",
       publishedTime: article.date,
+      modifiedTime: article.miseAJour ?? article.date,
       images: [{ url: article.couverture.src, alt: article.couverture.alt }],
     }),
   };
@@ -49,7 +51,8 @@ export default async function PageArticle({
     .map((a) => localiserArticle(a, langue));
 
   return (
-    <article className="bg-creme">
+    <article id="article" className="bg-creme">
+      <BarreLecture cible="#article" />
       <JsonLd
         data={[
           articleBlog(langue, article),
@@ -75,9 +78,20 @@ export default async function PageArticle({
           <span className="flex items-center gap-2 text-[14px] text-etiquette">
             <EtiquetteNouveau date={article.date} />
             {venue?.nom ?? article.nomLieu} · <time dateTime={article.date}>{dateLongue(article.date, false, langue)}</time>
+            {article.miseAJour && article.miseAJour !== article.date ? (
+              <>
+                {" "}
+                · {t("mis à jour le", "updated")}{" "}
+                <time dateTime={article.miseAJour}>{dateLongue(article.miseAJour, false, langue)}</time>
+              </>
+            ) : null}
           </span>
           <h1 className="text-[28px] font-bold leading-tight text-brun sm:text-[48px]">{article.titre}</h1>
           <p className="text-[16px] text-texte-doux sm:text-[19px]">{article.resume}</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-semibold text-texte-doux">
+            <BoutonCopier libelle={t("Copier le lien", "Copy link")} libelleCopie={t("Lien copié !", "Link copied!")} className="hover:text-brun" />
+            <BoutonImprimer libelle={t("Imprimer", "Print")} className="hover:text-brun" />
+          </div>
         </header>
 
         <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-sable">

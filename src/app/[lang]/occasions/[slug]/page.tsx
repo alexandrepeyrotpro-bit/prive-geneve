@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FormulaireDemande } from "@/components/FormulaireDemande";
 import { VenueCard } from "@/components/VenueCard";
+import { Faq } from "@/components/Faq";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr } from "@/lib/i18n";
 import { MARQUE } from "@/lib/marque";
@@ -139,14 +140,7 @@ export default async function PageOccasion({ params }: PageProps<"/[lang]/occasi
 
         <section className="mx-auto flex w-full max-w-[880px] flex-col gap-6">
           <h2 className="text-[32px] text-brun sm:text-[44px]">{t("Questions fréquentes", "FAQ")}</h2>
-          <dl className="flex flex-col gap-6">
-            {texte.faq.map((f) => (
-              <div key={f.q} className="flex flex-col gap-2">
-                <dt className="text-[18px] font-semibold text-brun">{f.q}</dt>
-                <dd className="text-[16px] text-texte-doux">{f.r}</dd>
-              </div>
-            ))}
-          </dl>
+          <Faq questions={texte.faq} />
         </section>
 
         <nav aria-label={t("Autres occasions", "Other occasions")} className="flex flex-wrap items-center gap-3 text-[15px]">

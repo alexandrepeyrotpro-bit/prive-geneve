@@ -199,3 +199,81 @@ textarea {
     transition: none;
   }
 }
+
+/* FAQ dépliable (balises details) : le « + » tourne en « × » à l'ouverture. */
+.faq-question {
+  list-style: none;
+  cursor: pointer;
+}
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+.faq-signe {
+  transition: transform 0.25s ease;
+}
+details[open] > .faq-question .faq-signe {
+  transform: rotate(45deg);
+}
+details[open] > .faq-reponse {
+  animation: faq-ouverture 0.3s ease-out;
+}
+@keyframes faq-ouverture {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-signe,
+  details[open] > .faq-reponse {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Version imprimable (fiches, articles, pages d'occasion) : fond blanc, texte noir,
+   sans en-tête, pied de page, boutons flottants ni formulaires. */
+@media print {
+  @page {
+    margin: 1.6cm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  body > header,
+  body > footer,
+  .imprimer-non,
+  .barre-offre,
+  main .bouton-pop,
+  main form,
+  main video,
+  a[href="#contenu"] {
+    display: none !important;
+  }
+  main *,
+  main *::before,
+  main *::after {
+    color: #111 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .apparition,
+  .fondu-page {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  img {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

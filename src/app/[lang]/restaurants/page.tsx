@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Faq } from "@/components/Faq";
+import { BoutonCopier } from "@/components/Finitions";
 import Image from "next/image";
 import { FormulaireCandidature } from "@/components/FormulaireCandidature";
 import { OFFRE } from "@/lib/offre";
@@ -226,17 +228,17 @@ export default async function PageRestaurants() {
               {t("Une question avant de vous lancer ? Écrivez-nous à ", "A question before you sign up? Email us at ")}
               <a href={`mailto:${EMAIL_CONTACT}`} className="font-semibold text-white underline underline-offset-4">
                 {EMAIL_CONTACT}
-              </a>
-              .
+              </a>{" "}
+              <BoutonCopier
+                texte={EMAIL_CONTACT}
+                libelle={t("Copier", "Copy")}
+                libelleCopie={t("Copié !", "Copied!")}
+                className="ml-1 align-middle text-[13px] font-semibold text-creme-texte hover:text-white"
+              />
             </p>
-            <dl className="mt-6 flex flex-col gap-5">
-              {FAQ[langue].map((f) => (
-                <div key={f.q}>
-                  <dt className="font-semibold text-white">{f.q}</dt>
-                  <dd className="mt-1 text-[15px] text-creme-texte">{f.r}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-6">
+              <Faq questions={FAQ[langue]} sombre />
+            </div>
           </div>
           <FormulaireCandidature langue={langue} />
         </div>

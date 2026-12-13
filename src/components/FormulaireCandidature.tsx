@@ -2,7 +2,8 @@
 
 import { useActionState } from "react";
 import { envoyerCandidature, type EtatFormulaire } from "@/app/actions";
-import { BoutonEnvoi, Champ, ChampPiege, classeSaisie } from "./champs";
+import { BoutonEnvoi, Champ, ChampPiege, classeSaisie, useFocusErreur, useFocusSucces } from "./champs";
+import { ChampSuivi } from "./Suivi";
 import { tr, type Langue } from "@/lib/i18n";
 
 const ETAT_INITIAL: EtatFormulaire = { statut: "initial" };
@@ -10,10 +11,12 @@ const ETAT_INITIAL: EtatFormulaire = { statut: "initial" };
 export function FormulaireCandidature({ langue = "fr" }: { langue?: Langue }) {
   const [etat, action, enCours] = useActionState(envoyerCandidature, ETAT_INITIAL);
   const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
+  const refForm = useFocusErreur(etat.cle);
+  const refSucces = useFocusSucces(etat.statut === "succes");
 
   if (etat.statut === "succes") {
     return (
-      <div className="flex flex-col gap-3 rounded-[24px] bg-creme p-8 text-brun">
+      <div ref={refSucces} tabIndex={-1} role="status" className="flex flex-col gap-3 rounded-[24px] bg-creme p-8 text-brun outline-none">
         <span className="text-[40px] font-bold text-or">✓</span>
         <h3 className="text-[24px] font-bold">{t("Merci ! Gardez votre téléphone à portée de main.", "Thank you! Keep your phone close.")}</h3>
         <p className="text-[16px] text-texte-doux">
@@ -32,11 +35,12 @@ export function FormulaireCandidature({ langue = "fr" }: { langue?: Langue }) {
     e[nom] ? { "aria-invalid": true, "aria-describedby": `${nom}-erreur` } : {};
 
   return (
-    <form key={etat.cle ?? "initial"} action={action} noValidate className="relative grid grid-cols-1 gap-5 rounded-[24px] bg-creme p-6 sm:grid-cols-2 sm:p-8">
+    <form key={etat.cle ?? "initial"} ref={refForm} action={action} noValidate className="relative grid grid-cols-1 gap-5 rounded-[24px] bg-creme p-6 sm:grid-cols-2 sm:p-8">
       <ChampPiege />
       <input type="hidden" name="langue" value={langue} />
+      <ChampSuivi />
       {etat.message ? (
-        <p role="alert" className="rounded-xl bg-red-950/60 px-4 py-3 text-[14px] text-red-200 sm:col-span-2">
+        <p role="alert" tabIndex={-1} className="rounded-xl bg-red-950/60 px-4 py-3 text-[14px] text-red-200 outline-none sm:col-span-2">
           {etat.message}
         </p>
       ) : null}
