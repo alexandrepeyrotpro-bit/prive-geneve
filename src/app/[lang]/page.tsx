@@ -92,8 +92,9 @@ export default async function Accueil() {
           >
             {t("Trouver mon lieu", "Find my venue")}
           </a>
-          {/* Sur mobile, les logos défilent juste sous le bouton (Alexandre, 9 déc. 2026). */}
-          <div className="w-full sm:hidden">
+          {/* Les logos partenaires défilent juste sous le bouton, sur mobile (9 déc. 2026)
+              comme sur ordinateur (14 déc. 2026 : sous le formulaire, Alexandre ne les voyait plus). */}
+          <div className="w-full">
             <BandeauPartenaires />
           </div>
         </div>
@@ -137,13 +138,6 @@ export default async function Accueil() {
           <Suspense fallback={<div className="h-[900px] rounded-[24px] bg-creme" />}>
             <FormulaireDemande initial={{ source: "accueil-formulaire" }} lieux={lieuxPourFormulaire(langue)} langue={langue} />
           </Suspense>
-        </div>
-      </section>
-
-      {/* Bandeau des partenaires qui défilent, sous le formulaire */}
-      <section aria-label={t("Nos partenaires", "Our partners")} className="hidden bg-brun-nuit sm:block">
-        <div className={`${conteneur} pb-12 pt-8`}>
-          <BandeauPartenaires />
         </div>
       </section>
 
