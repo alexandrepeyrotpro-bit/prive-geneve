@@ -108,7 +108,6 @@ export const VENUES: Venue[] = [
     teinte: "#d5c2a6",
     photos: [
       { src: "/lieux/mu/salle-tables.jpg", alt: "La salle de MÙ, tables dressées et fauteuils orange" },
-      { src: "/lieux/mu/salle.jpg", alt: "La salle de MÙ, orchidées et fauteuils orange" },
       { src: "/lieux/mu/couverture.jpg", alt: "Grande tablée dressée aux chandelles chez MÙ" },
       { src: "/lieux/mu/plat.jpg", alt: "Pièce de bœuf dressée à l'assiette chez MÙ" },
       { src: "/lieux/mu/chef.jpg", alt: "Le chef de MÙ en cuisine" },
@@ -301,11 +300,10 @@ export const VENUES: Venue[] = [
     horaires: "Du lundi au samedi, à midi (jusqu'à 16 h 30) ou le soir (jusqu'à 2 h). Le dimanche, uniquement en privatisation complète",
     photos: [
       { src: "/lieux/le-bolero/salle.jpg", alt: "La salle du Boléro, grandes tables hautes, suspensions et fleurs" },
-      { src: "/lieux/le-bolero/salle-2.jpg", alt: "Tables hautes devant les baies vitrées du Boléro" },
       { src: "/lieux/le-bolero/calamars.jpg", alt: "Calamars frits, panisses et verre de blanc au Boléro" },
       { src: "/lieux/le-bolero/bruschetta.jpg", alt: "Planche de bruschettas tomate, burrata et pesto au Boléro" },
-      { src: "/lieux/le-bolero/houmous.jpg", alt: "Houmous et chips de pain grillé au Boléro" },
       { src: "/lieux/le-bolero/burger.jpg", alt: "Burger, frites et bière pression au Boléro" },
+      { src: "/lieux/le-bolero/houmous.jpg", alt: "Houmous et chips de pain grillé au Boléro" },
     ],
     teinte: "#d6c4a8",
     fictif: false,
@@ -398,7 +396,6 @@ export const VENUES: Venue[] = [
     occasions: ["entreprise", "anniversaire"],
     photos: [
       { src: "/lieux/silex/salle.jpg", alt: "Banquette en velours orange et mur de bouteilles chez Silex" },
-      { src: "/lieux/silex/table.jpg", alt: "Table dressée devant la banquette orange de Silex" },
       { src: "/lieux/silex/viande-sauce.jpg", alt: "Pièce de bœuf tranchée nappée de sauce chez Silex" },
       { src: "/lieux/silex/chimichurri.jpg", alt: "Viande grillée et chimichurri sur planche chez Silex" },
       { src: "/lieux/silex/planche.jpg", alt: "Planche de viande, sauce et vin rouge chez Silex" },
