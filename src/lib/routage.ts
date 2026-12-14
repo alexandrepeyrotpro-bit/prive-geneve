@@ -9,6 +9,8 @@
  * - Type d'établissement coché : bar → bars à cocktails ; gastronomique → cuisine gastronomique ;
  *   brasserie → brasseries et bistros ; restaurant → tout sauf les bars. Festif, terrasse et lieu
  *   atypique ne sont pas encore renseignés sur les fiches : ils n'excluent aucun lieu.
+ * - Salle privée (14 déc. 2026) : critère qui s'ajoute aux autres (pas un « ou ») : seuls les lieux
+ *   avec une salle privée restent.
  * - Capacité : un lieu est exclu seulement si sa capacité est confirmée et trop petite.
  */
 export type LieuCritere = {
@@ -20,6 +22,8 @@ export type LieuCritere = {
   occasions: string[];
   capaciteMax: number;
   capacitesValidees?: boolean;
+  /** Le lieu a une salle privée (liste SALLES_PRIVEES de venues.ts). */
+  sallePrivee?: boolean;
   couverture?: { src: string; alt: string };
 };
 
@@ -40,11 +44,13 @@ const TYPES: Record<string, (v: LieuCritere) => boolean> = {
 export function lieuxCorrespondants<T extends LieuCritere>(lieux: T[], c: Criteres): T[] {
   const cuisines = c.cuisines ?? [];
   const types = (c.types ?? []).filter((t) => t in TYPES);
+  const sallePrivee = (c.types ?? []).includes("salle-privee");
   const invites = c.invites && Number.isFinite(c.invites) ? c.invites : 0;
 
   return lieux.filter(
     (v) =>
       (!c.occasion || c.occasion === "autre" || v.occasions.includes(c.occasion)) &&
+      (!sallePrivee || v.sallePrivee) &&
       !(v.capacitesValidees && v.capaciteMax > 0 && invites > v.capaciteMax) &&
       (cuisines.length === 0 ||
         cuisines.includes(v.cuisine) ||

@@ -6,7 +6,7 @@ import Form from "next/form";
 import { localiser, type Venue } from "@/lib/venues";
 import { occasionLabel } from "@/lib/occasions";
 import { Suspense } from "react";
-import { CUISINES, VENUES, estALaUne, libelleCuisine, lieuxALaUneDabord } from "@/lib/venues";
+import { CUISINES, VENUES, aSallePrivee, estALaUne, libelleCuisine, lieuxALaUneDabord } from "@/lib/venues";
 import { getLangue } from "@/lib/langue";
 import { alternates, lien, tr, type Langue } from "@/lib/i18n";
 import { JsonLd, listeLieux, openGraph } from "@/lib/seo";
@@ -75,15 +75,20 @@ async function LieuxFiltres({
   langue,
 }: Pick<PageProps<"/[lang]/lieux">, "searchParams"> & { langue: Langue }) {
   const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
-  const { cuisine: brut, q: brutQ } = await searchParams;
+  const { cuisine: brut, q: brutQ, salle: brutSalle } = await searchParams;
+  /** Filtre « Salle privée » (14 déc. 2026) : ?salle=privee, cumulable avec la cuisine et la recherche. */
+  const sallePrivee = brutSalle === "privee";
   const cuisine =
     typeof brut === "string" && libelleCuisine(brut) ? brut : undefined;
   const recherche = typeof brutQ === "string" ? brutQ.trim().slice(0, 80) : "";
-  const lieux = VENUES.filter((v) => (!cuisine || v.cuisine === cuisine) && correspond(v, recherche));
+  const lieux = VENUES.filter(
+    (v) => (!cuisine || v.cuisine === cuisine) && (!sallePrivee || aSallePrivee(v)) && correspond(v, recherche),
+  );
   /** Lien d'un filtre de cuisine qui garde la recherche en cours. */
-  const lienCuisine = (c?: string) => {
+  const lienCuisine = (c?: string, salle = sallePrivee) => {
     const p = new URLSearchParams();
     if (c) p.set("cuisine", c);
+    if (salle) p.set("salle", "privee");
     if (recherche) p.set("q", recherche);
     const qs = p.toString();
     return lien(langue, `/lieux${qs ? `?${qs}` : ""}`);
@@ -113,6 +118,7 @@ async function LieuxFiltres({
           className="min-w-0 flex-1 bg-transparent py-2 text-[16px] text-brun outline-none placeholder:text-texte-doux/80"
         />
         {cuisine ? <input type="hidden" name="cuisine" value={cuisine} /> : null}
+        {sallePrivee ? <input type="hidden" name="salle" value="privee" /> : null}
         <button type="submit" className="shrink-0 rounded-[24px] bg-creme px-5 py-2.5 text-[14px] font-semibold text-brun hover:bg-sable bouton-pop">
           {t("Rechercher", "Search")}
         </button>
@@ -151,10 +157,24 @@ async function LieuxFiltres({
             </li>
           ))}
         </ul>
+        <span className="mt-2 text-[13px] font-semibold text-etiquette">{t("Espace", "Space")}</span>
+        <ul className="flex flex-wrap gap-2">
+          <li>
+            <Link
+              href={lienCuisine(cuisine, !sallePrivee)}
+              scroll={false}
+              aria-pressed={sallePrivee}
+              className={sallePrivee ? pastilleActive : pastilleInactive}
+            >
+              {sallePrivee ? "✓ " : ""}
+              {t("Salle privée", "Private room")}
+            </Link>
+          </li>
+        </ul>
         <p className="text-[13px] text-texte-doux" aria-live="polite">
           {langue === "en"
-            ? `${lieux.length} venue${lieux.length > 1 ? "s" : ""}${cuisine ? ` · ${libelleCuisine(cuisine, "en")}` : ""}`
-            : `${lieux.length} lieu${lieux.length > 1 ? "x" : ""}${cuisine ? ` · cuisine ${libelleCuisine(cuisine)?.toLowerCase()}` : ""}`}
+            ? `${lieux.length} venue${lieux.length > 1 ? "s" : ""}${cuisine ? ` · ${libelleCuisine(cuisine, "en")}` : ""}${sallePrivee ? " · private room" : ""}`
+            : `${lieux.length} lieu${lieux.length > 1 ? "x" : ""}${cuisine ? ` · cuisine ${libelleCuisine(cuisine)?.toLowerCase()}` : ""}${sallePrivee ? " · salle privée" : ""}`}
           {recherche ? ` · « ${recherche} »` : ""}
           {recherche ? (
             <>
@@ -171,7 +191,7 @@ async function LieuxFiltres({
         <>
           <CompteurApparitions
             lieux={lieux.map((v) => v.slug)}
-            criteres={cuisine || recherche ? `${cuisine ?? ""}|${recherche.toLowerCase()}` : ""}
+            criteres={cuisine || recherche || sallePrivee ? `${cuisine ?? ""}|${recherche.toLowerCase()}${sallePrivee ? "|salle-privee" : ""}` : ""}
           />
           <Grille lieux={lieux} langue={langue} />
         </>
