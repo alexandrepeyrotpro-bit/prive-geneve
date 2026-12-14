@@ -17,11 +17,9 @@ export const FORMULES: Formule[] = [
 export const OFFRE = {
   /** Offre de lancement : premiers mois offerts, sans engagement. */
   moisOfferts: 3,
-  /** Paiement annuel uniquement. */
-  dureeMois: 12,
+  /** Paiement mois par mois (Alexandre, 14 déc. 2026). */
+  preavisMois: 2,
   /** Shooting Akesso compris dans Grand Cru. */
   photosLieu: 5,
   photosPlats: 10,
 };
-
-export const prixAnnuel = (f: Formule) => f.prixMensuelCHF * OFFRE.dureeMois;
