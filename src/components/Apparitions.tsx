@@ -30,11 +30,20 @@ export function Apparitions() {
       { rootMargin: "0px 0px -8% 0px" },
     );
 
+    // Éléments déjà vus par CET effet. Un ancien effet (page précédente) a pu préparer des blocs
+    // de la nouvelle page pendant la navigation, puis être débranché : on les reprend ici,
+    // sinon ils restent invisibles (bug de la fiche Alma, 14 déc. 2026).
+    const vus = new WeakSet<Element>();
+
     const preparer = () => {
       const hauteur = window.innerHeight;
       for (const el of main.querySelectorAll<HTMLElement>(CIBLES)) {
-        if (el.dataset.apparition) continue;
-        el.dataset.apparition = "1";
+        if (vus.has(el)) continue;
+        vus.add(el);
+        if (el.classList.contains("apparition")) {
+          if (!el.classList.contains("apparu")) observateur.observe(el);
+          continue;
+        }
         // Un seul niveau d'animation : pas d'élément animé dans un bloc déjà animé.
         if (el.parentElement?.closest(".apparition")) continue;
         if (el.getBoundingClientRect().top < hauteur) continue;
