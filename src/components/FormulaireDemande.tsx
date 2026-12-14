@@ -5,7 +5,7 @@ import Image from "next/image";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
-import { AFFICHER_ANIMATIONS, ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, libelle } from "@/lib/occasions";
+import { AFFICHER_ANIMATIONS, ANIMATIONS, BESOINS, BOISSONS, BUDGETS, FORMATS, PRIVATISATIONS, REGIMES, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, libelle } from "@/lib/occasions";
 import { lien, tr, type Langue } from "@/lib/i18n";
 import { BoutonEnvoi, Champ, ChampPiege, classeSaisie, useFocusErreur, useFocusSucces } from "./champs";
 import { ChampSuivi } from "./Suivi";
@@ -35,6 +35,8 @@ export function FormulaireDemande({
   const refForm = useFocusErreur(etat.cle);
   const refSucces = useFocusSucces(etat.statut === "succes");
   const [criteres, setCriteres] = useState<Criteres>(() => criteresDe(initial, etat.valeurs));
+  /** Cases que le client a cochées ou décochées lui-même dans la liste des restaurants (le reste suit le choix par défaut). */
+  const [choixManuels, setChoixManuels] = useState<Record<string, boolean>>({});
 
   // Brouillon : ce que le client a saisi le suit s'il ouvre la fiche d'un restaurant (même onglet, sans cookie).
   useEffect(() => {
@@ -59,8 +61,8 @@ export function FormulaireDemande({
         <h2 className="text-[26px] font-bold text-brun">{t("C'est parti !", "Here we go!")}</h2>
         <p className="max-w-[560px] text-[16px] text-texte-doux">
           {t(
-            "Les lieux sont en train de dresser la table (dans leur tête, pour l'instant). Nous transmettons votre demande à ceux qui correspondent à votre événement, et vous recevez leurs offres par e-mail ou par téléphone.",
-            "The venues are already setting the table (in their heads, for now). We pass your request on to the ones that fit your event, and their offers reach you by email or phone.",
+            "Les lieux sont en train de dresser la table (dans leur tête, pour l'instant). Votre demande part aux restaurants que vous avez choisis, et vous recevez leurs offres par e-mail ou par téléphone.",
+            "The venues are already setting the table (in their heads, for now). Your request goes to the restaurants you picked, and their offers reach you by email or phone.",
           )}
         </p>
         <Link href={lien(langue, "/lieux")} className="text-[15px] font-semibold text-brun underline underline-offset-4">
@@ -73,14 +75,17 @@ export function FormulaireDemande({
   const v = { ...initial, ...etat.valeurs } as Record<string, string | undefined>;
   const e = etat.erreurs ?? {};
   const dateMin = dateMinimaleEvenement();
-  const lieuxChoisis = (v.lieu ?? "").split(",").filter(Boolean);
-  const correspondants = lieuxChoisis.length > 0 || !lieux ? [] : lieuxCorrespondants(lieux, criteres);
-  /** Demande venue de la fiche d'un lieu : le lieu est fixé, pas d'autre choix de lieu. */
-  const lieuFixe = lieuxChoisis.length > 0;
-  const nomsLieux = lieuxChoisis.map((slug) => lieux?.find((l) => l.slug === slug)?.nom ?? slug);
+  // Lieu venu d'une fiche (?lieu=…) : en tête de liste et coché, mais la demande part aussi aux autres
+  // restaurants qui correspondent (14 déc. 2026 : plus de demande à un seul restaurant).
+  const preferes = (initial.lieu ?? "").split(",").filter(Boolean);
+  const proposes = lieux ? listeProposee(lieux, criteres, preferes) : [];
+  const estCoche = (slug: string, rang: number) => choixManuels[slug] ?? rang < COCHES_PAR_DEFAUT;
+  const nbCoches = proposes.filter((l, i) => estCoche(l.slug, i)).length;
   const cuisinesChoisies = (v.cuisines ?? "").split(",").filter(Boolean);
   const typesChoisis = (v.types_etablissement ?? "").split(",").filter(Boolean);
   const animationsChoisies = (v.animations ?? "").split(",").filter(Boolean);
+  const regimesChoisis = (v.regimes ?? "").split(",").filter(Boolean);
+  const besoinsChoisis = (v.besoins ?? "").split(",").filter(Boolean);
   const invalide = (nom: string) =>
     e[nom] ? { "aria-invalid": true, "aria-describedby": `${nom}-erreur` } : {};
 
@@ -166,25 +171,13 @@ export function FormulaireDemande({
             ))}
           </select>
         </Champ>
-        {/* Lieu venu d'une fiche (?lieu=…) : fixé, affiché, sans autre choix de lieu. */}
-        {lieuxChoisis.map((slug) => (
-          <input key={slug} type="hidden" name="lieu" value={slug} />
-        ))}
-        {lieuFixe ? (
-          <div className="flex flex-col gap-1 sm:col-span-2">
-            <span className="text-[14px] font-semibold text-brun">{t("Lieu", "Venue")}</span>
-            <p className="rounded-xl bg-creme px-4 py-3 text-[16px] font-semibold text-brun">{nomsLieux.join(", ")}</p>
-          </div>
-        ) : null}
-        {lieuFixe ? null : (
         <ChoixMultiples
-            legende={t("Type de cuisine (facultatif, plusieurs choix possibles)", "Type of cuisine (optional, pick as many as you like)")}
-            nom="cuisines"
-            options={CUISINES_DEMANDE}
-            langue={langue}
-            choisis={cuisinesChoisies}
-          />
-        )}
+          legende={t("Type de cuisine (facultatif, plusieurs choix possibles)", "Type of cuisine (optional, pick as many as you like)")}
+          nom="cuisines"
+          options={CUISINES_DEMANDE}
+          langue={langue}
+          choisis={cuisinesChoisies}
+        />
 {AFFICHER_ANIMATIONS ? (
         <ChoixMultiples
           legende={t("Animations et services (facultatif, plusieurs choix possibles)", "Entertainment and extras (optional, pick as many as you like)")}
@@ -194,15 +187,73 @@ export function FormulaireDemande({
           choisis={animationsChoisies}
         />
         ) : null}
-        {lieuFixe ? null : (
         <ChoixMultiples
-            legende={t("Type d'établissement (facultatif, plusieurs choix possibles)", "Type of venue (optional, pick as many as you like)")}
-            nom="types_etablissement"
-            options={TYPES_ETABLISSEMENT}
-            langue={langue}
-            choisis={typesChoisis}
-          />
-        )}
+          legende={t("Type d'établissement (facultatif, plusieurs choix possibles)", "Type of venue (optional, pick as many as you like)")}
+          nom="types_etablissement"
+          options={TYPES_ETABLISSEMENT}
+          langue={langue}
+          choisis={typesChoisis}
+        />
+        <p className="text-[15px] font-semibold text-brun sm:col-span-2">
+          {t("Pour que les restaurants vous fassent une offre sans devoir vous rappeler", "So the restaurants can send you an offer without having to call you back")}
+        </p>
+        <Champ libelle={t("Format", "Format")} nom="format" erreur={e.format}>
+          <select id="format" name="format" defaultValue={v.format ?? ""} className={classeSaisie} {...invalide("format")}>
+            <option value="" disabled>
+              {t("Choisir…", "Choose…")}
+            </option>
+            {FORMATS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {libelle(o, langue)}
+              </option>
+            ))}
+          </select>
+        </Champ>
+        <Champ libelle={t("Boissons", "Drinks")} nom="boissons">
+          <select id="boissons" name="boissons" defaultValue={v.boissons ?? ""} className={classeSaisie}>
+            <option value="">{t("Choisir… (facultatif)", "Choose… (optional)")}</option>
+            {BOISSONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {libelle(o, langue)}
+              </option>
+            ))}
+          </select>
+        </Champ>
+        <div className="grid grid-cols-2 gap-3">
+          <Champ libelle={t("Arrivée vers", "Arrival around")} nom="heure_debut">
+            <input id="heure_debut" name="heure_debut" type="time" step={900} defaultValue={v.heure_debut} className={classeSaisie} />
+          </Champ>
+          <Champ libelle={t("Fin vers", "Ends around")} nom="heure_fin">
+            <input id="heure_fin" name="heure_fin" type="time" step={900} defaultValue={v.heure_fin} className={classeSaisie} />
+          </Champ>
+        </div>
+        <Champ libelle={t("Privatisation", "Privacy")} nom="privatisation">
+          <select id="privatisation" name="privatisation" defaultValue={v.privatisation ?? ""} className={classeSaisie}>
+            <option value="">{t("Choisir… (facultatif)", "Choose… (optional)")}</option>
+            {PRIVATISATIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {libelle(o, langue)}
+              </option>
+            ))}
+          </select>
+        </Champ>
+        <Champ libelle={t("Dont enfants (facultatif)", "Of which children (optional)")} nom="enfants">
+          <input id="enfants" name="enfants" type="number" min={0} max={2000} inputMode="numeric" placeholder="0" defaultValue={v.enfants} className={classeSaisie} />
+        </Champ>
+        <ChoixMultiples
+          legende={t("Régimes alimentaires (facultatif)", "Dietary needs (optional)")}
+          nom="regimes"
+          options={REGIMES}
+          langue={langue}
+          choisis={regimesChoisis}
+        />
+        <ChoixMultiples
+          legende={t("Sur place, il nous faut… (facultatif)", "On the night we need… (optional)")}
+          nom="besoins"
+          options={BESOINS}
+          langue={langue}
+          choisis={besoinsChoisis}
+        />
         <Champ
           libelle={t("Votre événement en quelques mots", "Your event in a few words")}
           nom="envies"
@@ -231,11 +282,21 @@ export function FormulaireDemande({
         <Champ libelle={t("Téléphone", "Phone")} nom="telephone" erreur={e.telephone}>
           <input id="telephone" name="telephone" type="tel" autoComplete="tel" placeholder="+41 79 000 00 00" defaultValue={v.telephone} className={classeSaisie} {...invalide("telephone")} />
         </Champ>
+        <Champ libelle={t("Entreprise (si c'est un événement pro)", "Company (for a work event)")} nom="entreprise" className="sm:col-span-2">
+          <input id="entreprise" name="entreprise" autoComplete="organization" defaultValue={v.entreprise} className={classeSaisie} />
+        </Champ>
       </fieldset>
 
-      {lieuFixe || !lieux ? null : (
-        <LieuxQuiCorrespondent lieux={correspondants} criteres={criteres} langue={langue} />
-      )}
+      {lieux ? (
+        <LieuxQuiCorrespondent
+          lieux={proposes}
+          criteres={criteres}
+          langue={langue}
+          estCoche={estCoche}
+          nbCoches={nbCoches}
+          basculer={(slug, coche) => setChoixManuels((c) => ({ ...c, [slug]: coche }))}
+        />
+      ) : null}
 
       <div className="flex flex-col gap-2">
         <label className="flex items-start gap-3 text-[14px] text-texte-doux">
@@ -250,13 +311,11 @@ export function FormulaireDemande({
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
         <BoutonEnvoi enCours={enCours} texteEnCours={t("Envoi en cours…", "Sending…")}>
-          {lieuFixe
-            ? t("Envoyer, et que la fête commence !", "Send it, and let the party begin!")
-            : correspondants.length === 1
-              ? t("Envoyer ma demande à cet établissement", "Send my request to this venue")
-              : correspondants.length > 1
-                ? t(`Envoyer ma demande à ces ${correspondants.length} établissements`, `Send my request to these ${correspondants.length} venues`)
-                : t("Envoyer ma demande", "Send my request")}
+          {nbCoches === 1
+            ? t("Contacter ce restaurant", "Contact this restaurant")
+            : nbCoches > 1
+              ? t(`Contacter ces ${nbCoches} restaurants`, `Contact these ${nbCoches} restaurants`)
+              : t("Envoyer ma demande", "Send my request")}
         </BoutonEnvoi>
         <p className="text-[13px] text-texte-doux">
           {t("Gratuit, sans engagement et sans mal de crâne.", "Free, no strings attached and no hangover.")}
@@ -267,7 +326,15 @@ export function FormulaireDemande({
 }
 
 const CLE_BROUILLON = "tchin-brouillon-demande";
-const CHAMPS_BROUILLON = ["occasion", "date", "invites", "budget", "envies", "prenom", "nom", "email", "telephone"];
+/** Nombre de restaurants cochés d'office dans la liste (le client peut en cocher d'autres ou en décocher). */
+const COCHES_PAR_DEFAUT = 5;
+
+/** Lieux venus d'une fiche en tête (même s'ils ne cochent pas tous les critères), puis ceux qui correspondent. */
+function listeProposee(lieux: LieuCritere[], criteres: Criteres, preferes: string[]): LieuCritere[] {
+  const enTete = preferes.map((s) => lieux.find((l) => l.slug === s)).filter((l): l is LieuCritere => !!l);
+  return [...enTete, ...lieuxCorrespondants(lieux, criteres).filter((l) => !preferes.includes(l.slug))];
+}
+const CHAMPS_BROUILLON = ["occasion", "date", "invites", "budget", "format", "boissons", "heure_debut", "heure_fin", "privatisation", "enfants", "envies", "prenom", "nom", "email", "telephone", "entreprise"];
 
 function sauverBrouillon(form: HTMLFormElement) {
   try {
@@ -301,17 +368,24 @@ function criteresDe(initial: ValeursDemande, valeurs?: Record<string, string>): 
 
 /**
  * Restaurants qui correspondent aux critères, affichés sous le formulaire et mis à jour à chaque choix
- * (13 déc. 2026). La demande part à tous ; un clic sur un restaurant ouvre sa fiche pour lui écrire à lui seul.
+ * (13 déc. 2026). 14 déc. 2026 : chaque restaurant a une case (les 5 premiers cochés d'office) et la demande
+ * part, en un clic, à tous ceux qui sont cochés ; plus de demande à un seul restaurant via sa fiche.
  * Chaque restaurant affiché compte comme « proposé » dans son espace, une fois par visite et par jeu de critères.
  */
 function LieuxQuiCorrespondent({
   lieux,
   criteres,
   langue,
+  estCoche,
+  nbCoches,
+  basculer,
 }: {
   lieux: LieuCritere[];
   criteres: Criteres;
   langue: Langue;
+  estCoche: (slug: string, rang: number) => boolean;
+  nbCoches: number;
+  basculer: (slug: string, coche: boolean) => void;
 }) {
   const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
   const cle = useMemo(() => {
@@ -321,17 +395,14 @@ function LieuxQuiCorrespondent({
 
   return (
     <section aria-live="polite" className="flex flex-col gap-4">
-      {lieux.map((l) => (
-        <input key={l.slug} type="hidden" name="lieux_proposes" value={l.slug} />
-      ))}
       <CompteurApparitions lieux={lieux.map((l) => l.slug)} criteres={cle} />
       <div className="flex flex-col gap-1">
         <h3 className="text-[20px] font-bold text-brun">
           {lieux.length === 0
-            ? t("Aucun établissement ne correspond… pour l'instant", "No venue matches… yet")
+            ? t("Aucun restaurant ne correspond… pour l'instant", "No restaurant matches… yet")
             : lieux.length === 1
-              ? t("Cet établissement correspond à votre demande", "This venue matches your request")
-              : t(`Ces ${lieux.length} établissements correspondent à votre demande`, `These ${lieux.length} venues match your request`)}
+              ? t("Ce restaurant correspond à votre demande", "This restaurant matches your request")
+              : t(`Ces ${lieux.length} restaurants correspondent à votre demande`, `These ${lieux.length} restaurants match your request`)}
         </h3>
         <p className="text-[14px] text-texte-doux">
           {lieux.length === 0
@@ -339,44 +410,73 @@ function LieuxQuiCorrespondent({
                 "Envoyez quand même votre demande : nous cherchons pour vous, y compris hors de notre sélection.",
                 "Send your request anyway: we'll look for you, even beyond our selection.",
               )
-            : lieux.length === 1
-              ? t(
-                  "Envoyez-lui votre demande avec le bouton ci-dessous, ou cliquez dessus pour voir sa fiche.",
-                  "Send it your request with the button below, or click it to see its page.",
-                )
-              : t(
-                  `Cliquez sur l'établissement qui vous plaît pour lui envoyer une demande, ou envoyez votre demande à ces ${lieux.length} établissements avec le bouton ci-dessous.`,
-                  `Click the venue you like to send it a request, or send your request to all ${lieux.length} venues with the button below.`,
-                )}
+            : t(
+                "Une seule demande, plusieurs offres : elle part à tous les restaurants cochés. Décochez ceux qui ne vous tentent pas.",
+                "One request, several offers: it goes to every restaurant ticked. Untick the ones you don't fancy.",
+              )}
         </p>
       </div>
       {lieux.length > 0 ? (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {lieux.map((l) => (
-            <li key={l.slug}>
-              <Link href={lien(langue, `/lieux/${l.slug}`)} className="group flex flex-col gap-2">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-taupe">
-                  {l.couverture ? (
-                    <Image
-                      src={l.couverture.src}
-                      alt={l.couverture.alt}
-                      fill
-                      sizes="(min-width: 640px) 240px, 45vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          {lieux.map((l, i) => {
+            const coche = estCoche(l.slug, i);
+            return (
+              <li key={l.slug} className="flex flex-col gap-1">
+                <label className="group flex cursor-pointer flex-col gap-2">
+                  <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-taupe transition-opacity ${coche ? "" : "opacity-45"}`}>
+                    {l.couverture ? (
+                      <Image
+                        src={l.couverture.src}
+                        alt={l.couverture.alt}
+                        fill
+                        sizes="(min-width: 640px) 240px, 45vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    ) : null}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute right-2 top-2 flex size-8 items-center justify-center rounded-full text-[17px] font-bold shadow-[0_2px_10px_rgba(0,0,0,0.6)] transition-colors ${coche ? "bg-brun text-creme" : "bg-black/55 text-transparent ring-2 ring-white/70"}`}
+                    >
+                      ✓
+                    </span>
+                  </div>
+                  <span className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      name="lieu"
+                      value={l.slug}
+                      checked={coche}
+                      onChange={(ev) => basculer(l.slug, ev.target.checked)}
+                      className="sr-only"
                     />
-                  ) : null}
-                </div>
-                <span className="flex flex-col">
-                  <span className="text-[15px] font-semibold text-brun group-hover:underline group-hover:underline-offset-4">{l.nom}</span>
-                  <span className="text-[13px] text-texte-doux">
-                    {l.type}
-                    {l.quartier ? ` · ${l.quartier}` : ""}
+                    <span className="flex flex-col">
+                      <span className="text-[15px] font-semibold text-brun group-has-[:focus-visible]:underline">{l.nom}</span>
+                      <span className="text-[13px] text-texte-doux">
+                        {l.type}
+                        {l.quartier ? ` · ${l.quartier}` : ""}
+                      </span>
+                    </span>
                   </span>
-                </span>
-              </Link>
-            </li>
-          ))}
+                </label>
+                <Link
+                  href={lien(langue, `/lieux/${l.slug}`)}
+                  target="_blank"
+                  className="self-start text-[13px] text-texte-doux underline underline-offset-4 hover:text-brun"
+                >
+                  {t("Voir la fiche", "See the page")}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
+      ) : null}
+      {lieux.length > 0 && nbCoches === 0 ? (
+        <p className="text-[13px] text-texte-doux">
+          {t(
+            "Aucun restaurant coché : nous lirons votre demande et chercherons pour vous.",
+            "No restaurant ticked: we'll read your request and look for you.",
+          )}
+        </p>
       ) : null}
     </section>
   );
