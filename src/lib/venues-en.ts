@@ -16,25 +16,6 @@ export type VenueEn = {
 };
 
 export const VENUES_EN: Record<string, VenueEn> = {
-  "l-odeon": {
-    type: "Brasserie",
-    accroche: "A grand brasserie to book in full or room by room.",
-    description:
-      "Banquettes, mirrors and long tables: a brasserie made for birthdays and company dinners alike. Book the whole place for the evening, or the upstairs room for smaller groups.",
-    espaces: ["Main dining room", "Upstairs lounge"],
-    menus: [
-      { nom: "Brasserie menu", detail: "Starter, main, dessert, aperitif included" },
-      { nom: "Prestige menu", detail: "Four courses, wine pairing" },
-    ],
-    couverture: "L'Odéon's dining room set for dinner, stone wall and vintage posters",
-    photos: [
-      "Guests around a long table at L'Odéon, wine and starters to share",
-      "Ravioli in broth with fresh chives at L'Odéon",
-      "Homemade pâté en croûte and pickles at L'Odéon",
-      "Green asparagus and shoots on slate at L'Odéon",
-      "Friends sharing a meal at L'Odéon, glasses of white wine",
-    ],
-  },
   mu: {
     type: "Restaurant",
     accroche: "A chef's table for more intimate private dinners.",
@@ -92,35 +73,6 @@ export const VENUES_EN: Record<string, VenueEn> = {
       "Glasses of red wine and a cut of meat served at La Chaumière",
       "Grilled meat sliced on a board at La Chaumière",
       "Fine-dining plate at La Chaumière",
-    ],
-  },
-  "le-patio": {
-    type: "Restaurant",
-    accroche: "Exposed stone, glass chandeliers and a cocktail bar.",
-    description:
-      "Stone walls, glass chandeliers, forest-green armchairs and a big cocktail bar: the whole restaurant can be booked for big nights out.",
-    espaces: ["The restaurant"],
-    menus: [{ nom: "Cocktail dinner", detail: "Savoury and sweet bites, two drinks" }],
-    photos: [
-      "Le Patio's bar and dining room, green armchairs and pendant lights",
-      "Le Patio's dining room set for dinner, stone walls and glass chandelier",
-      "Sauce poured at the table over roast poultry at Le Patio",
-      "Crayfish and vegetables with sauce at Le Patio",
-      "Truffle dish with foam at Le Patio",
-    ],
-  },
-  "le-patio-private": {
-    type: "Private lounge",
-    accroche: "A midnight-blue lounge, wine cellar and fireplace, all to yourselves.",
-    description:
-      "Le Patio's private lounge: midnight-blue velvet armchairs, a glass-walled wine cellar and a fireplace. Ideal for intimate tables, business dinners and small birthday parties.",
-    espaces: ["The Private"],
-    menus: [],
-    photos: [
-      "Le Patio Private: set table, midnight-blue armchairs and white flowers",
-      "Le Patio Private: round table and blue tableware",
-      "Le Patio Private's lounge, fireplace, candles and velvet armchair",
-      "Le Patio Private's lounge and its glass-walled wine cellar",
     ],
   },
   "les-trois-verres": {

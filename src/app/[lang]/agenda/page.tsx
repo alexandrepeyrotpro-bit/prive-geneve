@@ -60,7 +60,7 @@ async function ListeAgenda() {
           <>
             <JsonLd
               data={lignes.flatMap((e) =>
-                evenements(langue, { ...e, dates: [e.date] }, getVenue(e.lieu)?.nom ?? e.titre),
+                evenements(langue, { ...e, dates: [e.date] }, getVenue(e.lieu)?.nom ?? e.nomLieu ?? e.titre),
               )}
             />
           <ul className="flex flex-col gap-6">
@@ -70,7 +70,7 @@ async function ListeAgenda() {
               const mois = dateLongue(e.date, false, langue).split(" ")[1];
               return (
                 <li
-                  key={`${e.article}-${e.date}`}
+                  key={`${e.article ?? e.lieu}-${e.date}`}
                   className="grid grid-cols-[72px_1fr] gap-4 rounded-2xl bg-brun-nuit/70 p-4 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.7)] sm:grid-cols-[88px_1fr_120px] sm:gap-6 sm:p-5"
                 >
                   <time
@@ -84,19 +84,31 @@ async function ListeAgenda() {
                     <span className="text-[13px] text-etiquette">
                       {dateLongue(e.date, true, langue)} · {e.horaire}
                     </span>
-                    <Link href={lien(langue, `/blog/${e.article}`)} className="text-[20px] font-bold leading-tight text-brun hover:text-or">
-                      {e.titre}
-                    </Link>
-                    {venue && (
+                    {e.article ? (
+                      <Link href={lien(langue, `/blog/${e.article}`)} className="text-[20px] font-bold leading-tight text-brun hover:text-or">
+                        {e.titre}
+                      </Link>
+                    ) : (
+                      <span className="text-[20px] font-bold leading-tight text-brun">{e.titre}</span>
+                    )}
+                    {venue ? (
                       <Link href={lien(langue, `/lieux/${venue.slug}`)} className="text-[15px] font-semibold text-brun underline decoration-or decoration-2 underline-offset-4">
                         {venue.nom}
                       </Link>
+                    ) : (
+                      e.nomLieu && <span className="text-[15px] font-semibold text-brun">{e.nomLieu}</span>
                     )}
                     <p className="text-[15px] text-texte-doux">{e.resume}</p>
                   </div>
-                  <Link href={lien(langue, `/blog/${e.article}`)} className="relative hidden aspect-[4/5] overflow-hidden rounded-xl sm:block">
-                    <Image src={e.visuel.src} alt={e.visuel.alt} fill sizes="120px" className="object-cover" />
-                  </Link>
+                  {e.article ? (
+                    <Link href={lien(langue, `/blog/${e.article}`)} className="relative hidden aspect-[4/5] overflow-hidden rounded-xl sm:block">
+                      <Image src={e.visuel.src} alt={e.visuel.alt} fill sizes="120px" className="object-cover" />
+                    </Link>
+                  ) : (
+                    <div className="relative hidden aspect-[4/5] overflow-hidden rounded-xl sm:block">
+                      <Image src={e.visuel.src} alt={e.visuel.alt} fill sizes="120px" className="object-cover" />
+                    </div>
+                  )}
                 </li>
               );
             })}
