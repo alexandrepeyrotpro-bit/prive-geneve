@@ -44,9 +44,9 @@ pour savoir d'où viennent les leads.
 
 - **Contenu fictif** : tous les lieux (`src/lib/venues.ts`) sont des partenaires pressentis,
   marqués `fictif: true`. Le site affiche un bandeau « Contenu d'exemple » sur leurs fiches.
-  Capacités, prix, espaces et menus sont inventés (ceux de L'Odéon, MÙ, Alma et La Chaumière
+  Capacités, prix, espaces et menus sont inventés (ceux de MÙ, Alma et La Chaumière
   reprennent les chiffres de la maquette).
-- **Photos** : L'Odéon et La Chaumière ont de vraies photos Akesso (`public/lieux/<slug>/`,
+- **Photos** : La Chaumière a de vraies photos Akesso (`public/lieux/<slug>/`,
   redimensionnées à 1600 px ; Next.js sert ensuite du WebP/AVIF à la bonne taille). Les autres lieux
   et la vidéo d'ambiance de l'accueil gardent des aplats de couleur en attendant leurs shootings.
 - **Offre restaurants** (`src/lib/offre.ts`) : 100 CHF/mois, inscription gratuite pendant le mois

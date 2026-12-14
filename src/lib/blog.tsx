@@ -42,7 +42,10 @@ export type Evenement = {
   dates: string[];
   horaire: string;
   resume: string;
-  article: string;
+  /** Article de blog de la soirée (sans article : pas de lien). */
+  article?: string;
+  /** Nom affiché quand le lieu n'a pas (ou plus) de fiche sur le site. */
+  nomLieu?: string;
   visuel: Image;
 };
 
@@ -210,88 +213,6 @@ export const ARTICLES: Article[] = [
     ),
   },
   {
-    slug: "odeon-menu-de-noel",
-    titre: "L'Odéon se met sur son 31… le 18 décembre",
-    date: "2026-12-09",
-    resume:
-      "Le 18 décembre à 19 h 30, la brasserie du boulevard de Saint-Georges sert son menu de Noël : tarama, plateau de fruits de mer, volaille façon Rossini et omelette norvégienne.",
-    lieu: "l-odeon",
-    couverture: { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée, mur de pierre et affiches anciennes" },
-    visuels: [
-      { src: "/lieux/l-odeon/tablee.jpg", alt: "Convives autour d'une grande table à L'Odéon, vin et entrées à partager" },
-      { src: "/lieux/l-odeon/tablee-2.jpg", alt: "Repas partagé entre amis à L'Odéon, verres de vin blanc" },
-    ],
-    contenu: (
-      <>
-        <p>
-          Les fêtes approchent et <Link href="/lieux/l-odeon" className={lien}>L&apos;Odéon</Link> vous
-          garde une place à table. Le 18 décembre à 19 h 30, la brasserie genevoise (depuis 1903, tout de
-          même) se met en fête autour d&apos;un menu de fin d&apos;année. Nappes blanches, verres qui
-          tintent, et ce petit air de réveillon avant l&apos;heure.
-        </p>
-        <h2>Le menu de Noël</h2>
-        <ul>
-          <li>Tarama aux œufs de truite</li>
-          <li>Plateau de fruits de mer : huîtres, crevettes, carpaccio de Saint-Jacques, sashimi de daurade et condiments</li>
-          <li>Volaille de Miéral comme un Rossini, pommes dauphine à la truffe</li>
-          <li>Omelette norvégienne</li>
-        </ul>
-        <h2>Infos pratiques</h2>
-        <p>
-          Le 18 décembre à 19 h 30, uniquement sur réservation. Brasserie l&apos;Odéon, boulevard de
-          Saint-Georges 60, 1205 Genève. Réservation au 022 328 55 98.
-        </p>
-        <p>
-          Plutôt envie de la brasserie rien que pour votre équipe ou vos proches ?{" "}
-          <Link href="/lieux/l-odeon" className={lien}>L&apos;Odéon se privatise</Link> aussi.
-        </p>
-      </>
-    ),
-  },
-  {
-    slug: "patio-soiree-de-noel",
-    titre: "Le Patio fête Noël en grand (et avec de grands vins)",
-    date: "2026-12-09",
-    resume:
-      "Jeudi 17 décembre dès 19 h, Le Patio Rive Gauche sort le grand jeu : menu de Noël en sept temps, DJ Dolce Vita et votre plus belle bouteille à partager.",
-    lieu: "le-patio",
-    couverture: { src: "/lieux/le-patio/salle.jpg", alt: "La salle du Patio dressée, murs de pierre et lustre en verre" },
-    visuels: [
-      { src: "/blog/patio-noel/annonce.jpg", alt: "Affiche : Soirée de Noël du Patio et grands vins, jeudi 17 décembre dès 19 h" },
-      { src: "/blog/patio-noel/bouteille.jpg", alt: "Affiche : apportez votre plus belle bouteille à partager" },
-      { src: "/blog/patio-noel/c-est-ce-soir.jpg", alt: "Affiche : c'est ce soir, soirée de Noël du Patio, DJ Dolce Vita, 17 décembre" },
-    ],
-    contenu: (
-      <>
-        <p>
-          Gastronomie, grands vins et musique : le jeudi 17 décembre, dès 19 h,{" "}
-          <Link href="/lieux/le-patio" className={lien}>Le Patio</Link> organise sa soirée de Noël.
-          Aux platines, DJ Dolce Vita. Dans votre sac, votre plus belle bouteille : ici, on la partage.
-        </p>
-        <h2>Au menu</h2>
-        <ul>
-          <li><strong>Apéritif :</strong> sélection d&apos;huîtres du chef</li>
-          <li><strong>Amuse-bouche :</strong> caillette d&apos;escargot de Bourgogne</li>
-          <li><strong>Entrée :</strong> foie gras au coing, pain aux noisettes et aux fruits</li>
-          <li><strong>Deuxième entrée :</strong> noix de Saint-Jacques gratinées, sabayon au champagne</li>
-          <li><strong>Plat :</strong> autour de la pintade, légumes de Noël, écrasé de pommes de terre au diamant noir</li>
-          <li><strong>Fromage :</strong> vacherin et truffe noire</li>
-          <li><strong>Dessert :</strong> omelette norvégienne chocolat-mandarine flambée au Grand Marnier</li>
-        </ul>
-        <h2>Infos pratiques</h2>
-        <p>
-          Jeudi 17 décembre, dès 19 h. Le Patio Rive Gauche, boulevard Helvétique 19, 1207 Genève.
-          Réservation au +41 22 736 66 75.
-        </p>
-        <p>
-          Envie d&apos;une soirée rien qu&apos;à vous ? Le salon du{" "}
-          <Link href="/lieux/le-patio-private" className={lien}>Patio Private</Link> se privatise pour vos
-          dîners de fin d&apos;année.
-        </p>
-      </>
-    ),
-  },
-  {
     slug: "bolero-ouvert-le-samedi",
     titre: "Le Boléro ouvre ses portes le samedi (mais pas pour longtemps)",
     date: "2026-12-09",
@@ -372,8 +293,8 @@ export const EVENEMENTS: Evenement[] = [
     dates: ["2026-12-18"],
     horaire: "19 h 30, sur réservation",
     resume: "Tarama, plateau de fruits de mer, volaille façon Rossini, omelette norvégienne.",
-    article: "odeon-menu-de-noel",
-    visuel: { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée" },
+    nomLieu: "L'Odéon",
+    visuel: { src: "/agenda/odeon-noel.jpg", alt: "La salle de L'Odéon dressée" },
   },
   {
     titre: "Christmas Eve au Boléro",
@@ -390,8 +311,8 @@ export const EVENEMENTS: Evenement[] = [
     dates: ["2026-12-17"],
     horaire: "dès 19 h",
     resume: "Menu de Noël en sept temps, DJ Dolce Vita, votre plus belle bouteille à partager.",
-    article: "patio-soiree-de-noel",
-    visuel: { src: "/blog/patio-noel/annonce.jpg", alt: "Affiche de la soirée de Noël du Patio" },
+    nomLieu: "Le Patio Rive Gauche",
+    visuel: { src: "/agenda/patio-noel.jpg", alt: "Affiche de la soirée de Noël du Patio" },
   },
 ];
 
@@ -418,7 +339,7 @@ export function localiserArticle(a: Article, langue: Langue): Article {
 
 /** Soirée de l'agenda dans la langue de la page. */
 export function localiserEvenement(e: Evenement, langue: Langue): Evenement {
-  const en = langue === "en" ? EVENEMENTS_EN[e.article] : undefined;
+  const en = langue === "en" ? EVENEMENTS_EN[e.article ?? e.lieu] : undefined;
   if (!en) return e;
   return { ...e, titre: en.titre, horaire: en.horaire, resume: en.resume, visuel: { ...e.visuel, alt: en.alt } };
 }

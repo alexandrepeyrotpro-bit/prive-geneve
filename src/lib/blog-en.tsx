@@ -161,82 +161,6 @@ export const ARTICLES_EN: Record<string, ArticleEn> = {
       </>
     ),
   },
-  "odeon-menu-de-noel": {
-    titre: "L'Odéon puts on its glad rags… on 18 December",
-    resume:
-      "On 18 December at 7.30 pm, the brasserie on boulevard de Saint-Georges serves its Christmas menu: trout roe tarama, a seafood platter, Rossini-style poultry and baked Alaska.",
-    alts: {
-      "/lieux/l-odeon/salle.jpg": "L'Odéon's dining room set for dinner, stone wall and vintage posters",
-      "/lieux/l-odeon/tablee.jpg": "Guests around a long table at L'Odéon, wine and starters to share",
-      "/lieux/l-odeon/tablee-2.jpg": "Friends sharing a meal at L'Odéon, glasses of white wine",
-    },
-    contenu: (
-      <>
-        <p>
-          The holidays are coming and <Link href="/en/lieux/l-odeon" className={lien}>L&apos;Odéon</Link>{" "}
-          is saving you a seat. On 18 December at 7.30 pm, the Geneva brasserie (going since 1903, no
-          less) celebrates with an end-of-year menu. White tablecloths, clinking glasses and that
-          New Year&apos;s Eve feeling, a little early.
-        </p>
-        <h2>The Christmas menu</h2>
-        <ul>
-          <li>Tarama with trout roe</li>
-          <li>Seafood platter: oysters, prawns, scallop carpaccio, sea bream sashimi and condiments</li>
-          <li>Miéral poultry Rossini-style, truffle pommes dauphine</li>
-          <li>Baked Alaska</li>
-        </ul>
-        <h2>Practical info</h2>
-        <p>
-          18 December at 7.30 pm, by reservation only. Brasserie l&apos;Odéon, boulevard de
-          Saint-Georges 60, 1205 Geneva. Bookings on 022 328 55 98.
-        </p>
-        <p>
-          Fancy the brasserie just for your team or your loved ones?{" "}
-          <Link href="/en/lieux/l-odeon" className={lien}>L&apos;Odéon can be booked</Link> too.
-        </p>
-      </>
-    ),
-  },
-  "patio-soiree-de-noel": {
-    titre: "Le Patio does Christmas in style (with some serious wines)",
-    resume:
-      "Thursday 17 December from 7 pm, Le Patio Rive Gauche pulls out all the stops: a seven-course Christmas menu, DJ Dolce Vita and your finest bottle to share.",
-    alts: {
-      "/lieux/le-patio/salle.jpg": "Le Patio's dining room set for dinner, stone walls and glass chandelier",
-      "/blog/patio-noel/annonce.jpg": "Poster: Le Patio's Christmas party and fine wines, Thursday 17 December from 7 pm",
-      "/blog/patio-noel/bouteille.jpg": "Poster: bring your finest bottle to share",
-      "/blog/patio-noel/c-est-ce-soir.jpg": "Poster: it's tonight, Le Patio's Christmas party, DJ Dolce Vita, 17 December",
-    },
-    contenu: (
-      <>
-        <p>
-          Fine food, great wines and music: on Thursday 17 December, from 7 pm,{" "}
-          <Link href="/en/lieux/le-patio" className={lien}>Le Patio</Link> throws its Christmas party.
-          On the decks, DJ Dolce Vita. In your bag, your finest bottle: here, it gets shared.
-        </p>
-        <h2>On the menu</h2>
-        <ul>
-          <li><strong>Aperitif:</strong> the chef&apos;s selection of oysters</li>
-          <li><strong>Amuse-bouche:</strong> Burgundy snail caillette</li>
-          <li><strong>Starter:</strong> foie gras with quince, hazelnut and fruit bread</li>
-          <li><strong>Second starter:</strong> gratinated scallops, champagne sabayon</li>
-          <li><strong>Main:</strong> guinea fowl, Christmas vegetables, crushed potatoes with black truffle</li>
-          <li><strong>Cheese:</strong> vacherin and black truffle</li>
-          <li><strong>Dessert:</strong> chocolate and mandarin baked Alaska flambéed with Grand Marnier</li>
-        </ul>
-        <h2>Practical info</h2>
-        <p>
-          Thursday 17 December, from 7 pm. Le Patio Rive Gauche, boulevard Helvétique 19, 1207 Geneva.
-          Bookings on +41 22 736 66 75.
-        </p>
-        <p>
-          Fancy an evening all to yourselves? The{" "}
-          <Link href="/en/lieux/le-patio-private" className={lien}>Patio Private</Link> lounge can be
-          booked for your end-of-year dinners.
-        </p>
-      </>
-    ),
-  },
   "bolero-ouvert-le-samedi": {
     titre: "Le Boléro opens on Saturdays (but not for long)",
     resume:
@@ -295,7 +219,7 @@ export const ARTICLES_EN: Record<string, ArticleEn> = {
   },
 };
 
-/** Textes anglais de l'agenda, par slug d'article. */
+/** Textes anglais de l'agenda, par slug d'article (ou slug du lieu si la soirée n'a pas d'article). */
 export const EVENEMENTS_EN: Record<string, { titre: string; horaire: string; resume: string; alt: string }> = {
   "wynwood-soiree-pull-moche": {
     titre: "Ugly jumper party at the Wynwood",
@@ -303,7 +227,7 @@ export const EVENEMENTS_EN: Record<string, { titre: string; horaire: string; res
     resume: "Bring your worst Christmas jumper, the bar takes care of the shot. Booking recommended.",
     alt: "Poster for the ugly jumper party at the Wynwood",
   },
-  "odeon-menu-de-noel": {
+  "l-odeon": {
     titre: "Christmas menu at L'Odéon",
     horaire: "7.30 pm, by reservation",
     resume: "Tarama, seafood platter, Rossini-style poultry, baked Alaska.",
@@ -315,7 +239,7 @@ export const EVENEMENTS_EN: Record<string, { titre: string; horaire: string; res
     resume: "Christmas cocktails, a lounge DJ then funk, disco and house, tapas to share.",
     alt: "Christmas Eve at Le Boléro poster",
   },
-  "patio-soiree-de-noel": {
+  "le-patio": {
     titre: "Le Patio's Christmas party and fine wines",
     horaire: "from 7 pm",
     resume: "A seven-course Christmas menu, DJ Dolce Vita, your finest bottle to share.",

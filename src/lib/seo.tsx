@@ -180,7 +180,7 @@ export function evenements(langue: Langue, e: Evenement, nomLieu: string) {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     image: [absolu(e.visuel.src)],
-    url: urlAbsolue(langue, `/blog/${e.article}`),
+    url: urlAbsolue(langue, e.article ? `/blog/${e.article}` : "/agenda"),
     inLanguage: tr(langue, "fr-CH", "en"),
     location: { "@type": "Place", name: nomLieu, address: GENEVE },
     organizer: { "@type": "Organization", name: nomLieu },

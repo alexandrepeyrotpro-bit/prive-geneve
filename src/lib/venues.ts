@@ -7,8 +7,8 @@ import { VENUES_EN } from "./venues-en";
  * ⚠️ CONTENU FICTIF : aucun de ces établissements n'a encore signé.
  * Les capacités, prix, quartiers, espaces et menus sont des exemples
  * à remplacer par les informations validées avec chaque lieu.
- * Les chiffres de L'Odéon, MÙ, Alma et La Chaumière reprennent ceux
- * de la maquette Figma ; ceux du Patio et des Trois Verres sont inventés.
+ * Les chiffres de MÙ, Alma et La Chaumière reprennent ceux
+ * de la maquette Figma ; ceux des Trois Verres sont inventés.
  * Ciro Trattoria, Ciro Pizzeria, Le Boléro, Fresha, Silex, Café Cuba (retiré le 9 déc. à la demande d'Alexandre, voir l'historique git) et le Kiosque des Bastions
  * ont été ajoutés le 8 déc. 2026 (capacités des deux Ciro données par Alexandre le 9 déc.) (clients Akesso) : descriptions, capacités et cuisines inventées.
  * 9 déc. 2026 : Alma, Fresha et Les Trois Verres sont partenaires confirmés ; adresse, cuisine et
@@ -88,37 +88,6 @@ export type Venue = {
 };
 
 export const VENUES: Venue[] = [
-  {
-    slug: "l-odeon",
-    nom: "L'Odéon",
-    type: "Brasserie",
-    cuisine: "francaise",
-    quartier: "Plainpalais",
-    capaciteMax: 120,
-    prixDes: 75,
-    accroche: "Une grande brasserie à privatiser en entier ou par salle.",
-    description:
-      "Banquettes, miroirs et grandes tablées : une brasserie qui se prête aux anniversaires comme aux repas d'entreprise. Privatisation totale le soir, ou d'une salle à l'étage pour les groupes plus petits.",
-    espaces: [
-      { nom: "Salle principale", assis: 90, debout: 120 },
-      { nom: "Salon à l'étage", assis: 30, debout: 40 },
-    ],
-    menus: [
-      { nom: "Menu brasserie", prix: 75, detail: "Entrée, plat, dessert, apéritif inclus" },
-      { nom: "Menu prestige", prix: 110, detail: "Quatre plats, accord mets et vins" },
-    ],
-    occasions: ["entreprise", "anniversaire"],
-    teinte: "#cdb89a",
-    couverture: { src: "/lieux/l-odeon/salle.jpg", alt: "La salle de L'Odéon dressée, mur de pierre et affiches anciennes" },
-    photos: [
-      { src: "/lieux/l-odeon/tablee.jpg", alt: "Convives autour d'une grande table à L'Odéon, vin et entrées à partager" },
-      { src: "/lieux/l-odeon/raviolis.jpg", alt: "Raviolis en bouillon, ciboulette fraîche, à L'Odéon" },
-      { src: "/lieux/l-odeon/pate-en-croute.jpg", alt: "Pâté en croûte maison et pickles à L'Odéon" },
-      { src: "/lieux/l-odeon/asperges.jpg", alt: "Asperges vertes et pousses sur ardoise à L'Odéon" },
-      { src: "/lieux/l-odeon/tablee-2.jpg", alt: "Repas partagé entre amis à L'Odéon, verres de vin blanc" },
-    ],
-    fictif: true,
-  },
   {
     slug: "mu",
     nom: "MÙ",
@@ -210,56 +179,6 @@ export const VENUES: Venue[] = [
       { src: "/lieux/la-chaumiere/service.jpg", alt: "Verres de vin rouge et pièce de viande servie à table à La Chaumière" },
       { src: "/lieux/la-chaumiere/plat.jpg", alt: "Pièce de viande grillée tranchée sur planche à La Chaumière" },
       { src: "/lieux/la-chaumiere/assiette.jpg", alt: "Assiette gastronomique dressée à La Chaumière" },
-    ],
-    fictif: true,
-  },
-  {
-    slug: "le-patio",
-    nom: "Le Patio",
-    type: "Restaurant",
-    cuisine: "mediterraneenne",
-    quartier: "Genève",
-    capaciteMax: 70,
-    prixDes: 80,
-    accroche: "Pierre apparente, lustres de verre et bar à cocktails.",
-    description:
-      "Murs de pierre, lustres de verre, fauteuils vert sapin et un grand bar à cocktails : le restaurant se privatise en entier pour les grandes soirées.",
-    espaces: [{ nom: "Le restaurant", assis: 40, debout: 70 }],
-    menus: [
-      { nom: "Apéritif dînatoire", prix: 80, detail: "Pièces salées et sucrées, deux boissons" },
-    ],
-    occasions: ["entreprise", "anniversaire", "evjf-evg"],
-    teinte: "#cbb698",
-    photos: [
-      { src: "/lieux/le-patio/salle-2.jpg", alt: "Le bar et la salle du Patio, fauteuils verts et suspensions" },
-      { src: "/lieux/le-patio/salle.jpg", alt: "La salle du Patio dressée, murs de pierre et lustre en verre" },
-      { src: "/lieux/le-patio/plat-1.jpg", alt: "Sauce versée à table sur une volaille rôtie au Patio" },
-      { src: "/lieux/le-patio/plat-2.jpg", alt: "Écrevisses et légumes nappés de sauce au Patio" },
-      { src: "/lieux/le-patio/plat-3.jpg", alt: "Assiette à la truffe et émulsion au Patio" },
-    ],
-    fictif: true,
-  },
-  {
-    // Client à part entière depuis le 9 déc. 2026 (Alexandre), séparé de la fiche du Patio.
-    slug: "le-patio-private",
-    nom: "Le Patio Private",
-    type: "Salon privé",
-    cuisine: "mediterraneenne",
-    quartier: "Genève",
-    capaciteMax: 30,
-    prixDes: 80,
-    accroche: "Salon bleu nuit, cave à vin et cheminée, rien que pour vous.",
-    description:
-      "Le salon privé du Patio : fauteuils en velours bleu nuit, cave à vin vitrée et cheminée. Idéal pour les tablées intimes, dîners d'affaires et anniversaires en petit comité.",
-    espaces: [{ nom: "Le Private", assis: 20, debout: 30 }],
-    menus: [],
-    occasions: ["entreprise", "anniversaire", "evjf-evg"],
-    teinte: "#9fa7b8",
-    photos: [
-      { src: "/lieux/le-patio/private-1.jpg", alt: "Le Patio Private : tablée dressée, fauteuils bleu nuit et fleurs blanches" },
-      { src: "/lieux/le-patio/private-2.jpg", alt: "Le Patio Private : table ronde et vaisselle bleue" },
-      { src: "/lieux/le-patio/private-3.jpg", alt: "Le salon du Patio Private, cheminée, bougies et fauteuil en velours" },
-      { src: "/lieux/le-patio/private-4.jpg", alt: "Le salon du Patio Private et sa cave à vin vitrée" },
     ],
     fictif: true,
   },
@@ -553,7 +472,7 @@ export const VENUES: Venue[] = [
 ];
 
 /** Les cinq lieux de la section « Lieux à la une » de l'accueil. */
-export const VENUES_A_LA_UNE = ["silex", "l-odeon", "ciro-trattoria", "alma", "la-chaumiere"]
+export const VENUES_A_LA_UNE = ["silex", "les-trois-verres", "ciro-trattoria", "alma", "la-chaumiere"]
   .map((slug) => VENUES.find((v) => v.slug === slug))
   .filter((v): v is Venue => Boolean(v));
 

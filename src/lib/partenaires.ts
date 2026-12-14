@@ -16,8 +16,6 @@ export type Partenaire = {
 };
 
 export const PARTENAIRES: Partenaire[] = [
-  { nom: "Brasserie L'Odéon", logo: "/partenaires/odeon.png", slug: "l-odeon", largeur: 308 },
-  { nom: "Le Patio Rive Gauche", logo: "/partenaires/le-patio.png", slug: "le-patio", largeur: 516 },
   { nom: "Alma", logo: "/partenaires/alma.png", slug: "alma", largeur: 487 },
   { nom: "Ciro Trattoria", logo: "/partenaires/ciro-trattoria.png", slug: "ciro-trattoria", largeur: 132, echelle: 1.35 },
   { nom: "Ciro Pizzeria", logo: "/partenaires/ciro-pizzeria.png", slug: "ciro-pizzeria", largeur: 268 },
