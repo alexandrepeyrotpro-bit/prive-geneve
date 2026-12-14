@@ -1,14 +1,27 @@
 /**
- * Offre de lancement pour les restaurants.
- * HYPOTHÈSES à valider : prix exact, dates du mois de lancement,
- * et ce qui se passe après les 6 mois offerts.
+ * Formules d'abonnement des restaurants (tarifs fixés par Alexandre le 13 déc. 2026).
+ * La page /restaurants fait foi : toute modification des formules se fait ici.
  */
-export const OFFRE = {
-  prixMensuelCHF: 100,
-  moisOfferts: 6,
-  /** À remplacer par les vraies dates une fois le lancement fixé. */
-  periodeLancement: "pendant le mois de lancement",
-  /** Inscription (shooting photo d'1 h) offerte aux N premiers établissements (Alexandre, 9 déc. 2026). */
-  placesGratuites: 30,
-  prixInscriptionCHF: 300,
+export type Formule = {
+  id: "apero" | "grand-cru";
+  nom: string;
+  prixMensuelCHF: number;
+  recommande: boolean;
 };
+
+export const FORMULES: Formule[] = [
+  { id: "apero", nom: "Apéro", prixMensuelCHF: 69, recommande: false },
+  { id: "grand-cru", nom: "Grand Cru", prixMensuelCHF: 119, recommande: true },
+];
+
+export const OFFRE = {
+  /** Offre de lancement : premiers mois offerts, sans engagement. */
+  moisOfferts: 3,
+  /** Paiement annuel uniquement. */
+  dureeMois: 12,
+  /** Shooting Akesso compris dans Grand Cru. */
+  photosLieu: 5,
+  photosPlats: 10,
+};
+
+export const prixAnnuel = (f: Formule) => f.prixMensuelCHF * OFFRE.dureeMois;
