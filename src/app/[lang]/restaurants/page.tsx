@@ -3,7 +3,7 @@ import { Faq } from "@/components/Faq";
 import { BoutonCopier } from "@/components/Finitions";
 import Image from "next/image";
 import { FormulaireCandidature } from "@/components/FormulaireCandidature";
-import { FORMULES, OFFRE, prixAnnuel } from "@/lib/offre";
+import { FORMULES, OFFRE } from "@/lib/offre";
 import { getLangue } from "@/lib/langue";
 import { alternates, tr, type Langue } from "@/lib/i18n";
 import { EMAIL_CONTACT } from "@/lib/marque";
@@ -73,11 +73,11 @@ const FAQ = {
     },
     {
       q: "Que se passe-t-il après les 3 mois offerts ?",
-      r: "Pendant les 3 premiers mois, vous êtes libre d'arrêter à tout moment, sans frais. Ensuite, l'abonnement de la formule choisie est facturé à l'année, payable d'avance. Pour arrêter, un simple préavis de 2 mois suffit. Nous vous prévenons avant la fin de la période offerte : pas de mauvaise surprise, ce n'est pas notre genre.",
+      r: "Pendant les 3 premiers mois, vous êtes libre d'arrêter à tout moment, sans frais. Ensuite, l'abonnement de la formule choisie est facturé chaque mois. Pour arrêter, un simple préavis de 2 mois suffit. Nous vous prévenons avant la fin de la période offerte : pas de mauvaise surprise, ce n'est pas notre genre.",
     },
     {
-      q: "Peut-on payer au mois ?",
-      r: "Non, le paiement est annuel uniquement. Le prix est affiché par mois pour être lisible : Apéro revient à 828 CHF par an, Grand Cru à 1’428 CHF par an.",
+      q: "Comment se passe la facturation ?",
+      r: `Mois par mois, sans paiement annuel : ${FORMULES[0].prixMensuelCHF} CHF par mois pour Apéro, ${FORMULES[1].prixMensuelCHF} CHF par mois pour Grand Cru. Pour arrêter, vous nous prévenez 2 mois à l'avance, c'est tout.`,
     },
     {
       q: "Qui répond aux clients ?",
@@ -91,11 +91,11 @@ const FAQ = {
     },
     {
       q: "What happens after the 3 free months?",
-      r: "During the first 3 months you can stop at any time, at no cost. After that, the plan you chose is billed yearly, payable in advance. To stop, just give 2 months' notice. We'll let you know before the free period ends: no nasty surprises, that's not our style.",
+      r: "During the first 3 months you can stop at any time, at no cost. After that, the plan you chose is billed monthly. To stop, just give 2 months' notice. We'll let you know before the free period ends: no nasty surprises, that's not our style.",
     },
     {
-      q: "Can I pay monthly?",
-      r: "No, billing is yearly only. Prices are shown per month to keep things readable: Apéro comes to CHF 828 a year, Grand Cru to CHF 1,428 a year.",
+      q: "How does billing work?",
+      r: `Month by month, no yearly payment: CHF ${FORMULES[0].prixMensuelCHF} a month for Apéro, CHF ${FORMULES[1].prixMensuelCHF} a month for Grand Cru. To stop, just let us know 2 months ahead, that's all.`,
     },
     {
       q: "Who replies to the guests?",
@@ -138,8 +138,8 @@ export default async function PageRestaurants() {
                 )}
               </strong>{" "}
               {t(
-                `Ensuite, abonnement annuel dès ${FORMULES[0].prixMensuelCHF} CHF par mois. Zéro commission sur vos événements.`,
-                `After that, a yearly subscription from CHF ${FORMULES[0].prixMensuelCHF} a month. Zero commission on your events.`,
+                `Ensuite, abonnement mensuel dès ${FORMULES[0].prixMensuelCHF} CHF par mois. Zéro commission sur vos événements.`,
+                `After that, a monthly subscription from CHF ${FORMULES[0].prixMensuelCHF} a month. Zero commission on your events.`,
               )}
             </p>
           </div>
@@ -237,7 +237,6 @@ const INCLUS = {
 
 function Formules({ langue }: { langue: Langue }) {
   const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
-  const chf = (n: number) => n.toLocaleString(langue === "en" ? "en-GB" : "fr-CH");
   return (
     <section id="formules" className="scroll-mt-20 bg-creme">
       <div className={`${conteneur} flex flex-col gap-10 py-20`}>
@@ -247,8 +246,8 @@ function Formules({ langue }: { langue: Langue }) {
           </h2>
           <p className="max-w-[640px] text-[17px] text-texte-doux">
             {t(
-              `Les ${OFFRE.moisOfferts} premiers mois sont offerts et sans engagement. Ensuite, un abonnement annuel, sans commission ni frais cachés au fond d'un tiroir.`,
-              `The first ${OFFRE.moisOfferts} months are free with no commitment. After that, a yearly subscription, with no commission and no hidden fees tucked away in a drawer.`,
+              `Les ${OFFRE.moisOfferts} premiers mois sont offerts et sans engagement. Ensuite, un abonnement mois par mois, résiliable avec 2 mois de préavis, sans commission ni frais cachés au fond d'un tiroir.`,
+              `The first ${OFFRE.moisOfferts} months are free with no commitment. After that, a month-by-month subscription you can stop with 2 months' notice, with no commission and no hidden fees tucked away in a drawer.`,
             )}
           </p>
         </div>
@@ -272,8 +271,8 @@ function Formules({ langue }: { langue: Langue }) {
               </p>
               <p className="-mt-3 text-[14px] text-creme-texte">
                 {t(
-                  `Facturé ${chf(prixAnnuel(f))} CHF par an, après ${OFFRE.moisOfferts} mois offerts`,
-                  `Billed CHF ${chf(prixAnnuel(f))} a year, after ${OFFRE.moisOfferts} free months`,
+                  `Facturé chaque mois, après ${OFFRE.moisOfferts} mois offerts`,
+                  `Billed monthly, after ${OFFRE.moisOfferts} free months`,
                 )}
               </p>
               <ul className="flex flex-col gap-2 text-[15px] text-creme-texte">
@@ -293,16 +292,16 @@ function Formules({ langue }: { langue: Langue }) {
             {t(
               [
                 `Offre de lancement : les ${OFFRE.moisOfferts} premiers mois sont offerts et sans engagement. Vous pouvez arrêter à tout moment pendant cette période, sans frais.`,
-                `À la fin des ${OFFRE.moisOfferts} mois offerts, l'abonnement de la formule choisie est facturé pour ${OFFRE.dureeMois} mois, payable d'avance. Pas de paiement mensuel.`,
-                "Pour arrêter l'abonnement, il suffit d'un préavis de 2 mois.",
+                `À la fin des ${OFFRE.moisOfferts} mois offerts, l'abonnement de la formule choisie est facturé mois par mois.`,
+                "Engagement limité à 2 mois de préavis : pour arrêter, il suffit de nous prévenir 2 mois à l'avance.",
                 "Nous vous prévenons avant la fin de la période offerte.",
                 "Prix en francs suisses, par établissement. Aucune commission sur les événements que vous réalisez.",
                 "Le shooting photo est réalisé par l'agence Akesso et ne comprend que des photos (pas de vidéo).",
               ],
               [
                 `Launch offer: the first ${OFFRE.moisOfferts} months are free with no commitment. You can stop at any time during this period, at no cost.`,
-                `When the ${OFFRE.moisOfferts} free months end, the plan you chose is billed for ${OFFRE.dureeMois} months, payable in advance. No monthly payment.`,
-                "To stop your subscription, just give us 2 months' notice.",
+                `When the ${OFFRE.moisOfferts} free months end, the plan you chose is billed month by month.`,
+                "Your only commitment is 2 months' notice: to stop, just let us know 2 months ahead.",
                 "We'll let you know before the free period ends.",
                 "Prices in Swiss francs, per venue. No commission on the events you host.",
                 "The photo shoot is done by the Akesso agency and covers photos only (no video).",
