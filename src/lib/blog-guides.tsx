@@ -150,6 +150,38 @@ export const GUIDES: Article[] = [
       </>
     ),
   },
+  {
+    slug: "coup-de-coeur-les-trois-verres",
+    titre: "Coup de c\u0153ur : pourquoi on craque pour Les Trois Verres ?",
+    date: "2026-12-14",
+    resume: "Lustres de Murano, cave de 240 vins, cuisine italienne de saison pr\u00e8s du Victoria Hall : notre premier coup de c\u0153ur, ce sont Les Trois Verres.",
+    lieu: "les-trois-verres",
+    nomLieu: "",
+    occasion: "",
+    couverture: { src: "/lieux/les-trois-verres/salle.jpg", alt: "La salle des Trois Verres, lustre, murs en pierre et grande fresque au logo" },
+    visuels: [
+      { src: "/lieux/les-trois-verres/oeufs-truffe.jpg", alt: "Truffe r\u00e2p\u00e9e sur des \u0153ufs au plat aux Trois Verres" },
+      { src: "/lieux/les-trois-verres/bar.jpg", alt: "Le bar et les lustres des Trois Verres" },
+      { src: "/lieux/les-trois-verres/dessert.jpg", alt: "Moelleux au chocolat, cr\u00e8me et cerises aux Trois Verres" },
+    ],
+    faq: [
+      { q: "O\u00f9 se trouvent Les Trois Verres ?", r: "Rue Hornung, \u00e0 Plainpalais, \u00e0 deux pas du Victoria Hall, entre le quartier des banques et les th\u00e9\u00e2tres." },
+      { q: "Peut-on privatiser Les Trois Verres pour un anniversaire ?", r: "Oui : repas de groupe d\u00e8s 16 personnes, avec le g\u00e2teau d'anniversaire possible, ou cocktail d\u00eenatoire d\u00e8s 20 personnes." },
+      { q: "Jusqu'\u00e0 quelle heure peut-on rester ?", r: "Du lundi au mercredi jusqu'\u00e0 minuit, le jeudi jusqu'\u00e0 1 h, le vendredi et le samedi jusqu'\u00e0 2 h." },
+    ],
+    contenu: (
+      <>
+        <p>Chaque lundi, on vous présente un lieu de notre sélection qu&apos;on a envie de privatiser tout de suite. Pour ouvrir la rubrique, direction Plainpalais et <Link href="/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link>.</p>
+        <h2>Qu&apos;est-ce qui rend Les Trois Verres si particuliers ?</h2>
+        <p>Rue Hornung, entre le quartier des banques et les théâtres, le décor fait son effet : pierres apparentes, parquet, grandes baies vitrées et trois lustres en verre de Murano, dont une pièce unique de 2 000 ornements soufflés à la main. Le genre d&apos;endroit où l&apos;on parle un peu moins fort, juste pour mieux regarder le plafond.</p>
+        <h2>Qu&apos;est-ce qu&apos;on mange (et qu&apos;est-ce qu&apos;on boit) ?</h2>
+        <p>Le chef Daniele Piccinini signe une cuisine italienne bistronomique de saison. Côté verres, la cave aligne plus de 240 vins d&apos;Italie, de Suisse et de France. Avec un nom pareil, on aurait été déçus du contraire.</p>
+        <h2>Pour quel événement le privatiser ?</h2>
+        <p>Un anniversaire qui mérite un beau décor, un repas d&apos;équipe, un dîner de fiançailles : Les Trois Verres proposent un repas de groupe dès 16 personnes (menu 3, 4 ou 5 plats, gâteau d&apos;anniversaire possible) ou un cocktail dînatoire dès 20 personnes, avec ou sans piste de danse. Une terrasse est ouverte toute l&apos;année, et le vendredi et le samedi, on peut rester jusqu&apos;à 2 h.</p>
+        <p>Envie d&apos;y fêter quelque chose ? Voyez <Link href="/lieux/les-trois-verres" className={lien}>la fiche des Trois Verres</Link> et demandez une offre.</p>
+      </>
+    ),
+  },
 ];
 
 export const GUIDES_EN: Record<string, ArticleEn> = {
@@ -268,6 +300,33 @@ export const GUIDES_EN: Record<string, ArticleEn> = {
         <h2>How far ahead should you book?</h2>
         <p>A few weeks if possible, especially for a weekend. Give a rough guest count and budget per person.</p>
         <p>Send your <Link href="/en/demande" className={lien}>request</Link>: it&apos;s free and without commitment.</p>
+      </>
+    ),
+  },
+  "coup-de-coeur-les-trois-verres": {
+    titre: "Pick of the week: why we love Les Trois Verres",
+    resume: "Murano chandeliers, a 240-wine cellar and seasonal Italian food a stone's throw from Victoria Hall: our first pick of the week is Les Trois Verres.",
+    alts: {
+      "/lieux/les-trois-verres/salle.jpg": "The dining room at Les Trois Verres, chandelier, stone walls and a large mural",
+      "/lieux/les-trois-verres/oeufs-truffe.jpg": "Truffle grated over fried eggs at Les Trois Verres",
+      "/lieux/les-trois-verres/bar.jpg": "The bar and chandeliers at Les Trois Verres",
+      "/lieux/les-trois-verres/dessert.jpg": "Chocolate fondant, cream and cherries at Les Trois Verres",
+    },
+    faq: [
+      { q: "Where is Les Trois Verres?", r: "On rue Hornung in Plainpalais, a stone's throw from Victoria Hall, between the banking district and the theatres." },
+      { q: "Can you book Les Trois Verres for a birthday?", r: "Yes: a group meal from 16 guests, with birthday cake possible, or standing drinks from 20 guests." },
+      { q: "How late can you stay?", r: "Monday to Wednesday until midnight, Thursday until 1 am, Friday and Saturday until 2 am." },
+    ],
+    contenu: (
+      <>
+        <p>Every Monday, we introduce a venue from our selection that we&apos;d book in a heartbeat. To kick things off, we head to Plainpalais and <Link href="/en/lieux/les-trois-verres" className={lien}>Les Trois Verres</Link>.</p>
+        <h2>What makes Les Trois Verres so special?</h2>
+        <p>On rue Hornung, between the banking district and the theatres, the setting makes an impression: exposed stone, parquet floors, tall windows and three Murano glass chandeliers, including a one-off piece with 2,000 hand-blown ornaments. The kind of place where you talk a little more quietly, just to look at the ceiling.</p>
+        <h2>What&apos;s on the menu (and in the glass)?</h2>
+        <p>Chef Daniele Piccinini cooks seasonal Italian bistro food. As for the glasses, the cellar holds over 240 wines from Italy, Switzerland and France. With a name like that, we&apos;d have been disappointed otherwise.</p>
+        <h2>What kind of event is it good for?</h2>
+        <p>A birthday that deserves a beautiful setting, a team dinner, an engagement dinner: Les Trois Verres offers a group meal from 16 guests (3, 4 or 5 courses, birthday cake possible) or standing drinks from 20 guests, with or without a dance floor. A terrace is open all year, and on Fridays and Saturdays you can stay until 2 am.</p>
+        <p>Fancy celebrating something there? See <Link href="/en/lieux/les-trois-verres" className={lien}>the Les Trois Verres page</Link> and ask for an offer.</p>
       </>
     ),
   },
