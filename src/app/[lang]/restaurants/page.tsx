@@ -29,8 +29,8 @@ const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 const AVANTAGES = {
   fr: [
     {
-      titre: "Un shooting photo avec Grand Cru",
-      texte: "Avec la formule Grand Cru, l'agence Akesso photographie votre lieu et vos plats (5 photos du lieu et 10 photos de plats, livrées pour votre communication). Votre fiche donne faim dès la première image (on décline toute responsabilité).",
+      titre: "Un shooting photo offert avec Grand Cru",
+      texte: "Avec la formule Grand Cru, l'agence Akesso vient photographier votre lieu et vos plats (5 photos du lieu et 10 photos de plats, livrées pour votre communication). Votre fiche donne faim dès la première image (on décline toute responsabilité).",
     },
     {
       titre: "Des demandes qualifiées",
@@ -47,7 +47,7 @@ const AVANTAGES = {
   ],
   en: [
     {
-      titre: "A photo shoot with Grand Cru",
+      titre: "A free photo shoot with Grand Cru",
       texte: "With the Grand Cru plan, the Akesso agency photographs your venue and your dishes (5 venue photos and 10 dish photos, delivered for your own marketing). Your page makes people hungry from the very first picture (we accept no liability).",
     },
     {
@@ -73,7 +73,7 @@ const FAQ = {
     },
     {
       q: "Que se passe-t-il après les 3 mois offerts ?",
-      r: "Pendant les 3 premiers mois, vous êtes libre d'arrêter à tout moment, sans frais. Ensuite, l'abonnement de la formule choisie est facturé pour 12 mois, payable d'avance. Nous vous prévenons avant la fin de la période offerte : pas de mauvaise surprise, ce n'est pas notre genre.",
+      r: "Pendant les 3 premiers mois, vous êtes libre d'arrêter à tout moment, sans frais. Ensuite, l'abonnement de la formule choisie est facturé à l'année, payable d'avance. Pour arrêter, un simple préavis de 2 mois suffit. Nous vous prévenons avant la fin de la période offerte : pas de mauvaise surprise, ce n'est pas notre genre.",
     },
     {
       q: "Peut-on payer au mois ?",
@@ -91,7 +91,7 @@ const FAQ = {
     },
     {
       q: "What happens after the 3 free months?",
-      r: "During the first 3 months you can stop at any time, at no cost. After that, the plan you chose is billed for 12 months, payable in advance. We'll let you know before the free period ends: no nasty surprises, that's not our style.",
+      r: "During the first 3 months you can stop at any time, at no cost. After that, the plan you chose is billed yearly, payable in advance. To stop, just give 2 months' notice. We'll let you know before the free period ends: no nasty surprises, that's not our style.",
     },
     {
       q: "Can I pay monthly?",
@@ -205,13 +205,13 @@ export default async function PageRestaurants() {
 const INCLUS = {
   apero: {
     fr: [
-      "Votre fiche lieu sur Tchintchin, avec vos photos",
+      "Création de votre fiche lieu par nos soins, à partir des photos que vous nous envoyez",
       "Demandes d'événements qualifiées illimitées, transmises par e-mail",
       "Espace statistiques : vues, demandes, événements",
       "0 % de commission sur vos événements",
     ],
     en: [
-      "Your venue page on Tchintchin, with your own photos",
+      "We create your venue page, using the photos you send us",
       "Unlimited qualified event requests, sent by email",
       "Stats area: views, requests, events",
       "0% commission on your events",
@@ -220,15 +220,17 @@ const INCLUS = {
   "grand-cru": {
     fr: [
       "Tout ce que comprend Apéro",
-      `1 shooting photo Akesso par année d'abonnement : ${OFFRE.photosLieu} photos du lieu et ${OFFRE.photosPlats} photos de plats, livrées pour votre communication`,
-      "Un article sur le blog Tchintchin consacré à votre lieu",
-      "Vos événements publiés dans l'agenda Tchintchin",
+      "Votre lieu en tête des résultats sur Tchintchin",
+      "Accès à l'agenda du site : vos événements y sont publiés",
+      "Un article de blog sur votre lieu chaque mois, rédigé par nos soins",
+      `1 shooting photo dans votre établissement offert, par l'agence Akesso : ${OFFRE.photosLieu} photos du lieu et ${OFFRE.photosPlats} photos de plats, livrées pour votre communication`,
     ],
     en: [
       "Everything in Apéro",
-      `1 Akesso photo shoot per subscription year: ${OFFRE.photosLieu} venue photos and ${OFFRE.photosPlats} dish photos, delivered for your own marketing`,
-      "A Tchintchin blog article about your venue",
-      "Your events published in the Tchintchin calendar",
+      "Your venue at the top of the results on Tchintchin",
+      "Access to the site's calendar: your events are published there",
+      "A blog article about your venue every month, written by us",
+      `1 free photo shoot at your venue by the Akesso agency: ${OFFRE.photosLieu} venue photos and ${OFFRE.photosPlats} dish photos, delivered for your own marketing`,
     ],
   },
 };
@@ -292,6 +294,7 @@ function Formules({ langue }: { langue: Langue }) {
               [
                 `Offre de lancement : les ${OFFRE.moisOfferts} premiers mois sont offerts et sans engagement. Vous pouvez arrêter à tout moment pendant cette période, sans frais.`,
                 `À la fin des ${OFFRE.moisOfferts} mois offerts, l'abonnement de la formule choisie est facturé pour ${OFFRE.dureeMois} mois, payable d'avance. Pas de paiement mensuel.`,
+                "Pour arrêter l'abonnement, il suffit d'un préavis de 2 mois.",
                 "Nous vous prévenons avant la fin de la période offerte.",
                 "Prix en francs suisses, par établissement. Aucune commission sur les événements que vous réalisez.",
                 "Le shooting photo est réalisé par l'agence Akesso et ne comprend que des photos (pas de vidéo).",
@@ -299,6 +302,7 @@ function Formules({ langue }: { langue: Langue }) {
               [
                 `Launch offer: the first ${OFFRE.moisOfferts} months are free with no commitment. You can stop at any time during this period, at no cost.`,
                 `When the ${OFFRE.moisOfferts} free months end, the plan you chose is billed for ${OFFRE.dureeMois} months, payable in advance. No monthly payment.`,
+                "To stop your subscription, just give us 2 months' notice.",
                 "We'll let you know before the free period ends.",
                 "Prices in Swiss francs, per venue. No commission on the events you host.",
                 "The photo shoot is done by the Akesso agency and covers photos only (no video).",
