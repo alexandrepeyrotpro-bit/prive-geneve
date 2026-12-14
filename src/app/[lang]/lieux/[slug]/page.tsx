@@ -66,6 +66,7 @@ export default async function FicheLieu({
     .map(({ v }) => v);
 
   const capacites = AFFICHER_CAPACITES || venue.capacitesValidees;
+  const prixAffiche = Boolean(venue.prixValides && venue.prixDes > 0);
   const lienDemande = lien(langue, `/demande?lieu=${venue.slug}&source=fiche-${venue.slug}`);
 
   return (
@@ -172,6 +173,11 @@ export default async function FicheLieu({
                       <span className="text-[14px] text-texte-doux">
                         {m.detail}
                       </span>
+                      {venue.prixValides && m.prix > 0 ? (
+                        <span className="text-[14px] font-semibold text-brun">
+                          {t(`Dès ${m.prix} CHF par personne`, `From CHF ${m.prix} per person`)}
+                        </span>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -184,7 +190,12 @@ export default async function FicheLieu({
             <p className="text-[13px] font-semibold text-or">
               {t(`Privatiser ${venue.nom}`, `Book ${venue.nom}`)}
             </p>
-            <p className="mt-3 text-[28px] font-bold">{t("Prix sur demande", "Price on request")}</p>
+            <p className="mt-3 text-[28px] font-bold">
+              {prixAffiche ? t(`Dès ${venue.prixDes} CHF`, `From CHF ${venue.prixDes}`) : t("Prix sur demande", "Price on request")}
+            </p>
+            {prixAffiche ? (
+              <p className="mt-1 text-[15px] text-creme-texte">{t("par personne", "per person")}</p>
+            ) : null}
             {capacites ? (
               <p className="mt-1 text-[15px] text-creme-texte">
                 {t(`Jusqu'à ${venue.capaciteMax} invités`, `Up to ${venue.capaciteMax} guests`)}
@@ -229,7 +240,7 @@ export default async function FicheLieu({
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 flex-col">
             <span className="text-[16px] font-bold text-brun">
-              {t("Prix sur demande", "Price on request")}
+              {prixAffiche ? t(`Dès ${venue.prixDes} CHF / pers.`, `From CHF ${venue.prixDes} pp`) : t("Prix sur demande", "Price on request")}
             </span>
             <span className="text-[13px] text-texte-doux">
               {t("Gratuit et sans engagement", "Free, no strings attached")}
