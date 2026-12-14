@@ -41,6 +41,7 @@ export async function BandeauPartenaires() {
                     width={p.largeur}
                     height={HAUTEUR}
                     unoptimized
+                    loading="eager"
                     className="w-auto max-w-none opacity-90"
                     style={{ height: hauteur }}
                   />
