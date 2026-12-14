@@ -1,4 +1,4 @@
-import { localiser, VENUES } from "@/lib/venues";
+import { aSallePrivee, localiser, VENUES } from "@/lib/venues";
 import type { Langue } from "@/lib/i18n";
 import type { LieuCritere } from "@/lib/routage";
 
@@ -15,6 +15,7 @@ export function lieuxPourFormulaire(langue: Langue): LieuCritere[] {
       occasions: v.occasions,
       capaciteMax: v.capaciteMax,
       capacitesValidees: v.capacitesValidees,
+      sallePrivee: aSallePrivee(v),
       couverture: v.couverture ?? v.photos?.[0],
     };
   });

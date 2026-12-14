@@ -67,6 +67,7 @@ export const TYPES_ETABLISSEMENT = [
   { value: "festif", label: "Festif (musique, soirée)", en: "Party vibe (music, late night)" },
   { value: "terrasse", label: "Terrasse / plein air", en: "Terrace / outdoors" },
   { value: "atypique", label: "Lieu atypique", en: "Unusual venue" },
+  { value: "salle-privee", label: "Salle privée", en: "Private room" },
 ];
 
 /**

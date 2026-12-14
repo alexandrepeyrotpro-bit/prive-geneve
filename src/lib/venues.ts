@@ -471,6 +471,19 @@ export const VENUES: Venue[] = [
   },
 ];
 
+/**
+ * Lieux qui ont une salle privée (un espace séparé à réserver pour son groupe), pour le filtre
+ * « Salle privée » de la page Lieux et du formulaire de demande (14 déc. 2026).
+ * Ne mettre ici que les lieux sûrs : Alma (Cobá, speakeasy privatisable), Fresha (Salon Fresha, 88 m²),
+ * Wynwood (salon privé). À confirmer avec les lieux : Le Boléro (salle Mangia bene),
+ * Ciro Trattoria (petite salle) et La Chaumière (plusieurs salles), dont les espaces ne sont pas validés.
+ */
+export const SALLES_PRIVEES = ["alma", "fresha", "wynwood"];
+
+export function aSallePrivee(v: { slug: string }) {
+  return SALLES_PRIVEES.includes(v.slug);
+}
+
 /** Les cinq lieux de la section « Lieux à la une » de l'accueil. */
 export const VENUES_A_LA_UNE = ["silex", "les-trois-verres", "ciro-trattoria", "alma", "la-chaumiere"]
   .map((slug) => VENUES.find((v) => v.slug === slug))
