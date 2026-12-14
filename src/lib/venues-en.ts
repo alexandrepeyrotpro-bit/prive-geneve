@@ -124,6 +124,58 @@ export const VENUES_EN: Record<string, VenueEn> = {
       "Pizzas, antipasti and spritz on a table at Ciro Pizzeria",
     ],
   },
+  "la-cantine-des-commercants": {
+    type: "Bistro",
+    accroche: "Seasonal Basque bistronomy, listed in the Michelin Guide.",
+    description:
+      "At Boulevard Carl-Vogt 29, Didier and Nathalie Taraud have made La Cantine des Commerçants a Basque-spirited bistro: generous, refined seasonal bistronomy from local suppliers, listed in the Michelin Guide for several years and selected in the guide to Switzerland's best restaurants. Big shop windows, a giant clock, wooden tables and red-striped Basque table linen. Up to 100 guests in the dining room and 40 on the terrace, seated or standing, for a full or partial private hire: business lunches, company dinners, birthdays or family celebrations.",
+    espaces: ["Dining room", "Terrace"],
+    menus: [
+      { nom: "Group menus", detail: "One menu for the whole table from 10 guests, several seasonal options to choose from" },
+      { nom: "Lunch set menu", detail: "At lunchtime, Tuesday to Saturday" },
+      { nom: "Evening menus", detail: "Bistronomy inspired by the Basque Country" },
+    ],
+    horaires: "Tuesday to Saturday, lunch and dinner. Sundays and Mondays on request",
+    photos: [
+      "Large table set with red glasses and grey armchairs in La Cantine des Commerçants' dining room",
+      "Table service in front of the giant clock at La Cantine des Commerçants",
+      "Seasonal sharing dishes and red wine on a wooden table at La Cantine des Commerçants",
+      "The bright dining room and its big windows on Boulevard Carl-Vogt",
+      "Bistronomy plate and a bunch of flowers at La Cantine des Commerçants",
+      "Dinner with friends, colourful plates and red-striped Basque table linen",
+    ],
+  },
+  "le-23": {
+    type: "Cocktail bar and restaurant",
+    accroche: "Cocktails and homemade food in dim light, by the Rhône.",
+    description:
+      "At Rue de la Coulouvrenière 23, a stone's throw from the Rhône, Le 23 is a cocktail bar and restaurant opened in 2015 by three friends. An intimate, festive mood, dim lights, carefully chosen cocktails and wines, and homemade seasonal food to share or plated. The team hosts aperitif dinners, seated meals, tastings, corporate evenings, birthdays and product launches, with a private space, and can provide a photobooth, projector, sound system and microphone.",
+    espaces: ["Private space"],
+    menus: [
+      { nom: "Aperitif dinner", detail: "Homemade bites and cocktails, with music" },
+      { nom: "Seated meal", detail: "Starter, main and dessert, for a company dinner or a celebration" },
+    ],
+    photos: [
+      "Dinner with friends at Le 23, sharing plates, wine and candles",
+      "Drinks with friends at Le 23, spritz on a high table",
+      "Hanging bulbs and a large mirror in Le 23's dining room",
+      "Red mint cocktail on a black background at Le 23",
+      "Plating starters in the kitchen at Le 23",
+    ],
+  },
+  bloom: {
+    type: "Florist café and bar",
+    accroche: "A florist café where you have drinks surrounded by flowers.",
+    description:
+      "At Boulevard Georges-Favon 22, between the Plainpalais plain and the banking district, Bloom brings together a florist, a café and a bar in a beautiful shopfront: marble counter, staircase and fresh flowers everywhere. Specialty coffee and pastries in the morning, a short menu at lunch, classic cocktails for flowery drinks in the evening. From the same team as Le 23, for a birthday, team drinks or a hen party in full bloom.",
+    espaces: ["The shopfront (café, bar and florist)"],
+    menus: [],
+    photos: [
+      "Bloom's marble counter, bar stools and staircase",
+      "Spritz and white wine among the flowers at Bloom",
+      "Bunches of fresh flowers on a table at Bloom",
+    ],
+  },
   "creperie-du-molard": {
     type: "Crêperie",
     accroche: "Buckwheat galettes and Breton cider, right in the centre of Geneva.",

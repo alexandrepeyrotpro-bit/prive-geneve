@@ -18,6 +18,8 @@ import { VENUES_EN } from "./venues-en";
  * Fresha et Trois Verres : espaces, capacités, formules groupes et horaires envoyés par leur groupe (LBFM)
  * le 9 déc. 2026 (mail + plaquettes), donc affichés (capacitesValidees) et indexés.
  * Crêperie du Molard : capacités, menu groupe et 2 photos envoyés par le restaurant le 12 déc. 2026 (mail à contact@).
+ * La Cantine des Commerçants : capacités, espaces, formules et horaires envoyés par le restaurant le 14 déc. 2026 (mail à contact@) ; photos de son site lacantine.ch.
+ * Le 23 et Bloom (même équipe, Mathieu de Changy) : partenaires le 14 déc. 2026, textes d'après le23.ch, sa brochure événements et geneve.com ; photos de leurs sites (Bloom : geneve.com, son site était hors ligne) ; capacités inconnues.
  * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités et menus inconnus ; adresse rue Dancet 17 (affiche de la soirée pull moche).
  * Les photos sont des photos Akesso, sauf celles de MÙ et du Kiosque des Bastions
  * (champ photosAkesso: false, confirmé par Alexandre le 9 déc. 2026)
@@ -463,6 +465,97 @@ export const VENUES: Venue[] = [
       { src: "/lieux/wynwood/planche.jpg", alt: "Planche de charcuterie et cocktails au Wynwood" },
       { src: "/lieux/wynwood/cocktail.jpg", alt: "Cocktail maison aux fleurs et agrumes au Wynwood" },
     ],
+    fictif: true,
+    partenaire: true,
+  },
+  {
+    slug: "la-cantine-des-commercants",
+    nom: "La Cantine des Commerçants",
+    type: "Bistrot",
+    cuisine: "francaise",
+    quartier: "Plainpalais",
+    capaciteMax: 100,
+    prixDes: 0,
+    accroche: "Bistronomie basque et de saison, cité au Guide Michelin.",
+    description:
+      "Boulevard Carl-Vogt 29, Didier et Nathalie Taraud ont fait de La Cantine des Commerçants un bistrot à l'esprit basque : une cuisine bistronomique de saison, généreuse et raffinée, en circuits courts, citée au Guide Michelin depuis plusieurs années et sélectionnée dans le Guide des meilleurs restaurants de Suisse. Grandes vitrines, horloge géante, tables en bois et nappes basques rayées de rouge. Jusqu'à 100 couverts en salle et 40 en terrasse, assis ou debout, en privatisation complète ou partielle : repas d'affaires, repas d'entreprise, anniversaire ou fête de famille.",
+    espaces: [
+      { nom: "Salle de restaurant", assis: 100 },
+      { nom: "Terrasse", assis: 40 },
+    ],
+    menus: [
+      { nom: "Menus groupes", prix: 0, detail: "Menu unique pour toute la table dès 10 personnes, plusieurs formules au choix selon la saison" },
+      { nom: "Formule déjeuner", prix: 0, detail: "À midi, du mardi au samedi" },
+      { nom: "Menus du soir", prix: 0, detail: "Cuisine bistronomique inspirée du Pays basque" },
+    ],
+    occasions: ["entreprise", "anniversaire"],
+    horaires: "Du mardi au samedi, midi et soir. Le dimanche et le lundi, sur demande",
+    photos: [
+      { src: "/lieux/la-cantine-des-commercants/salle.jpg", alt: "Grande table dressée, verres rouges et fauteuils gris dans la salle de La Cantine des Commerçants" },
+      { src: "/lieux/la-cantine-des-commercants/service.jpg", alt: "Service à table devant l'horloge géante de La Cantine des Commerçants" },
+      { src: "/lieux/la-cantine-des-commercants/plats.jpg", alt: "Plats de saison à partager et vins rouges sur une table en bois à La Cantine des Commerçants" },
+      { src: "/lieux/la-cantine-des-commercants/salle-vitrines.jpg", alt: "La salle lumineuse et ses grandes vitrines sur le boulevard Carl-Vogt" },
+      { src: "/lieux/la-cantine-des-commercants/plat.jpg", alt: "Assiette bistronomique et bouquet de fleurs à La Cantine des Commerçants" },
+      { src: "/lieux/la-cantine-des-commercants/tablee.jpg", alt: "Repas entre amis, assiettes colorées et nappe basque rayée de rouge" },
+    ],
+    teinte: "#cdb79a",
+    photosAkesso: false,
+    fictif: false,
+    capacitesValidees: true,
+    partenaire: true,
+  },
+  {
+    slug: "le-23",
+    nom: "Le 23",
+    type: "Bar à cocktails et restaurant",
+    cuisine: "bar-cocktails",
+    quartier: "Coulouvrenière",
+    // Capacités inconnues : masquées, à demander au lieu (14 déc. 2026).
+    capaciteMax: 0,
+    prixDes: 0,
+    accroche: "Bar à cocktails et cuisine maison, lumières tamisées au bord du Rhône.",
+    description:
+      "Rue de la Coulouvrenière 23, à deux pas du Rhône, Le 23 est un bar à cocktails et restaurant ouvert en 2015 par trois amis. Ambiance intimiste et festive, lumières tamisées, cocktails et vins choisis, cuisine maison de saison à partager ou à l'assiette. L'équipe organise apéritifs dînatoires, repas assis, dégustations, soirées d'entreprise, anniversaires et lancements de produit, avec un espace privatisable, et peut prêter photobooth, projecteur, sono et micro.",
+    espaces: [{ nom: "Espace privatisable", assis: 0, debout: 0 }],
+    menus: [
+      { nom: "Apéritif dînatoire", prix: 0, detail: "Bouchées maison et cocktails, en musique" },
+      { nom: "Repas assis", prix: 0, detail: "Entrée, plat et dessert, pour un dîner d'entreprise ou une fête" },
+    ],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
+    photos: [
+      { src: "/lieux/le-23/table.jpg", alt: "Dîner entre amis au 23, assiettes à partager, vins et bougies" },
+      { src: "/lieux/le-23/apero.jpg", alt: "Apéro entre amis au 23, spritz sur une table haute" },
+      { src: "/lieux/le-23/salle.jpg", alt: "Ampoules suspendues et grand miroir dans la salle du 23" },
+      { src: "/lieux/le-23/cocktail.jpg", alt: "Cocktail rouge à la menthe sur fond noir au 23" },
+      { src: "/lieux/le-23/cuisine.jpg", alt: "Dressage des entrées en cuisine au 23" },
+    ],
+    teinte: "#b98a5e",
+    photosAkesso: false,
+    fictif: true,
+    partenaire: true,
+  },
+  {
+    slug: "bloom",
+    nom: "Bloom",
+    type: "Café fleuriste et bar",
+    cuisine: "cafe-brunch",
+    quartier: "Plainpalais",
+    // Capacités inconnues : masquées, à demander au lieu (14 déc. 2026).
+    capaciteMax: 0,
+    prixDes: 0,
+    accroche: "Un café fleuriste où l'on prend l'apéro entouré de fleurs.",
+    description:
+      "Boulevard Georges-Favon 22, entre la plaine de Plainpalais et le quartier des banques, Bloom réunit une fleuriste, un café et un bar dans une belle arcade : comptoir en marbre, escalier, fleurs fraîches partout. Café d'exception et viennoiseries le matin, petite carte à midi, cocktails classiques pour des apéros fleuris en fin de journée. Même équipe que Le 23. Idéal pour un anniversaire, un apéro d'équipe ou un EVJF tout en fleurs.",
+    espaces: [{ nom: "L'arcade (café, bar et fleuriste)", assis: 0, debout: 0 }],
+    menus: [],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
+    photos: [
+      { src: "/lieux/bloom/bar.jpg", alt: "Le comptoir en marbre, les tabourets et l'escalier de Bloom" },
+      { src: "/lieux/bloom/apero.jpg", alt: "Spritz et vin blanc entre les fleurs chez Bloom" },
+      { src: "/lieux/bloom/fleurs.jpg", alt: "Bouquets de fleurs fraîches sur une table chez Bloom" },
+    ],
+    teinte: "#e3c9c4",
+    photosAkesso: false,
     fictif: true,
     partenaire: true,
   },
