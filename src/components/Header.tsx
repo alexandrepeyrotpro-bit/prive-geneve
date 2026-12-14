@@ -11,14 +11,19 @@ import { lien, tr } from "@/lib/i18n";
 
 export async function Header() {
   const langue = await getLangue();
-  const LIENS: { href: string; label: string; large?: boolean; pastille?: boolean }[] = [
-    { href: lien(langue, "/lieux"), label: tr(langue, "Lieux", "Venues") },
+  const LIENS: { href: string; label: string; pastille?: boolean }[] = [
+    { href: lien(langue, "/lieux"), label: tr(langue, "Lieux partenaires", "Partner venues") },
     { href: lien(langue, "/agenda"), label: tr(langue, "Agenda", "What's on") },
     { href: lien(langue, "/blog"), label: "Blog", pastille: true },
-    // Masqué entre 1024 et 1280 px pour que le menu tienne sur une ligne.
-    { href: lien(langue, "/#comment-ca-marche"), label: tr(langue, "Comment ça marche", "How it works"), large: true },
-    { href: lien(langue, "/restaurants"), label: tr(langue, "Espace restaurants", "For restaurants") },
   ];
+  // « Comment ça marche » et « Espace restaurants » regroupés dans un seul menu (Alexandre, 14 déc. 2026).
+  const FONCTIONNEMENT = {
+    label: tr(langue, "Comment ça marche", "How it works"),
+    liens: [
+      { href: lien(langue, "/#comment-ca-marche"), label: tr(langue, "Pour organiser un événement", "Planning an event") },
+      { href: lien(langue, "/restaurants"), label: tr(langue, "Espace restaurants", "For restaurants") },
+    ],
+  };
   const devis = tr(langue, "Demander un devis", "Get a quote");
   return (
     <header className="sticky top-0 z-30 bg-creme/95 shadow-[0_14px_28px_-6px_rgba(0,0,0,0.6)] backdrop-blur">
@@ -35,12 +40,38 @@ export async function Header() {
             <LienNav
               key={l.href}
               href={l.href}
-              className={`whitespace-nowrap text-[15px] text-brun hover:text-texte-doux ${l.large ? "hidden xl:inline" : ""}`}
+              className="whitespace-nowrap text-[15px] text-brun hover:text-texte-doux"
             >
               {l.label}
               {l.pastille && <PastilleBlog />}
             </LienNav>
           ))}
+          {/* Menu déroulant sans JavaScript : s'ouvre au survol et au clavier. */}
+          <div className="group relative">
+            <Link
+              href={FONCTIONNEMENT.liens[0].href}
+              aria-haspopup="true"
+              className="flex items-center gap-1 whitespace-nowrap text-[15px] text-brun hover:text-texte-doux"
+            >
+              {FONCTIONNEMENT.label}
+              <span aria-hidden className="text-[10px] transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
+                ▼
+              </span>
+            </Link>
+            <div className="invisible absolute top-full left-1/2 z-40 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="flex w-64 flex-col gap-1 rounded-2xl bg-creme p-3 shadow-[0_18px_40px_-8px_rgba(0,0,0,0.85)]">
+                {FONCTIONNEMENT.liens.map((l) => (
+                  <LienNav
+                    key={l.href}
+                    href={l.href}
+                    className="rounded-lg px-3 py-2 text-[15px] whitespace-nowrap text-brun hover:bg-sable"
+                  >
+                    {l.label}
+                  </LienNav>
+                ))}
+              </div>
+            </div>
+          </div>
           <ChoixLangue langue={langue} className="whitespace-nowrap text-[13px] text-brun hover:text-texte-doux" />
           <ChoixTheme langue={langue} className="text-brun hover:text-texte-doux" />
           <Link
@@ -65,6 +96,14 @@ export async function Header() {
               >
                 {l.label}
                 {l.pastille && <PastilleBlog />}
+              </Link>
+            ))}
+            <p className="mt-1 px-3 pt-2 text-[12px] font-semibold tracking-wide text-texte-doux uppercase">
+              {FONCTIONNEMENT.label}
+            </p>
+            {FONCTIONNEMENT.liens.map((l) => (
+              <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 text-[15px] text-brun hover:bg-sable">
+                {l.label}
               </Link>
             ))}
             <ChoixLangue langue={langue} className="rounded-lg px-3 py-2 text-[15px] text-brun hover:bg-sable" />

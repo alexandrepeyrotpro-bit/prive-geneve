@@ -37,7 +37,7 @@ export async function Footer() {
         <nav aria-label={t("Organiser", "Plan")} className="flex flex-col gap-3 text-[14px] text-etiquette">
           <p className={titreClasse}>{t("Organiser", "Plan")}</p>
           <Link href={lien(langue, "/lieux")} className={lienClasse}>
-            {t("Tous les lieux", "All venues")}
+            {t("Lieux partenaires", "Partner venues")}
           </Link>
           {PAGES_OCCASIONS.map((o) => (
             <Link key={o.slug} href={lien(langue, `/occasions/${o.slug}`)} className={lienClasse}>
