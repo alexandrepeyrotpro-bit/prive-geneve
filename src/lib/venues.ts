@@ -85,6 +85,8 @@ export type Venue = {
   horaires?: string;
   /** false si les photos ne viennent pas d'Akesso : pas de mention « Photo Akesso » (9 déc. 2026). */
   photosAkesso?: boolean;
+  /** Prix donnés par le lieu : affichés sur la fiche (prixDes et prix des menus), à la demande d'Alexandre (14 déc. 2026). */
+  prixValides?: boolean;
   /** Partenaire confirmé par Alexandre (infos publiques reprises de son site, le reste à valider). */
   partenaire?: boolean;
 };
@@ -475,7 +477,7 @@ export const VENUES: Venue[] = [
     cuisine: "francaise",
     quartier: "Plainpalais",
     capaciteMax: 100,
-    prixDes: 0,
+    prixDes: 33,
     accroche: "Bistronomie basque et de saison, cité au Guide Michelin.",
     description:
       "Boulevard Carl-Vogt 29, Didier et Nathalie Taraud ont fait de La Cantine des Commerçants un bistrot à l'esprit basque : une cuisine bistronomique de saison, généreuse et raffinée, en circuits courts, citée au Guide Michelin depuis plusieurs années et sélectionnée dans le Guide des meilleurs restaurants de Suisse. Grandes vitrines, horloge géante, tables en bois et nappes basques rayées de rouge. Jusqu'à 100 couverts en salle et 40 en terrasse, assis ou debout, en privatisation complète ou partielle : repas d'affaires, repas d'entreprise, anniversaire ou fête de famille.",
@@ -484,9 +486,9 @@ export const VENUES: Venue[] = [
       { nom: "Terrasse", assis: 40 },
     ],
     menus: [
-      { nom: "Menus groupes", prix: 0, detail: "Menu unique pour toute la table dès 10 personnes, plusieurs formules au choix selon la saison" },
-      { nom: "Formule déjeuner", prix: 0, detail: "À midi, du mardi au samedi" },
-      { nom: "Menus du soir", prix: 0, detail: "Cuisine bistronomique inspirée du Pays basque" },
+      { nom: "Menus groupes", prix: 59, detail: "Jusqu'à 110 CHF selon la formule. Menu unique pour toute la table dès 10 personnes" },
+      { nom: "Formule déjeuner", prix: 33, detail: "À midi, du mardi au samedi" },
+      { nom: "Menus du soir", prix: 59, detail: "Cuisine bistronomique inspirée du Pays basque" },
     ],
     occasions: ["entreprise", "anniversaire"],
     horaires: "Du mardi au samedi, midi et soir. Le dimanche et le lundi, sur demande",
@@ -502,6 +504,7 @@ export const VENUES: Venue[] = [
     photosAkesso: false,
     fictif: false,
     capacitesValidees: true,
+    prixValides: true,
     partenaire: true,
   },
   {

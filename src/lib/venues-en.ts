@@ -131,7 +131,7 @@ export const VENUES_EN: Record<string, VenueEn> = {
       "At Boulevard Carl-Vogt 29, Didier and Nathalie Taraud have made La Cantine des Commerçants a Basque-spirited bistro: generous, refined seasonal bistronomy from local suppliers, listed in the Michelin Guide for several years and selected in the guide to Switzerland's best restaurants. Big shop windows, a giant clock, wooden tables and red-striped Basque table linen. Up to 100 guests in the dining room and 40 on the terrace, seated or standing, for a full or partial private hire: business lunches, company dinners, birthdays or family celebrations.",
     espaces: ["Dining room", "Terrace"],
     menus: [
-      { nom: "Group menus", detail: "One menu for the whole table from 10 guests, several seasonal options to choose from" },
+      { nom: "Group menus", detail: "Up to CHF 110 depending on the package. One menu for the whole table from 10 guests" },
       { nom: "Lunch set menu", detail: "At lunchtime, Tuesday to Saturday" },
       { nom: "Evening menus", detail: "Bistronomy inspired by the Basque Country" },
     ],
