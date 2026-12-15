@@ -29,8 +29,8 @@ const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 const AVANTAGES = {
   fr: [
     {
-      titre: "Un shooting photo offert avec Grand Cru",
-      texte: "Avec la formule Grand Cru, l'agence Akesso vient photographier votre lieu et vos plats (5 photos du lieu et 10 photos de plats, livrées pour votre communication). Votre fiche donne faim dès la première image (on décline toute responsabilité).",
+      titre: "Vos photos, ou les nôtres",
+      texte: `Envoyez-nous vos photos et nous créons votre fiche. Vous préférez des images pro ? L'agence Akesso vient photographier votre lieu et vos plats, en option à ${OFFRE.prixShootingCHF} CHF (${OFFRE.photosLieu} photos du lieu et ${OFFRE.photosPlats} photos de plats, livrées pour votre communication). Votre fiche donne faim dès la première image (on décline toute responsabilité).`,
     },
     {
       titre: "Des demandes qualifiées",
@@ -47,8 +47,8 @@ const AVANTAGES = {
   ],
   en: [
     {
-      titre: "A free photo shoot with Grand Cru",
-      texte: "With the Grand Cru plan, the Akesso agency photographs your venue and your dishes (5 venue photos and 10 dish photos, delivered for your own marketing). Your page makes people hungry from the very first picture (we accept no liability).",
+      titre: "Your photos, or ours",
+      texte: `Send us your photos and we create your page. Prefer professional pictures? The Akesso agency photographs your venue and your dishes, as an option for CHF ${OFFRE.prixShootingCHF} (${OFFRE.photosLieu} venue photos and ${OFFRE.photosPlats} dish photos, delivered for your own marketing). Your page makes people hungry from the very first picture (we accept no liability).`,
     },
     {
       titre: "Qualified requests",
@@ -175,8 +175,8 @@ export default async function PageRestaurants() {
             <h2 className="text-[30px] font-bold text-white sm:text-[40px]">{t("Rejoindre la sélection", "Join the selection")}</h2>
             <p className="max-w-[460px] text-[17px] text-creme-texte">
               {t(
-                "Laissez-nous vos coordonnées : nous vous rappelons pour présenter la plateforme et planifier le shooting. Promis, on ne vous vendra pas de cuisine équipée.",
-                "Leave us your details: we'll call you back to present the platform and plan the photo shoot. And no, we won't try to sell you a fitted kitchen.",
+                "Laissez-nous vos coordonnées : nous vous rappelons pour présenter la plateforme et créer votre fiche. Promis, on ne vous vendra pas de cuisine équipée.",
+                "Leave us your details: we'll call you back to present the platform and create your page. And no, we won't try to sell you a fitted kitchen.",
               )}
             </p>
             <p className="text-[15px] text-creme-texte">
@@ -224,7 +224,6 @@ const INCLUS = {
       "Accès à l'agenda du site : vos événements y sont publiés",
       "Un article de blog sur votre lieu chaque mois, rédigé par nos soins",
       "Votre vidéo diffusée une à deux fois par mois sur la page d'accueil de Tchintchin",
-      `1 shooting photo dans votre établissement offert, par l'agence Akesso : ${OFFRE.photosLieu} photos du lieu et ${OFFRE.photosPlats} photos de plats, livrées pour votre communication`,
     ],
     en: [
       "Everything in Apéro",
@@ -232,7 +231,6 @@ const INCLUS = {
       "Access to the site's calendar: your events are published there",
       "A blog article about your venue every month, written by us",
       "Your video shown on the Tchintchin home page once or twice a month",
-      `1 free photo shoot at your venue by the Akesso agency: ${OFFRE.photosLieu} venue photos and ${OFFRE.photosPlats} dish photos, delivered for your own marketing`,
     ],
   },
 };
@@ -298,7 +296,8 @@ function Formules({ langue }: { langue: Langue }) {
                 "Engagement limité à 2 mois de préavis : pour arrêter, il suffit de nous prévenir 2 mois à l'avance.",
                 "Nous vous prévenons avant la fin de la période offerte.",
                 "Prix en francs suisses, par établissement. Aucune commission sur les événements que vous réalisez.",
-                "Le shooting photo est réalisé par l'agence Akesso et ne comprend que des photos. La vidéo diffusée sur la page d'accueil (Grand Cru) est celle que vous nous fournissez.",
+                `Shooting photo en option, pour les deux formules : ${OFFRE.prixShootingCHF} CHF, réalisé par l'agence Akesso (${OFFRE.photosLieu} photos du lieu et ${OFFRE.photosPlats} photos de plats, photos uniquement). Sans shooting, votre fiche est créée avec les photos que vous nous envoyez.`,
+                "La vidéo diffusée sur la page d'accueil (Grand Cru) est celle que vous nous fournissez.",
               ],
               [
                 `Launch offer: the first ${OFFRE.moisOfferts} months are free with no commitment. You can stop at any time during this period, at no cost.`,
@@ -306,13 +305,14 @@ function Formules({ langue }: { langue: Langue }) {
                 "Your only commitment is 2 months' notice: to stop, just let us know 2 months ahead.",
                 "We'll let you know before the free period ends.",
                 "Prices in Swiss francs, per venue. No commission on the events you host.",
-                "The photo shoot is done by the Akesso agency and covers photos only. The video shown on the home page (Grand Cru) is the one you provide.",
+                `Optional photo shoot, for both plans: CHF ${OFFRE.prixShootingCHF}, by the Akesso agency (${OFFRE.photosLieu} venue photos and ${OFFRE.photosPlats} dish photos, photos only). Without a shoot, your page is created with the photos you send us.`,
+                "The video shown on the home page (Grand Cru) is the one you provide.",
               ],
             ).map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <p className="text-[13px]">{t("Conditions en vigueur au 15 décembre 2026.", "Terms in force as of 15 December 2026.")}</p>
+          <p className="text-[13px]">{t("Conditions en vigueur au 16 décembre 2026.", "Terms in force as of 16 December 2026.")}</p>
         </div>
       </div>
     </section>
