@@ -19,7 +19,8 @@ export const OFFRE = {
   moisOfferts: 3,
   /** Paiement mois par mois (Alexandre, 14 déc. 2026). */
   preavisMois: 2,
-  /** Shooting Akesso compris dans Grand Cru. */
+  /** Shooting Akesso en option payante, pour toutes les formules (Alexandre, 15 déc. 2026). */
+  prixShootingCHF: 350,
   photosLieu: 5,
   photosPlats: 10,
 };
