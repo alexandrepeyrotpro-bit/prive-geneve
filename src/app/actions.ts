@@ -1,7 +1,7 @@
 "use server";
 
 import { enregistrer } from "@/lib/leads";
-import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT } from "@/lib/occasions";
+import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, ZONES } from "@/lib/occasions";
 import { getVenue } from "@/lib/venues";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import { estLangue, type Langue } from "@/lib/i18n";
@@ -94,7 +94,7 @@ function valeursDe(fd: FormData): Record<string, string> {
   // Plusieurs lieux cochés : on les garde tous.
   v.lieu = lieuxDe(fd).join(",");
   v.cuisines = choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",");
-  v.types_etablissement = choixDe(fd, "types_etablissement", TYPES_ETABLISSEMENT).join(",");
+  v.types_etablissement = choixDe(fd, "types_etablissement", [...TYPES_ETABLISSEMENT, ...ZONES]).join(",");
   v.animations = choixDe(fd, "animations", ANIMATIONS).join(",");
   return v;
 }
@@ -138,7 +138,7 @@ export async function envoyerDemande(
     // Lieu fixé (venu d'une fiche) ou, sinon, les restaurants qui correspondent, affichés sous les critères.
     lieu: (lieuxDe(fd).length > 0 ? lieuxDe(fd) : lieuxDe(fd, "lieux_proposes")).join(",") || null,
     cuisines: choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",") || null,
-    types_etablissement: choixDe(fd, "types_etablissement", TYPES_ETABLISSEMENT).join(",") || null,
+    types_etablissement: choixDe(fd, "types_etablissement", [...TYPES_ETABLISSEMENT, ...ZONES]).join(",") || null,
     animations: choixDe(fd, "animations", ANIMATIONS).join(",") || null,
     envies: texte(fd, "envies", 2000) || null,
     prenom: texte(fd, "prenom", 80),

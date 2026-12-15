@@ -5,7 +5,7 @@ import Image from "next/image";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
-import { AFFICHER_ANIMATIONS, ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, libelle } from "@/lib/occasions";
+import { AFFICHER_ANIMATIONS, ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, ZONES, libelle } from "@/lib/occasions";
 import { lien, tr, type Langue } from "@/lib/i18n";
 import { BoutonEnvoi, Champ, ChampPiege, classeSaisie, useFocusErreur, useFocusSucces } from "./champs";
 import { ChampSuivi } from "./Suivi";
@@ -199,6 +199,15 @@ export function FormulaireDemande({
             legende={t("Type d'établissement (facultatif, plusieurs choix possibles)", "Type of venue (optional, pick as many as you like)")}
             nom="types_etablissement"
             options={TYPES_ETABLISSEMENT}
+            langue={langue}
+            choisis={typesChoisis}
+          />
+        )}
+        {lieuFixe ? null : (
+          <ChoixMultiples
+            legende={t("Localisation (facultatif)", "Location (optional)")}
+            nom="types_etablissement"
+            options={ZONES}
             langue={langue}
             choisis={typesChoisis}
           />
