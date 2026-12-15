@@ -16,8 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr(langue, "Espace restaurants : rejoindre la sélection", "For restaurants: join the selection"),
     description: tr(
       langue,
-      "Recevez des demandes d'événements privés qualifiées à Genève. 3 premiers mois offerts sans engagement, puis abonnement dès 69 CHF par mois, sans commission.",
-      "Get qualified private event requests in Geneva. First 3 months free with no commitment, then a subscription from CHF 69 a month, no commission.",
+      "Recevez des demandes d'événements privés qualifiées à Genève. 2 premiers mois offerts sans engagement, puis abonnement dès 69 CHF par mois, sans commission.",
+      "Get qualified private event requests in Geneva. First 2 months free with no commitment, then a subscription from CHF 69 a month, no commission.",
     ),
     alternates: alternates(langue, "/restaurants"),
     openGraph: openGraph(langue, "/restaurants"),
@@ -72,8 +72,8 @@ const FAQ = {
       r: "Cela dépend de votre capacité, de vos prix et de la saison (décembre, accrochez-vous). Nous comptons chaque demande qui passe par notre formulaire et vous partageons ces chiffres.",
     },
     {
-      q: "Que se passe-t-il après les 3 mois offerts ?",
-      r: "Pendant les 3 premiers mois, vous êtes libre d'arrêter à tout moment, sans frais. Ensuite, l'abonnement de la formule choisie est facturé chaque mois. Pour arrêter, un simple préavis de 2 mois suffit. Nous vous prévenons avant la fin de la période offerte : pas de mauvaise surprise, ce n'est pas notre genre.",
+      q: "Que se passe-t-il après les 2 mois offerts ?",
+      r: "Pendant les 2 premiers mois, vous êtes libre d'arrêter à tout moment, sans frais. Ensuite, l'abonnement de la formule choisie est facturé chaque mois. Pour arrêter, un simple préavis de 2 mois suffit. Nous vous prévenons avant la fin de la période offerte : pas de mauvaise surprise, ce n'est pas notre genre.",
     },
     {
       q: "Comment se passe la facturation ?",
@@ -90,8 +90,8 @@ const FAQ = {
       r: "It depends on your capacity, your prices and the season (December: brace yourself). We count every request that comes through our form and share the numbers with you.",
     },
     {
-      q: "What happens after the 3 free months?",
-      r: "During the first 3 months you can stop at any time, at no cost. After that, the plan you chose is billed monthly. To stop, just give 2 months' notice. We'll let you know before the free period ends: no nasty surprises, that's not our style.",
+      q: "What happens after the 2 free months?",
+      r: "During the first 2 months you can stop at any time, at no cost. After that, the plan you chose is billed monthly. To stop, just give 2 months' notice. We'll let you know before the free period ends: no nasty surprises, that's not our style.",
     },
     {
       q: "How does billing work?",

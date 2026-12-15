@@ -197,8 +197,8 @@ export default async function Accueil() {
           </h2>
           <p className="max-w-[700px] text-[18px] text-creme-texte">
             {t(
-              "Rejoignez la sélection : 3 premiers mois offerts sans engagement, demandes qualifiées directement dans votre boîte.",
-              "Join the selection: first 3 months free with no commitment, qualified requests straight to your inbox.",
+              "Rejoignez la sélection : 2 premiers mois offerts sans engagement, demandes qualifiées directement dans votre boîte.",
+              "Join the selection: first 2 months free with no commitment, qualified requests straight to your inbox.",
             )}
           </p>
           <Link
