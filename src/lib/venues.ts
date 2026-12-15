@@ -577,6 +577,33 @@ export function aSallePrivee(v: { slug: string }) {
   return SALLES_PRIVEES.includes(v.slug);
 }
 
+/**
+ * Localisation des lieux, pour le filtre « Centre-ville / Excentré » (15 déc. 2026), d'après leur adresse :
+ * centre-ville = quartiers centraux de la Ville de Genève (Pâquis, Cité, Molard, Bastions, Plainpalais,
+ * Jonction, Coulouvrenière, Eaux-Vives) ; excentré = autres communes (Troinex, Versoix, Plan-les-Ouates).
+ * Silex n'est pas classé (adresse à confirmer) : il n'apparaît dans aucun des deux filtres.
+ */
+export const ZONE_LIEU: Record<string, "centre-ville" | "excentre"> = {
+  mu: "centre-ville", // rue de la Confédération 8
+  alma: "centre-ville", // rue Henri-Blanvalet, Eaux-Vives
+  "les-trois-verres": "centre-ville", // rue Hornung
+  "ciro-trattoria": "centre-ville", // rue de Berne 61, Pâquis
+  "ciro-pizzeria": "centre-ville", // chemin du 23-Août 7, Jonction
+  "creperie-du-molard": "centre-ville", // rue Neuve-du-Molard 19
+  "kiosque-des-bastions": "centre-ville", // parc des Bastions
+  wynwood: "centre-ville", // rue Dancet 17
+  "la-cantine-des-commercants": "centre-ville", // boulevard Carl-Vogt 29
+  "le-23": "centre-ville", // rue de la Coulouvrenière 23
+  bloom: "centre-ville", // boulevard Georges-Favon 22
+  "la-chaumiere": "excentre", // Troinex
+  "le-bolero": "excentre", // Versoix
+  fresha: "excentre", // route de Saint-Julien, Plan-les-Ouates
+};
+
+export function zoneDe(v: { slug: string }) {
+  return ZONE_LIEU[v.slug];
+}
+
 /** Les cinq lieux de la section « Lieux à la une » de l'accueil. */
 export const VENUES_A_LA_UNE = ["silex", "les-trois-verres", "ciro-trattoria", "alma", "la-chaumiere"]
   .map((slug) => VENUES.find((v) => v.slug === slug))

@@ -71,6 +71,15 @@ export const TYPES_ETABLISSEMENT = [
 ];
 
 /**
+ * Localisation (15 déc. 2026) : affichée à part dans le formulaire (« Localisation »), mais envoyée
+ * et enregistrée avec les types d'établissement (même champ types_etablissement, pas de colonne en plus).
+ */
+export const ZONES = [
+  { value: "centre-ville", label: "Centre-ville", en: "City centre" },
+  { value: "excentre", label: "Excentré", en: "Outside the centre" },
+];
+
+/**
  * Choix « Animations et services » masqué dans le formulaire (Alexandre, 13 déc. 2026 :
  * pas encore de prestataires). Remettre à true pour le réafficher.
  */
