@@ -223,6 +223,7 @@ const INCLUS = {
       "Votre lieu en tête des résultats sur Tchintchin",
       "Accès à l'agenda du site : vos événements y sont publiés",
       "Un article de blog sur votre lieu chaque mois, rédigé par nos soins",
+      "Votre vidéo diffusée une à deux fois par mois sur la page d'accueil de Tchintchin",
       `1 shooting photo dans votre établissement offert, par l'agence Akesso : ${OFFRE.photosLieu} photos du lieu et ${OFFRE.photosPlats} photos de plats, livrées pour votre communication`,
     ],
     en: [
@@ -230,6 +231,7 @@ const INCLUS = {
       "Your venue at the top of the results on Tchintchin",
       "Access to the site's calendar: your events are published there",
       "A blog article about your venue every month, written by us",
+      "Your video shown on the Tchintchin home page once or twice a month",
       `1 free photo shoot at your venue by the Akesso agency: ${OFFRE.photosLieu} venue photos and ${OFFRE.photosPlats} dish photos, delivered for your own marketing`,
     ],
   },
@@ -296,7 +298,7 @@ function Formules({ langue }: { langue: Langue }) {
                 "Engagement limité à 2 mois de préavis : pour arrêter, il suffit de nous prévenir 2 mois à l'avance.",
                 "Nous vous prévenons avant la fin de la période offerte.",
                 "Prix en francs suisses, par établissement. Aucune commission sur les événements que vous réalisez.",
-                "Le shooting photo est réalisé par l'agence Akesso et ne comprend que des photos (pas de vidéo).",
+                "Le shooting photo est réalisé par l'agence Akesso et ne comprend que des photos. La vidéo diffusée sur la page d'accueil (Grand Cru) est celle que vous nous fournissez.",
               ],
               [
                 `Launch offer: the first ${OFFRE.moisOfferts} months are free with no commitment. You can stop at any time during this period, at no cost.`,
@@ -304,13 +306,13 @@ function Formules({ langue }: { langue: Langue }) {
                 "Your only commitment is 2 months' notice: to stop, just let us know 2 months ahead.",
                 "We'll let you know before the free period ends.",
                 "Prices in Swiss francs, per venue. No commission on the events you host.",
-                "The photo shoot is done by the Akesso agency and covers photos only (no video).",
+                "The photo shoot is done by the Akesso agency and covers photos only. The video shown on the home page (Grand Cru) is the one you provide.",
               ],
             ).map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <p className="text-[13px]">{t("Conditions en vigueur au 14 décembre 2026.", "Terms in force as of 14 December 2026.")}</p>
+          <p className="text-[13px]">{t("Conditions en vigueur au 15 décembre 2026.", "Terms in force as of 15 December 2026.")}</p>
         </div>
       </div>
     </section>
