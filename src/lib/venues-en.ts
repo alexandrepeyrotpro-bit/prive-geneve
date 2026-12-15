@@ -280,8 +280,8 @@ export const VENUES_EN: Record<string, VenueEn> = {
     type: "Cocktail bar",
     accroche: "Cocktails, neon lights and a private lounge.",
     description:
-      "At rue Dancet 17, a warm cocktail bar: a big room with high tables, a brick-walled room, a private lounge around a large wooden table and a neon-lit bar. House cocktails and sharing boards.",
-    espaces: ["Main room (high tables)", "Brick room", "Private lounge"],
+      "At rue Dancet 17, a warm cocktail bar: a big room with high tables, a brick-walled room, a private lounge around a large wooden table and a neon-lit bar. Up to 100 guests inside, seated or standing, with a preference for a standing cocktail dinner. In summer, the terrace holds around sixty guests. House cocktails and sharing boards.",
+    espaces: ["The whole inside (main room, brick room, bar)", "Private lounge", "Terrace (in summer)"],
     menus: [],
     photos: [
       "The Wynwood's main room, high tables and leather stools",

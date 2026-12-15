@@ -20,7 +20,7 @@ import { VENUES_EN } from "./venues-en";
  * Crêperie du Molard : capacités, menu groupe et 2 photos envoyés par le restaurant le 12 déc. 2026 (mail à contact@).
  * La Cantine des Commerçants : capacités, espaces, formules et horaires envoyés par le restaurant le 14 déc. 2026 (mail à contact@) ; photos de son site lacantine.ch.
  * Le 23 et Bloom (même équipe, Mathieu de Changy) : partenaires le 14 déc. 2026, textes d'après le23.ch, sa brochure événements et geneve.com ; photos de leurs sites (Bloom : geneve.com, son site était hors ligne) ; capacités inconnues.
- * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités et menus inconnus ; adresse rue Dancet 17 (affiche de la soirée pull moche).
+ * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; adresse rue Dancet 17 (affiche de la soirée pull moche) ; capacités données par le lieu le 15 déc. 2026 (100 personnes à l'intérieur, assis ou debout, apéro dînatoire debout préféré, terrasse d'environ 60 personnes en été) ; menus inconnus.
  * Les photos sont des photos Akesso, sauf celles de MÙ et du Kiosque des Bastions
  * (champ photosAkesso: false, confirmé par Alexandre le 9 déc. 2026)
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
@@ -445,16 +445,16 @@ export const VENUES: Venue[] = [
     type: "Bar à cocktails",
     cuisine: "bar-cocktails",
     quartier: "Genève",
-    // Capacités et prix inconnus : masqués sur le site, à demander au lieu (9 déc. 2026).
-    capaciteMax: 0,
+    // Capacités données par le lieu le 15 déc. 2026 ; prix inconnu.
+    capaciteMax: 100,
     prixDes: 0,
     accroche: "Bar à cocktails, néons et salon privé.",
     description:
-      "Rue Dancet 17, un bar à cocktails chaleureux : grande salle aux tables hautes, salle au mur de briques, salon privé autour d'une grande table en bois et un bar aux néons. Cocktails maison et planches à partager.",
+      "Rue Dancet 17, un bar à cocktails chaleureux : grande salle aux tables hautes, salle au mur de briques, salon privé autour d'une grande table en bois et un bar aux néons. Jusqu'à 100 personnes à l'intérieur, assises ou debout, avec une préférence pour l'apéro dînatoire debout. En été, la terrasse accueille une soixantaine de personnes. Cocktails maison et planches à partager.",
     espaces: [
-      { nom: "Grande salle (tables hautes)", assis: 0, debout: 0 },
-      { nom: "Salle aux briques", assis: 0, debout: 0 },
-      { nom: "Salon privé", assis: 0, debout: 0 },
+      { nom: "Tout l'intérieur (grande salle, salle aux briques, bar)", assis: 100, debout: 100 },
+      { nom: "Salon privé" },
+      { nom: "Terrasse (en été)", personnes: 60 },
     ],
     menus: [],
     occasions: ["entreprise", "anniversaire", "evjf-evg"],
@@ -468,6 +468,7 @@ export const VENUES: Venue[] = [
       { src: "/lieux/wynwood/cocktail.jpg", alt: "Cocktail maison aux fleurs et agrumes au Wynwood" },
     ],
     fictif: true,
+    capacitesValidees: true,
     partenaire: true,
   },
   {
