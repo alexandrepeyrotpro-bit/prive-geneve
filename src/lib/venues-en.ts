@@ -292,4 +292,35 @@ export const VENUES_EN: Record<string, VenueEn> = {
       "House cocktail with flowers and citrus at the Wynwood",
     ],
   },
+  "baton-rouge": {
+    type: "Cocktail bar and club",
+    accroche: "Cocktails, Italian-style sushi and a basement club all to yourselves.",
+    description:
+      "At Boulevard Georges-Favon 14, Bâton-Rouge is a cocktail bar that turns into a dance bar as the night goes on. For your event, the basement club is yours from 6 pm to midnight, from 30 guests and with no hire fee: signature cocktails, Rollini (Italian-style sushi with mortadella and pistachio or truffled ham), artisan focaccias and sharing boards, with the music of your choice. At midnight the club opens to the public and your guests can keep partying until closing time, with 20% off drinks from the menu. Vegetarian and alcohol-free options in every package. Ideal for a company party, a birthday or a hen or stag night.",
+    espaces: ["The basement club (bar, dance floor and banquettes)"],
+    menus: [
+      {
+        nom: "Classic package",
+        detail:
+          "One cocktail, beer or glass of wine per guest, wine to share, Rollini, arancinetti, focaccias and Italian cheese and charcuterie boards. CHF 1,500 for 30 guests",
+      },
+      {
+        nom: "Premium package",
+        detail:
+          "Welcome prosecco, two cocktails per guest, wine, a round of shots, Rollini, involtini, focaccias and Sicilian cannoli, private DJ. CHF 3,000 for 30 guests",
+      },
+      {
+        nom: "Signature package",
+        detail:
+          "Welcome champagne, three cocktails per guest, wine, unlimited soft drinks, shots, cheese and charcuterie platters, Rollini, focaccias, Italian desserts, private DJ and a dedicated team. CHF 4,500 for 30 guests",
+      },
+    ],
+    horaires:
+      "Every evening from 6 pm to midnight, from 30 guests. At midnight the club opens to the public and your guests can stay until closing time",
+    photos: [
+      "The bar of Bâton-Rouge's basement club, lit-up bottles and a red-lined counter",
+      "Bâton-Rouge's dance floor and its red neon sign",
+      "Red velvet banquettes and tables under Bâton-Rouge's purple lights",
+    ],
+  },
 };
