@@ -161,7 +161,7 @@ export default async function FicheLieu({
             {venue.menus.length > 0 ? (
               <section className="flex flex-col gap-4">
                 <h2 className="text-[24px] font-bold text-brun">
-                  {venue.capacitesValidees ? t("Formules pour les groupes", "Group packages") : t("Exemples de menus", "Sample menus")}
+                  {venue.capacitesValidees || venue.prixValides ? t("Formules pour les groupes", "Group packages") : t("Exemples de menus", "Sample menus")}
                 </h2>
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {venue.menus.map((m) => (

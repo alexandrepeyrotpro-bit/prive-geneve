@@ -61,6 +61,8 @@ export function Galerie({ venue, langue = "fr" }: { venue: Venue; langue?: Langu
   const reste = photos.length - VISIBLES;
   // Deux photos seulement : deux grands visuels côte à côte (sinon la grille reste à moitié vide).
   const duo = photos.length === 2;
+  // Trois photos : les deux petites prennent chacune toute une demi-largeur sur ordinateur.
+  const trio = photos.length === 3;
   const courante = index === null ? null : photos[index];
 
   return (
@@ -83,7 +85,9 @@ export function Galerie({ venue, langue = "fr" }: { venue: Venue; langue?: Langu
                   ? "col-span-2 aspect-[4/3] lg:row-span-2"
                   : i === 0
                     ? "col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto"
-                    : "aspect-square"
+                    : trio
+                      ? "aspect-square lg:col-span-2 lg:aspect-[2/1]"
+                      : "aspect-square"
               }`}
             >
               <Image
