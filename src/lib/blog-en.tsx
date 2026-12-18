@@ -195,7 +195,7 @@ export const ARTICLES_EN: Record<string, ArticleEn> = {
   },
   "ciro-trattoria-ouvre-son-cafe": {
     titre: "Ciro Trattoria opens a café (and its ciabatte will get people talking)",
-    resume: "New at Ciro Trattoria: a café and a grab-and-go menu. The star of the show is the ciabatta.",
+    resume: "New at Ciro Trattoria in Geneva: a café and a grab-and-go menu, to take away or eat in. The star of the show is the ciabatta.",
     alts: {
       "/blog/ciro-cafe/ciabatte-trio.jpg": "Three filled ciabatte on metal trays, wooden table",
       "/blog/ciro-cafe/ciabatta-vin-rouge.jpg": "A filled ciabatta and a glass of red wine at Ciro Trattoria",
