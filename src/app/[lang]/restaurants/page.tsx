@@ -16,8 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr(langue, "Espace restaurants : rejoindre la sélection", "For restaurants: join the selection"),
     description: tr(
       langue,
-      "Recevez des demandes d'événements privés qualifiées à Genève. 3 premiers mois offerts sans engagement, puis abonnement dès 69 CHF par mois, sans commission.",
-      "Get qualified private event requests in Geneva. First 3 months free with no commitment, then a subscription from CHF 69 a month, no commission.",
+      "Recevez des demandes d'événements privés qualifiées à Genève. 2 premiers mois offerts sans engagement, puis abonnement dès 69 CHF par mois, sans commission.",
+      "Get qualified private event requests in Geneva. First 2 months free with no commitment, then a subscription from CHF 69 a month, no commission.",
     ),
     alternates: alternates(langue, "/restaurants"),
     openGraph: openGraph(langue, "/restaurants"),
@@ -29,8 +29,8 @@ const conteneur = "mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[120px]";
 const AVANTAGES = {
   fr: [
     {
-      titre: "Un shooting photo offert avec Grand Cru",
-      texte: "Avec la formule Grand Cru, l'agence Akesso vient photographier votre lieu et vos plats (5 photos du lieu et 10 photos de plats, livrées pour votre communication). Votre fiche donne faim dès la première image (on décline toute responsabilité).",
+      titre: "Vos photos, ou les nôtres",
+      texte: `Envoyez-nous vos photos et nous créons votre fiche. Vous préférez des images pro ? L'agence Akesso vient photographier votre lieu et vos plats, en option à ${OFFRE.prixShootingCHF} CHF (${OFFRE.photosLieu} photos du lieu et ${OFFRE.photosPlats} photos de plats, livrées pour votre communication). Votre fiche donne faim dès la première image (on décline toute responsabilité).`,
     },
     {
       titre: "Des demandes qualifiées",
@@ -47,8 +47,8 @@ const AVANTAGES = {
   ],
   en: [
     {
-      titre: "A free photo shoot with Grand Cru",
-      texte: "With the Grand Cru plan, the Akesso agency photographs your venue and your dishes (5 venue photos and 10 dish photos, delivered for your own marketing). Your page makes people hungry from the very first picture (we accept no liability).",
+      titre: "Your photos, or ours",
+      texte: `Send us your photos and we create your page. Prefer professional pictures? The Akesso agency photographs your venue and your dishes, as an option for CHF ${OFFRE.prixShootingCHF} (${OFFRE.photosLieu} venue photos and ${OFFRE.photosPlats} dish photos, delivered for your own marketing). Your page makes people hungry from the very first picture (we accept no liability).`,
     },
     {
       titre: "Qualified requests",
@@ -72,8 +72,8 @@ const FAQ = {
       r: "Cela dépend de votre capacité, de vos prix et de la saison (décembre, accrochez-vous). Nous comptons chaque demande qui passe par notre formulaire et vous partageons ces chiffres.",
     },
     {
-      q: "Que se passe-t-il après les 3 mois offerts ?",
-      r: "Pendant les 3 premiers mois, vous êtes libre d'arrêter à tout moment, sans frais. Ensuite, l'abonnement de la formule choisie est facturé chaque mois. Pour arrêter, un simple préavis de 2 mois suffit. Nous vous prévenons avant la fin de la période offerte : pas de mauvaise surprise, ce n'est pas notre genre.",
+      q: "Que se passe-t-il après les 2 mois offerts ?",
+      r: "Pendant les 2 premiers mois, vous êtes libre d'arrêter à tout moment, sans frais. Ensuite, l'abonnement de la formule choisie est facturé chaque mois. Pour arrêter, un simple préavis de 2 mois suffit. Nous vous prévenons avant la fin de la période offerte : pas de mauvaise surprise, ce n'est pas notre genre.",
     },
     {
       q: "Comment se passe la facturation ?",
@@ -90,8 +90,8 @@ const FAQ = {
       r: "It depends on your capacity, your prices and the season (December: brace yourself). We count every request that comes through our form and share the numbers with you.",
     },
     {
-      q: "What happens after the 3 free months?",
-      r: "During the first 3 months you can stop at any time, at no cost. After that, the plan you chose is billed monthly. To stop, just give 2 months' notice. We'll let you know before the free period ends: no nasty surprises, that's not our style.",
+      q: "What happens after the 2 free months?",
+      r: "During the first 2 months you can stop at any time, at no cost. After that, the plan you chose is billed monthly. To stop, just give 2 months' notice. We'll let you know before the free period ends: no nasty surprises, that's not our style.",
     },
     {
       q: "How does billing work?",
@@ -175,8 +175,8 @@ export default async function PageRestaurants() {
             <h2 className="text-[30px] font-bold text-white sm:text-[40px]">{t("Rejoindre la sélection", "Join the selection")}</h2>
             <p className="max-w-[460px] text-[17px] text-creme-texte">
               {t(
-                "Laissez-nous vos coordonnées : nous vous rappelons pour présenter la plateforme et planifier le shooting. Promis, on ne vous vendra pas de cuisine équipée.",
-                "Leave us your details: we'll call you back to present the platform and plan the photo shoot. And no, we won't try to sell you a fitted kitchen.",
+                "Laissez-nous vos coordonnées : nous vous rappelons pour présenter la plateforme et créer votre fiche. Promis, on ne vous vendra pas de cuisine équipée.",
+                "Leave us your details: we'll call you back to present the platform and create your page. And no, we won't try to sell you a fitted kitchen.",
               )}
             </p>
             <p className="text-[15px] text-creme-texte">
@@ -223,14 +223,14 @@ const INCLUS = {
       "Votre lieu en tête des résultats sur Tchintchin",
       "Accès à l'agenda du site : vos événements y sont publiés",
       "Un article de blog sur votre lieu chaque mois, rédigé par nos soins",
-      `1 shooting photo dans votre établissement offert, par l'agence Akesso : ${OFFRE.photosLieu} photos du lieu et ${OFFRE.photosPlats} photos de plats, livrées pour votre communication`,
+      "Votre vidéo diffusée une à deux fois par mois sur la page d'accueil de Tchintchin",
     ],
     en: [
       "Everything in Apéro",
       "Your venue at the top of the results on Tchintchin",
       "Access to the site's calendar: your events are published there",
       "A blog article about your venue every month, written by us",
-      `1 free photo shoot at your venue by the Akesso agency: ${OFFRE.photosLieu} venue photos and ${OFFRE.photosPlats} dish photos, delivered for your own marketing`,
+      "Your video shown on the Tchintchin home page once or twice a month",
     ],
   },
 };
@@ -296,7 +296,8 @@ function Formules({ langue }: { langue: Langue }) {
                 "Engagement limité à 2 mois de préavis : pour arrêter, il suffit de nous prévenir 2 mois à l'avance.",
                 "Nous vous prévenons avant la fin de la période offerte.",
                 "Prix en francs suisses, par établissement. Aucune commission sur les événements que vous réalisez.",
-                "Le shooting photo est réalisé par l'agence Akesso et ne comprend que des photos (pas de vidéo).",
+                `Shooting photo en option, pour les deux formules : ${OFFRE.prixShootingCHF} CHF, réalisé par l'agence Akesso (${OFFRE.photosLieu} photos du lieu et ${OFFRE.photosPlats} photos de plats, photos uniquement). Sans shooting, votre fiche est créée avec les photos que vous nous envoyez.`,
+                "La vidéo diffusée sur la page d'accueil (Grand Cru) est celle que vous nous fournissez.",
               ],
               [
                 `Launch offer: the first ${OFFRE.moisOfferts} months are free with no commitment. You can stop at any time during this period, at no cost.`,
@@ -304,13 +305,14 @@ function Formules({ langue }: { langue: Langue }) {
                 "Your only commitment is 2 months' notice: to stop, just let us know 2 months ahead.",
                 "We'll let you know before the free period ends.",
                 "Prices in Swiss francs, per venue. No commission on the events you host.",
-                "The photo shoot is done by the Akesso agency and covers photos only (no video).",
+                `Optional photo shoot, for both plans: CHF ${OFFRE.prixShootingCHF}, by the Akesso agency (${OFFRE.photosLieu} venue photos and ${OFFRE.photosPlats} dish photos, photos only). Without a shoot, your page is created with the photos you send us.`,
+                "The video shown on the home page (Grand Cru) is the one you provide.",
               ],
             ).map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <p className="text-[13px]">{t("Conditions en vigueur au 14 décembre 2026.", "Terms in force as of 14 December 2026.")}</p>
+          <p className="text-[13px]">{t("Conditions en vigueur au 16 décembre 2026.", "Terms in force as of 16 December 2026.")}</p>
         </div>
       </div>
     </section>

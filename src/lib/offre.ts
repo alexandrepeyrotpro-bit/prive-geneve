@@ -16,10 +16,11 @@ export const FORMULES: Formule[] = [
 
 export const OFFRE = {
   /** Offre de lancement : premiers mois offerts, sans engagement. */
-  moisOfferts: 3,
+  moisOfferts: 2,
   /** Paiement mois par mois (Alexandre, 14 déc. 2026). */
   preavisMois: 2,
-  /** Shooting Akesso compris dans Grand Cru. */
+  /** Shooting Akesso en option payante, pour toutes les formules (Alexandre, 15 déc. 2026). */
+  prixShootingCHF: 350,
   photosLieu: 5,
   photosPlats: 10,
 };

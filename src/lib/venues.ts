@@ -20,7 +20,8 @@ import { VENUES_EN } from "./venues-en";
  * Crêperie du Molard : capacités, menu groupe et 2 photos envoyés par le restaurant le 12 déc. 2026 (mail à contact@).
  * La Cantine des Commerçants : capacités, espaces, formules et horaires envoyés par le restaurant le 14 déc. 2026 (mail à contact@) ; photos de son site lacantine.ch.
  * Le 23 et Bloom (même équipe, Mathieu de Changy) : partenaires le 14 déc. 2026, textes d'après le23.ch, sa brochure événements et geneve.com ; photos de leurs sites (Bloom : geneve.com, son site était hors ligne) ; capacités inconnues.
- * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; espaces d'après les photos, capacités et menus inconnus ; adresse rue Dancet 17 (affiche de la soirée pull moche).
+ * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; adresse rue Dancet 17 (affiche de la soirée pull moche) ; capacités données par le lieu le 15 déc. 2026 (100 personnes à l'intérieur, assis ou debout, apéro dînatoire debout préféré, terrasse d'environ 60 personnes en été) ; menus inconnus.
+ * Bâton-Rouge (Alexis Ghizzo) : offres, conditions et 3 photos envoyées par le lieu le 15 déc. 2026 (mail à contact@) ; adresse et ambiance d'après batonrouge.swiss ; capacité maximale inconnue (minimum 30 personnes).
  * Les photos sont des photos Akesso, sauf celles de MÙ et du Kiosque des Bastions
  * (champ photosAkesso: false, confirmé par Alexandre le 9 déc. 2026)
  * (dossiers Dropbox partagés par Alexandre les 3 et 4 déc. 2026).
@@ -445,16 +446,16 @@ export const VENUES: Venue[] = [
     type: "Bar à cocktails",
     cuisine: "bar-cocktails",
     quartier: "Genève",
-    // Capacités et prix inconnus : masqués sur le site, à demander au lieu (9 déc. 2026).
-    capaciteMax: 0,
+    // Capacités données par le lieu le 15 déc. 2026 ; prix inconnu.
+    capaciteMax: 100,
     prixDes: 0,
     accroche: "Bar à cocktails, néons et salon privé.",
     description:
-      "Rue Dancet 17, un bar à cocktails chaleureux : grande salle aux tables hautes, salle au mur de briques, salon privé autour d'une grande table en bois et un bar aux néons. Cocktails maison et planches à partager.",
+      "Rue Dancet 17, un bar à cocktails chaleureux : grande salle aux tables hautes, salle au mur de briques, salon privé autour d'une grande table en bois et un bar aux néons. Jusqu'à 100 personnes à l'intérieur, assises ou debout, avec une préférence pour l'apéro dînatoire debout. En été, la terrasse accueille une soixantaine de personnes. Cocktails maison et planches à partager.",
     espaces: [
-      { nom: "Grande salle (tables hautes)", assis: 0, debout: 0 },
-      { nom: "Salle aux briques", assis: 0, debout: 0 },
-      { nom: "Salon privé", assis: 0, debout: 0 },
+      { nom: "Tout l'intérieur (grande salle, salle aux briques, bar)", assis: 100, debout: 100 },
+      { nom: "Salon privé" },
+      { nom: "Terrasse (en été)", personnes: 60 },
     ],
     menus: [],
     occasions: ["entreprise", "anniversaire", "evjf-evg"],
@@ -468,6 +469,7 @@ export const VENUES: Venue[] = [
       { src: "/lieux/wynwood/cocktail.jpg", alt: "Cocktail maison aux fleurs et agrumes au Wynwood" },
     ],
     fictif: true,
+    capacitesValidees: true,
     partenaire: true,
   },
   {
@@ -562,19 +564,94 @@ export const VENUES: Venue[] = [
     fictif: true,
     partenaire: true,
   },
+  {
+    slug: "baton-rouge",
+    nom: "Bâton-Rouge",
+    type: "Bar à cocktails et club",
+    cuisine: "bar-cocktails",
+    quartier: "Plainpalais",
+    // Offres et conditions envoyées par le lieu le 15 déc. 2026 (mail d'Alexis Ghizzo à contact@) ; capacité maximale inconnue.
+    capaciteMax: 0,
+    prixDes: 50,
+    accroche: "Cocktails, sushis à l'italienne et club en sous-sol rien qu'à vous.",
+    description:
+      "Boulevard Georges-Favon 14, Bâton-Rouge est un bar à cocktails qui se transforme en bar dansant au fil de la soirée. Pour votre événement, le club en sous-sol vous est réservé de 18 h à minuit, dès 30 personnes et sans frais de location : cocktails signatures, Rollini (des sushis à l'italienne à la mortadelle et pistache ou au jambon truffé), focaccias artisanales et planches à partager, avec la musique de votre choix. À minuit, le club ouvre au public et vos invités peuvent prolonger la fête jusqu'à la fermeture, avec 20 % de réduction sur les boissons à la carte. Alternatives végétariennes et sans alcool dans toutes les formules. Idéal pour une soirée d'entreprise, un anniversaire ou un EVJF.",
+    espaces: [{ nom: "Le club en sous-sol (bar, piste de danse et banquettes)" }],
+    menus: [
+      {
+        nom: "Offre Classique",
+        prix: 50,
+        detail:
+          "Un cocktail, une bière ou un verre de vin par personne, vin à partager, Rollini, arancinetti, focaccias et planches de fromages et charcuteries italiennes. 1 500 CHF pour 30 personnes",
+      },
+      {
+        nom: "Offre Premium",
+        prix: 100,
+        detail:
+          "Prosecco d'accueil, deux cocktails par personne, vin, une tournée de shots, Rollini, involtini, focaccias et cannoli siciliens, DJ privé. 3 000 CHF pour 30 personnes",
+      },
+      {
+        nom: "Offre Signature",
+        prix: 150,
+        detail:
+          "Champagne d'accueil, trois cocktails par personne, vin, softs à volonté, shots, plateaux de fromages et charcuteries, Rollini, focaccias, desserts italiens, DJ privé et équipe dédiée. 4 500 CHF pour 30 personnes",
+      },
+    ],
+    occasions: ["entreprise", "anniversaire", "evjf-evg"],
+    horaires:
+      "Tous les soirs de 18 h à minuit, dès 30 personnes. À minuit, le club ouvre au public et vos invités peuvent rester jusqu'à la fermeture",
+    photos: [
+      { src: "/lieux/baton-rouge/bar.jpg", alt: "Le bar du club en sous-sol de Bâton-Rouge, bouteilles éclairées et comptoir souligné de rouge" },
+      { src: "/lieux/baton-rouge/club.jpg", alt: "La piste de danse de Bâton-Rouge et l'enseigne au néon rouge" },
+      { src: "/lieux/baton-rouge/banquettes.jpg", alt: "Banquettes en velours rouge et tables sous les lumières violettes de Bâton-Rouge" },
+    ],
+    teinte: "#7a2a2a",
+    photosAkesso: false,
+    fictif: false,
+    prixValides: true,
+    partenaire: true,
+  },
 ];
 
 /**
  * Lieux qui ont une salle privée (un espace séparé à réserver pour son groupe), pour le filtre
  * « Salle privée » de la page Lieux et du formulaire de demande (14 déc. 2026).
  * Ne mettre ici que les lieux sûrs : Alma (Cobá, speakeasy privatisable), Fresha (Salon Fresha, 88 m²),
- * Wynwood (salon privé). À confirmer avec les lieux : Le Boléro (salle Mangia bene),
+ * Wynwood (salon privé), Bâton-Rouge (club en sous-sol réservé de 18 h à minuit). À confirmer avec les lieux : Le Boléro (salle Mangia bene),
  * Ciro Trattoria (petite salle) et La Chaumière (plusieurs salles), dont les espaces ne sont pas validés.
  */
-export const SALLES_PRIVEES = ["alma", "fresha", "wynwood"];
+export const SALLES_PRIVEES = ["alma", "fresha", "wynwood", "baton-rouge"];
 
 export function aSallePrivee(v: { slug: string }) {
   return SALLES_PRIVEES.includes(v.slug);
+}
+
+/**
+ * Localisation des lieux, pour le filtre « Centre-ville / Excentré » (15 déc. 2026), d'après leur adresse :
+ * centre-ville = quartiers centraux de la Ville de Genève (Pâquis, Cité, Molard, Bastions, Plainpalais,
+ * Jonction, Coulouvrenière, Eaux-Vives) ; excentré = autres communes (Troinex, Versoix, Plan-les-Ouates).
+ * Silex n'est pas classé (adresse à confirmer) : il n'apparaît dans aucun des deux filtres.
+ */
+export const ZONE_LIEU: Record<string, "centre-ville" | "excentre"> = {
+  mu: "centre-ville", // rue de la Confédération 8
+  alma: "centre-ville", // rue Henri-Blanvalet, Eaux-Vives
+  "les-trois-verres": "centre-ville", // rue Hornung
+  "ciro-trattoria": "centre-ville", // rue de Berne 61, Pâquis
+  "ciro-pizzeria": "centre-ville", // chemin du 23-Août 7, Jonction
+  "creperie-du-molard": "centre-ville", // rue Neuve-du-Molard 19
+  "kiosque-des-bastions": "centre-ville", // parc des Bastions
+  wynwood: "centre-ville", // rue Dancet 17
+  "la-cantine-des-commercants": "centre-ville", // boulevard Carl-Vogt 29
+  "le-23": "centre-ville", // rue de la Coulouvrenière 23
+  bloom: "centre-ville", // boulevard Georges-Favon 22
+  "baton-rouge": "centre-ville", // boulevard Georges-Favon 14
+  "la-chaumiere": "excentre", // Troinex
+  "le-bolero": "excentre", // Versoix
+  fresha: "excentre", // route de Saint-Julien, Plan-les-Ouates
+};
+
+export function zoneDe(v: { slug: string }) {
+  return ZONE_LIEU[v.slug];
 }
 
 /** Les cinq lieux de la section « Lieux à la une » de l'accueil. */

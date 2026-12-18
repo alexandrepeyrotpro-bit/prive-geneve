@@ -21,8 +21,8 @@ export function FormulaireCandidature({ langue = "fr" }: { langue?: Langue }) {
         <h3 className="text-[24px] font-bold">{t("Merci ! Gardez votre téléphone à portée de main.", "Thank you! Keep your phone close.")}</h3>
         <p className="text-[16px] text-texte-doux">
           {t(
-            "Nous vous rappelons pour présenter la sélection et organiser le shooting. Pensez à faire briller les verres.",
-            "We'll call you back to present the selection and plan the photo shoot. Time to polish the glasses.",
+            "Nous vous rappelons pour présenter la sélection et créer votre fiche. Pensez à faire briller les verres.",
+            "We'll call you back to present the selection and create your page. Time to polish the glasses.",
           )}
         </p>
       </div>

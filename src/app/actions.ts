@@ -1,7 +1,7 @@
 "use server";
 
 import { enregistrer } from "@/lib/leads";
-import { ANIMATIONS, BESOINS, BOISSONS, BUDGETS, CUISINES_DEMANDE, FORMATS, OCCASIONS, OCCASION_AUTRE, PRIVATISATIONS, REGIMES, TYPES_ETABLISSEMENT } from "@/lib/occasions";
+import { ANIMATIONS, BESOINS, BOISSONS, BUDGETS, CUISINES_DEMANDE, FORMATS, OCCASIONS, OCCASIONS_FORMULAIRE, OCCASION_AUTRE, PRIVATISATIONS, REGIMES, TYPES_ETABLISSEMENT, ZONES } from "@/lib/occasions";
 import { getVenue } from "@/lib/venues";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import { estLangue, type Langue } from "@/lib/i18n";
@@ -96,7 +96,7 @@ function valeursDe(fd: FormData): Record<string, string> {
   // Plusieurs lieux cochés : on les garde tous.
   v.lieu = lieuxDe(fd).join(",");
   v.cuisines = choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",");
-  v.types_etablissement = choixDe(fd, "types_etablissement", TYPES_ETABLISSEMENT).join(",");
+  v.types_etablissement = choixDe(fd, "types_etablissement", [...TYPES_ETABLISSEMENT, ...ZONES]).join(",");
   v.animations = choixDe(fd, "animations", ANIMATIONS).join(",");
   v.regimes = choixDe(fd, "regimes", REGIMES).join(",");
   v.besoins = choixDe(fd, "besoins", BESOINS).join(",");
@@ -171,7 +171,7 @@ export async function envoyerDemande(
     // Restaurants cochés par le client dans la liste de ceux qui correspondent (14 déc. 2026).
     lieu: lieuxDe(fd).join(",") || null,
     cuisines: choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",") || null,
-    types_etablissement: choixDe(fd, "types_etablissement", TYPES_ETABLISSEMENT).join(",") || null,
+    types_etablissement: choixDe(fd, "types_etablissement", [...TYPES_ETABLISSEMENT, ...ZONES]).join(",") || null,
     animations: choixDe(fd, "animations", ANIMATIONS).join(",") || null,
     // Description du client, puis le bloc des infos utiles au restaurant pour faire son offre (14 déc. 2026).
     envies: [texte(fd, "envies", 2000), detailsOffre(fd)].filter(Boolean).join("\n\n") || null,
@@ -184,7 +184,7 @@ export async function envoyerDemande(
   };
 
   const erreurs: Record<string, string> = {};
-  const occasionsValides = [...OCCASIONS.map((o) => o.slug), OCCASION_AUTRE.slug];
+  const occasionsValides = [...OCCASIONS, ...OCCASIONS_FORMULAIRE, OCCASION_AUTRE].map((o) => o.slug);
   if (!occasionsValides.includes(donnees.occasion)) erreurs.occasion = m.occasion;
   if (donnees.date_evenement === null) {
     // « Je ne sais pas encore » : pas de date.

@@ -19,6 +19,13 @@ export const OCCASIONS: Occasion[] = [
   { slug: "evjf-evg", label: "EVJF / EVG", en: "Hen / stag party", accroche: "Apéro, dîner, soirée", image: "/ambiance/saint-jacques.jpg", cadrage: "50% 55%" },
 ];
 
+/**
+ * Occasions proposées seulement dans le formulaire de demande (pas de page /occasions dédiée).
+ * Baptême ajouté le 18 déc. 2026 (demande d'Alexandre, après une 1re demande de baptême classée en « Autre »).
+ * Les fiches des lieux ne les listent pas : comme « Autre », elles n'excluent aucun lieu (voir src/lib/routage.ts).
+ */
+export const OCCASIONS_FORMULAIRE = [{ slug: "bapteme", label: "Baptême", en: "Christening" }];
+
 export const OCCASION_AUTRE = { slug: "autre", label: "Autre occasion", en: "Something else" };
 
 /** Libellé d'une option dans la langue de la page. */
@@ -29,7 +36,7 @@ export function libelle(o: { label: string; en: string }, langue: Langue): strin
 export function occasionLabel(slug: string | null | undefined, langue: Langue = "fr"): string | undefined {
   if (!slug) return undefined;
   if (slug === OCCASION_AUTRE.slug) return libelle(OCCASION_AUTRE, langue);
-  const o = OCCASIONS.find((x) => x.slug === slug);
+  const o = [...OCCASIONS, ...OCCASIONS_FORMULAIRE].find((x) => x.slug === slug);
   return o ? libelle(o, langue) : undefined;
 }
 
@@ -68,6 +75,15 @@ export const TYPES_ETABLISSEMENT = [
   { value: "terrasse", label: "Terrasse / plein air", en: "Terrace / outdoors" },
   { value: "atypique", label: "Lieu atypique", en: "Unusual venue" },
   { value: "salle-privee", label: "Salle privée", en: "Private room" },
+];
+
+/**
+ * Localisation (15 déc. 2026) : affichée à part dans le formulaire (« Localisation »), mais envoyée
+ * et enregistrée avec les types d'établissement (même champ types_etablissement, pas de colonne en plus).
+ */
+export const ZONES = [
+  { value: "centre-ville", label: "Centre-ville", en: "City centre" },
+  { value: "excentre", label: "Excentré", en: "Outside the centre" },
 ];
 
 /**

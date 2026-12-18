@@ -5,7 +5,7 @@ import Image from "next/image";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import Link from "next/link";
 import { envoyerDemande, type EtatFormulaire } from "@/app/actions";
-import { AFFICHER_ANIMATIONS, ANIMATIONS, BESOINS, BOISSONS, BUDGETS, FORMATS, PRIVATISATIONS, REGIMES, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, libelle } from "@/lib/occasions";
+import { AFFICHER_ANIMATIONS, ANIMATIONS, BESOINS, BOISSONS, BUDGETS, FORMATS, PRIVATISATIONS, REGIMES, CUISINES_DEMANDE, OCCASIONS, OCCASIONS_FORMULAIRE, OCCASION_AUTRE, TYPES_ETABLISSEMENT, ZONES, libelle } from "@/lib/occasions";
 import { lien, tr, type Langue } from "@/lib/i18n";
 import { BoutonEnvoi, Champ, ChampPiege, classeSaisie, useFocusErreur, useFocusSucces } from "./champs";
 import { ChampSuivi } from "./Suivi";
@@ -125,6 +125,11 @@ export function FormulaireDemande({
                 {libelle(o, langue)}
               </option>
             ))}
+            {OCCASIONS_FORMULAIRE.map((o) => (
+              <option key={o.slug} value={o.slug}>
+                {libelle(o, langue)}
+              </option>
+            ))}
             <option value={OCCASION_AUTRE.slug}>{libelle(OCCASION_AUTRE, langue)}</option>
           </select>
         </Champ>
@@ -191,6 +196,13 @@ export function FormulaireDemande({
           legende={t("Type d'établissement (facultatif, plusieurs choix possibles)", "Type of venue (optional, pick as many as you like)")}
           nom="types_etablissement"
           options={TYPES_ETABLISSEMENT}
+          langue={langue}
+          choisis={typesChoisis}
+        />
+        <ChoixMultiples
+          legende={t("Localisation (facultatif)", "Location (optional)")}
+          nom="types_etablissement"
+          options={ZONES}
           langue={langue}
           choisis={typesChoisis}
         />
@@ -294,6 +306,7 @@ export function FormulaireDemande({
           langue={langue}
           estCoche={estCoche}
           nbCoches={nbCoches}
+          plein={nbCoches >= MAX_LIEUX}
           basculer={(slug, coche) => setChoixManuels((c) => ({ ...c, [slug]: coche }))}
         />
       ) : null}
@@ -326,8 +339,12 @@ export function FormulaireDemande({
 }
 
 const CLE_BROUILLON = "tchin-brouillon-demande";
-/** Nombre de restaurants cochés d'office dans la liste (le client peut en cocher d'autres ou en décocher). */
+/**
+ * Nombre de restaurants cochés d'office dans la liste, et maximum par demande (18 déc. 2026, Alexandre :
+ * 5 restaurants au plus). Au-delà, les autres cases sont désactivées tant que le client n'en décoche pas une.
+ */
 const COCHES_PAR_DEFAUT = 5;
+const MAX_LIEUX = 5;
 
 /** Lieux venus d'une fiche en tête (même s'ils ne cochent pas tous les critères), puis ceux qui correspondent. */
 function listeProposee(lieux: LieuCritere[], criteres: Criteres, preferes: string[]): LieuCritere[] {
@@ -378,6 +395,7 @@ function LieuxQuiCorrespondent({
   langue,
   estCoche,
   nbCoches,
+  plein,
   basculer,
 }: {
   lieux: LieuCritere[];
@@ -385,6 +403,8 @@ function LieuxQuiCorrespondent({
   langue: Langue;
   estCoche: (slug: string, rang: number) => boolean;
   nbCoches: number;
+  /** Déjà 5 restaurants cochés : les autres cases sont désactivées. */
+  plein: boolean;
   basculer: (slug: string, coche: boolean) => void;
 }) {
   const t = <T,>(fr: T, en: T) => tr(langue, fr, en);
@@ -411,8 +431,8 @@ function LieuxQuiCorrespondent({
                 "Send your request anyway: we'll look for you, even beyond our selection.",
               )
             : t(
-                "Une seule demande, plusieurs offres : elle part à tous les restaurants cochés. Décochez ceux qui ne vous tentent pas.",
-                "One request, several offers: it goes to every restaurant ticked. Untick the ones you don't fancy.",
+                "Une seule demande, plusieurs offres : elle part aux restaurants cochés, 5 au maximum. Décochez ceux qui ne vous tentent pas pour en choisir d'autres.",
+                "One request, several offers: it goes to the restaurants ticked, 5 at most. Untick the ones you don't fancy to pick others.",
               )}
         </p>
       </div>
@@ -420,9 +440,10 @@ function LieuxQuiCorrespondent({
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {lieux.map((l, i) => {
             const coche = estCoche(l.slug, i);
+            const bloque = plein && !coche;
             return (
               <li key={l.slug} className="flex flex-col gap-1">
-                <label className="group flex cursor-pointer flex-col gap-2">
+                <label className={`group flex flex-col gap-2 ${bloque ? "cursor-not-allowed" : "cursor-pointer"}`}>
                   <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-taupe transition-opacity ${coche ? "" : "opacity-45"}`}>
                     {l.couverture ? (
                       <Image
@@ -446,6 +467,7 @@ function LieuxQuiCorrespondent({
                       name="lieu"
                       value={l.slug}
                       checked={coche}
+                      disabled={bloque}
                       onChange={(ev) => basculer(l.slug, ev.target.checked)}
                       className="sr-only"
                     />
