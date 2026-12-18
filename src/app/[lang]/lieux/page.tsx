@@ -15,11 +15,11 @@ import { PAGES_OCCASIONS, textePageOccasion } from "@/lib/pages-occasions";
 export async function generateMetadata(): Promise<Metadata> {
   const langue = await getLangue();
   return {
-    title: tr(langue, "Lieux à privatiser à Genève", "Venues to book for private events in Geneva"),
+    title: tr(langue, "Restos, bars et salons privés à Genève", "Restaurants, bars and private rooms in Geneva"),
     description: tr(
       langue,
-      "Restaurants, brasseries et bars à privatiser à Genève pour vos événements privés.",
-      "Restaurants, brasseries and bars in Geneva you can book for your private events.",
+      "Restaurants, bars et salons privés à Genève, à réserver en entier ou en partie pour vos fêtes, repas d'entreprise et événements privés.",
+      "Restaurants, bars and private rooms in Geneva to book, whole or in part, for your parties, team dinners and private events.",
     ),
     alternates: alternates(langue, "/lieux"),
     openGraph: openGraph(langue, "/lieux"),
