@@ -54,6 +54,106 @@ const lien = "font-semibold text-brun underline decoration-or decoration-2 under
 export const ARTICLES: Article[] = [
   ...GUIDES,
   {
+    slug: "art-village-peinture-fluo-geneve",
+    titre: "Art Village : la peinture fluo sous lumière noire à Genève",
+    date: "2026-12-21",
+    resume:
+      "Lumière noire et pinceaux fluo : Art Village, aux Pâquis, fait peindre ceux qui ne savent pas dessiner. Idéal pour un EVJF, un anniversaire ou une équipe.",
+    lieu: "",
+    nomLieu: "Art Village",
+    couverture: {
+      src: "/blog/art-village/atelier-lumiere-noire.jpg",
+      alt: "L'atelier d'Art Village sous lumière noire : participants au chevalet, toiles fluo aux murs et smileys néon",
+    },
+    visuels: [
+      { src: "/blog/art-village/toile-tournesol.jpg", alt: "Une participante peint un tournesol fluo sur sa toile, sous lumière UV" },
+      { src: "/blog/art-village/chevalets.jpg", alt: "Toiles sur chevalets qui brillent en vert fluo dans le noir" },
+      { src: "/blog/art-village/neon-donut.jpg", alt: "Néon en forme de donut au-dessus d'une toile en cours chez Art Village" },
+    ],
+    contenu: (
+      <>
+        <p>
+          Vous n&apos;avez plus tenu un pinceau depuis l&apos;école primaire ? Parfait, c&apos;est le
+          public visé. <strong>Art Village</strong> a ouvert début décembre au 8, rue du Léman, aux
+          Pâquis : un atelier de peinture où l&apos;on éteint la lumière, on allume les néons et on peint
+          à la peinture fluorescente sous lumière noire. Résultat : des toiles qui brillent dans le noir,
+          et des gens qui ne savaient pas dessiner à 19 h et cherchent où accrocher leur œuvre à 21 h 30.
+        </p>
+        <h2>Comment se passe un atelier</h2>
+        <p>
+          Un animateur vous guide étape par étape, du premier coup de pinceau à la dernière touche de
+          fluo. Toile, peinture, pinceaux et tablier sont fournis, aucune expérience n&apos;est requise.
+          Comptez 2 h à 2 h 30 selon le tableau du jour, et vous repartez avec votre toile sous le bras.
+          Seul conseil vestimentaire : venez avec des habits qui ne craignent pas une petite tache.
+        </p>
+        <h2>Entre amis, en duo ou en équipe</h2>
+        <p>
+          Les ateliers ont lieu chaque semaine, on réserve sa place en ligne. Mais Art Village se
+          privatise aussi pour un événement sur mesure : vous choisissez un tableau parmi ceux de
+          l&apos;atelier, ou vous imaginez une œuvre unique avec l&apos;équipe.
+        </p>
+        <ul>
+          <li>
+            <strong>EVJF et EVG :</strong> une activité qui change du karaoké, et des photos fluo pour la
+            story. Voir nos idées pour un{" "}
+            <Link href="/occasions/evjf-evg" className={lien}>EVJF ou un EVG à Genève</Link>.
+          </li>
+          <li>
+            <strong>Anniversaires</strong>, adultes comme enfants : chacun repart avec un souvenir qui
+            s&apos;accroche au mur. Plus d&apos;idées sur notre page{" "}
+            <Link href="/occasions/anniversaire" className={lien}>anniversaire</Link>.
+          </li>
+          <li>
+            <strong>Team building :</strong> une réunion sous lumière noire, zéro PowerPoint. Idéal en
+            ouverture d&apos;un{" "}
+            <Link href="/occasions/repas-entreprise" className={lien}>repas d&apos;entreprise</Link>.
+          </li>
+          <li>
+            <strong>Date night :</strong> on oublie le resto-ciné, on peint à deux.
+          </li>
+        </ul>
+        <h2>Le bonus : le concept store</h2>
+        <p>
+          Sur place, un petit concept store propose papeterie, mugs et idées cadeaux. Pratique quand on
+          a encore un cadeau de Noël sur la liste.
+        </p>
+        <h2>Infos pratiques</h2>
+        <p>
+          Art Village, rue du Léman 8, 1201 Genève (Pâquis). Réservation des ateliers et demandes
+          d&apos;événements privés sur{" "}
+          <a href="https://www.artvillage.ch/fr/" className={lien} target="_blank" rel="noopener">
+            artvillage.ch
+          </a>{" "}
+          ou à contact@artvillage.ch. Pour enchaîner sur un dîner après la peinture,{" "}
+          <Link href="/lieux" className={lien}>trouvez un lieu à privatiser</Link> pour la suite de la
+          soirée.
+        </p>
+      </>
+    ),
+    faq: [
+      {
+        q: "Faut-il savoir dessiner pour participer à un atelier Art Village ?",
+        r: "Non. Un animateur vous guide étape par étape, aucune expérience n'est nécessaire.",
+      },
+      {
+        q: "Combien de temps dure un atelier de peinture fluo ?",
+        r: "Entre 2 h et 2 h 30 selon le tableau. La durée est indiquée au moment de la réservation.",
+      },
+      {
+        q: "Peut-on privatiser Art Village pour un EVJF, un anniversaire ou un team building ?",
+        r: "Oui. L'atelier se privatise pour les anniversaires (adultes et enfants), les EVJF et EVG, les événements d'entreprise et toute autre occasion, avec un tableau au choix ou une œuvre créée sur mesure.",
+      },
+      {
+        q: "Où se trouve Art Village à Genève ?",
+        r: "Rue du Léman 8, 1201 Genève, dans le quartier des Pâquis.",
+      },
+      {
+        q: "Que faut-il apporter ?",
+        r: "Rien : toile, peinture, pinceaux et tablier sont fournis. Prévoyez des vêtements qui peuvent être un peu salis, et arrivez 15 minutes avant le début.",
+      },
+    ],
+  },
+  {
     slug: "repas-fin-annee-geneve-4-lieux",
     titre: "Repas de fin d'année : 4 lieux à privatiser à Genève",
     date: "2026-12-13",
