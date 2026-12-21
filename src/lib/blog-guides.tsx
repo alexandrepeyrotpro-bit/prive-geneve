@@ -182,6 +182,41 @@ export const GUIDES: Article[] = [
       </>
     ),
   },
+  {
+    slug: "coup-de-coeur-fresha",
+    titre: "Coup de cœur : pourquoi on craque pour Fresha ?",
+    date: "2026-12-21",
+    resume: "Pizzeria, bar, coffee shop, deux terrasses et six espaces à privatiser à Plan-les-Ouates : cette semaine, notre coup de cœur, c'est Fresha.",
+    lieu: "fresha",
+    nomLieu: "",
+    occasion: "",
+    couverture: { src: "/lieux/fresha/salle.jpg", alt: "La grande salle lumineuse de Fresha, tables dressées et baies vitrées" },
+    visuels: [
+      { src: "/lieux/fresha/salle-banquettes.jpg", alt: "Banquettes en velours bleu et mur végétal chez Fresha" },
+      { src: "/lieux/fresha/tables.jpg", alt: "Longues tables dressées dans la salle de Fresha" },
+      { src: "/lieux/fresha/banquettes.jpg", alt: "Coin banquettes, mur de pierre et mur végétal chez Fresha" },
+    ],
+    faq: [
+      { q: "Où se trouve Fresha ?", r: "Route de Saint-Julien, à Plan-les-Ouates, au sud de Genève. Pratique pour les équipes du coin et pour les invités qui viennent en voiture." },
+      { q: "Peut-on privatiser seulement une partie de Fresha ?", r: "Oui : les six espaces (salle, salon, bar, coffee shop et deux terrasses) se privatisent ensemble ou séparément, dès 20 personnes." },
+      { q: "Combien de personnes peut-on recevoir chez Fresha ?", r: "De 20 personnes dans le salon jusqu'à 550 personnes en privatisant tout le lieu, terrasses comprises." },
+      { q: "Quels types d'événements y organiser ?", r: "Repas d'entreprise, réunion au salon, apéro au bar, anniversaire avec piste de danse, walking buffet en terrasse. Une équipe events s'occupe de l'organisation." },
+    ],
+    contenu: (
+      <>
+        <p>Chaque lundi, on vous présente un lieu de notre sélection qu&apos;on a envie de privatiser tout de suite. Cette semaine, cap au sud de Genève, à Plan-les-Ouates, chez <Link href="/lieux/fresha" className={lien}>Fresha</Link>.</p>
+        <h2>Qu&apos;est-ce que Fresha a de différent ?</h2>
+        <p>Fresha, ce n&apos;est pas un restaurant, c&apos;est plutôt cinq en un : un restaurant, une pizzeria, un bar, un comptoir healthy et un coffee shop, sous le même toit et avec deux terrasses. La salle est grande et lumineuse, avec des baies vitrées, des banquettes en velours bleu et un mur végétal. On arrive pour un café, on repart après le dernier verre.</p>
+        <h2>Pourquoi c&apos;est pratique pour un événement ?</h2>
+        <p>Parce que tout se découpe. Le salon privé accueille une réunion ou un dîner assis, le bar et le coin lounge font l&apos;apéro, la grande terrasse se prête à un walking buffet et la salle du restaurant passe en cocktail avec piste de danse. Les six espaces se privatisent ensemble ou séparément, dès 20 personnes et jusqu&apos;à 550 pour tout le lieu.</p>
+        <h2>Qu&apos;est-ce qu&apos;on y mange ?</h2>
+        <p>De la cuisine italienne, des pizzas, et des formules de groupe pensées pour les événements : un repas de 3, 4 ou 5 plats dès 15 personnes, ou un cocktail avec pièces salées et sucrées dès 20 personnes. L&apos;équipe events s&apos;occupe du reste, de la mise en place aux animations.</p>
+        <h2>Pour quelle occasion on le réserve ?</h2>
+        <p>Le repas d&apos;équipe de janvier (celui qu&apos;on n&apos;a pas réussi à caser avant les fêtes), un anniversaire avec beaucoup de monde, un EVJF qui commence au bar et finit sur la piste. Fresha est ouvert tous les jours de 8 h à minuit, et les horaires s&apos;adaptent sur demande.</p>
+        <p>Envie d&apos;y organiser quelque chose ? Voyez <Link href="/lieux/fresha" className={lien}>la fiche de Fresha</Link> et demandez une offre.</p>
+      </>
+    ),
+  },
 ];
 
 export const GUIDES_EN: Record<string, ArticleEn> = {
@@ -327,6 +362,36 @@ export const GUIDES_EN: Record<string, ArticleEn> = {
         <h2>What kind of event is it good for?</h2>
         <p>A birthday that deserves a beautiful setting, a team dinner, an engagement dinner: Les Trois Verres offers a group meal from 16 guests (3, 4 or 5 courses, birthday cake possible) or standing drinks from 20 guests, with or without a dance floor. A terrace is open all year, and on Fridays and Saturdays you can stay until 2 am.</p>
         <p>Fancy celebrating something there? See <Link href="/en/lieux/les-trois-verres" className={lien}>the Les Trois Verres page</Link> and ask for an offer.</p>
+      </>
+    ),
+  },
+  "coup-de-coeur-fresha": {
+    titre: "Pick of the week: why we love Fresha",
+    resume: "Pizzeria, bar, coffee shop, two terraces and six spaces to book in Plan-les-Ouates: this week, our pick is Fresha, made for team dinners and big parties.",
+    alts: {
+      "/lieux/fresha/salle.jpg": "Fresha's big bright dining room, tables set and bay windows",
+      "/lieux/fresha/salle-banquettes.jpg": "Blue velvet benches and a green wall at Fresha",
+      "/lieux/fresha/tables.jpg": "Long tables set in the dining room at Fresha",
+      "/lieux/fresha/banquettes.jpg": "Bench seating, stone wall and green wall at Fresha",
+    },
+    faq: [
+      { q: "Where is Fresha?", r: "On route de Saint-Julien in Plan-les-Ouates, south of Geneva. Handy for local teams and for guests coming by car." },
+      { q: "Can you book just part of Fresha?", r: "Yes: the six spaces (dining room, lounge, bar, coffee shop and two terraces) can be booked together or separately, from 20 guests." },
+      { q: "How many guests can Fresha host?", r: "From 20 guests in the lounge up to 550 when you book the whole venue, terraces included." },
+      { q: "What kind of events can you hold there?", r: "Company dinners, meetings in the lounge, drinks at the bar, birthdays with a dance floor, walking buffets on the terrace. An events team takes care of the organisation." },
+    ],
+    contenu: (
+      <>
+        <p>Every Monday, we introduce a venue from our selection that we&apos;d book in a heartbeat. This week, we head south of Geneva to Plan-les-Ouates and <Link href="/en/lieux/fresha" className={lien}>Fresha</Link>.</p>
+        <h2>What makes Fresha different?</h2>
+        <p>Fresha isn&apos;t one restaurant, it&apos;s more like five in one: a restaurant, a pizzeria, a bar, a healthy counter and a coffee shop, under one roof and with two terraces. The dining room is big and bright, with bay windows, blue velvet benches and a green wall. You come in for a coffee and leave after the last drink.</p>
+        <h2>Why is it handy for an event?</h2>
+        <p>Because everything can be split up. The private lounge hosts a meeting or a seated dinner, the bar and lounge corner do drinks, the big terrace suits a walking buffet and the dining room turns into a party with a dance floor. The six spaces can be booked together or separately, from 20 guests and up to 550 for the whole venue.</p>
+        <h2>What&apos;s on the menu?</h2>
+        <p>Italian food, pizzas, and group menus designed for events: a 3, 4 or 5-course meal from 15 guests, or standing drinks with savoury and sweet bites from 20 guests. The events team handles the rest, from set-up to entertainment.</p>
+        <h2>What occasion is it good for?</h2>
+        <p>The January team dinner (the one you couldn&apos;t fit in before the holidays), a birthday with lots of guests, a hen party that starts at the bar and ends on the dance floor. Fresha is open every day from 8 am to midnight, and hours can be adapted on request.</p>
+        <p>Fancy organising something there? See <Link href="/en/lieux/fresha" className={lien}>the Fresha page</Link> and ask for an offer.</p>
       </>
     ),
   },
