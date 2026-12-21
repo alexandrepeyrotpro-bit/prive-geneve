@@ -21,6 +21,7 @@ import { VENUES_EN } from "./venues-en";
  * La Cantine des Commerçants : capacités, espaces, formules et horaires envoyés par le restaurant le 14 déc. 2026 (mail à contact@) ; photos de son site lacantine.ch.
  * Le 23 et Bloom (même équipe, Mathieu de Changy) : partenaires le 14 déc. 2026, textes d'après le23.ch, sa brochure événements et geneve.com ; photos de leurs sites (Bloom : geneve.com, son site était hors ligne) ; capacités inconnues.
  * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; adresse rue Dancet 17 (affiche de la soirée pull moche) ; capacités données par le lieu le 15 déc. 2026 (100 personnes à l'intérieur, assis ou debout, apéro dînatoire debout préféré, terrasse d'environ 60 personnes en été) ; menus inconnus.
+ * La Maison d'Asie (Dinh Manh Uong) : capacités (15 + 45 places, privatisation ou coin séparé) envoyées par le lieu le 18 déc. 2026 (mail à contact@) ; texte, horaires et 5 photos d'après maison-d-asie.com.
  * Bâton-Rouge (Alexis Ghizzo) : offres, conditions et 3 photos envoyées par le lieu le 15 déc. 2026 (mail à contact@) ; adresse et ambiance d'après batonrouge.swiss ; capacité maximale inconnue (minimum 30 personnes).
  * Les photos sont des photos Akesso, sauf celles de MÙ et du Kiosque des Bastions
  * (champ photosAkesso: false, confirmé par Alexandre le 9 déc. 2026)
@@ -49,6 +50,7 @@ export const CUISINES = [
   { slug: "latino", label: "Latino", en: "Latin American" },
   { slug: "cafe-brunch", label: "Café et brunch", en: "Café and brunch" },
   { slug: "bar-cocktails", label: "Bar à cocktails", en: "Cocktail bar" },
+  { slug: "asiatique", label: "Asiatique", en: "Asian" },
 ] as const;
 
 export type CuisineSlug = (typeof CUISINES)[number]["slug"];
@@ -611,6 +613,39 @@ export const VENUES: Venue[] = [
     prixValides: true,
     partenaire: true,
   },
+  {
+    slug: "la-maison-d-asie",
+    nom: "La Maison d'Asie",
+    type: "Restaurant vietnamien",
+    cuisine: "asiatique",
+    quartier: "Servette",
+    capaciteMax: 60,
+    prixDes: 0,
+    accroche: "Cuisine vietnamienne traditionnelle et faite maison depuis 2001.",
+    description:
+      "Au cœur du quartier de la Servette, à quelques minutes de la gare Cornavin, La Maison d'Asie fait voyager ses convives au Vietnam depuis 2001 : phở, bún, rouleaux d'été, nems et grillades, préparés avec des produits frais (restaurant labellisé Fait Maison). Banquettes vertes, lustres en verre et portraits vietnamiens aux murs, terrasse aux beaux jours. Une petite salle de 15 places côté bar et une grande salle de 45 places : selon la taille du groupe, le restaurant se privatise ou aménage un coin séparé. Idéal pour un repas d'équipe, un anniversaire ou une fête de famille.",
+    espaces: [
+      { nom: "Petite salle côté bar", assis: 15 },
+      { nom: "Grande salle", assis: 45 },
+    ],
+    menus: [
+      { nom: "La carte", prix: 0, detail: "Phở, bún, rouleaux, raviolis vapeur, grillades et plats sautés" },
+    ],
+    occasions: ["entreprise", "anniversaire"],
+    horaires: "Tous les jours de 11 h 30 à 22 h 30",
+    photos: [
+      { src: "/lieux/la-maison-d-asie/salle.jpg", alt: "La salle de La Maison d'Asie, banquettes vertes, lustres en verre et portraits vietnamiens" },
+      { src: "/lieux/la-maison-d-asie/plats.jpg", alt: "Phở, rouleaux, salades et plats vietnamiens servis sur une grande table" },
+      { src: "/lieux/la-maison-d-asie/terrasse.jpg", alt: "La terrasse de La Maison d'Asie, parasols et bacs verts au soleil" },
+      { src: "/lieux/la-maison-d-asie/salle-tableaux.jpg", alt: "Chaises vertes, orchidée et tableaux de femmes vietnamiennes à La Maison d'Asie" },
+      { src: "/lieux/la-maison-d-asie/grillades.jpg", alt: "Trois assiettes de vermicelles, grillades, herbes fraîches et sauce nuoc-mâm" },
+    ],
+    teinte: "#2f6b4a",
+    photosAkesso: false,
+    fictif: false,
+    capacitesValidees: true,
+    partenaire: true,
+  },
 ];
 
 /**
@@ -645,6 +680,7 @@ export const ZONE_LIEU: Record<string, "centre-ville" | "excentre"> = {
   "le-23": "centre-ville", // rue de la Coulouvrenière 23
   bloom: "centre-ville", // boulevard Georges-Favon 22
   "baton-rouge": "centre-ville", // boulevard Georges-Favon 14
+  "la-maison-d-asie": "centre-ville", // rue de la Servette 20
   "la-chaumiere": "excentre", // Troinex
   "le-bolero": "excentre", // Versoix
   fresha: "excentre", // route de Saint-Julien, Plan-les-Ouates
