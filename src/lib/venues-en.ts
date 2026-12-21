@@ -323,4 +323,20 @@ export const VENUES_EN: Record<string, VenueEn> = {
       "Red velvet banquettes and tables under Bâton-Rouge's purple lights",
     ],
   },
+  "la-maison-d-asie": {
+    type: "Vietnamese restaurant",
+    accroche: "Traditional, homemade Vietnamese cooking since 2001.",
+    description:
+      "In the heart of the Servette district, a few minutes from Cornavin station, La Maison d'Asie has been taking its guests to Vietnam since 2001: phở, bún, summer rolls, spring rolls and grilled dishes, made with fresh produce (certified Fait Maison). Green banquettes, glass pendant lights and Vietnamese portraits on the walls, with a terrace in fine weather. A small 15-seat room by the bar and a large 45-seat room: depending on the size of your group, the restaurant can be booked out or set up a separate corner. Ideal for a team meal, a birthday or a family celebration.",
+    espaces: ["Small room by the bar", "Main dining room"],
+    menus: [{ nom: "The menu", detail: "Phở, bún, rolls, steamed dumplings, grilled and stir-fried dishes" }],
+    horaires: "Every day from 11:30 am to 10:30 pm",
+    photos: [
+      "La Maison d'Asie's dining room, green banquettes, glass pendant lights and Vietnamese portraits",
+      "Phở, rolls, salads and Vietnamese dishes on a large table",
+      "La Maison d'Asie's terrace, parasols and green planters in the sun",
+      "Green chairs, an orchid and paintings of Vietnamese women at La Maison d'Asie",
+      "Three plates of rice vermicelli, grilled meat, fresh herbs and nuoc mam sauce",
+    ],
+  },
 };
