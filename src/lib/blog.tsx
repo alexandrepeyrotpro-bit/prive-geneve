@@ -352,7 +352,7 @@ export const ARTICLES: Article[] = [
     titre: "Ciro Trattoria ouvre son café (et ses ciabatte vont faire parler)",
     date: "2026-12-09",
     resume:
-      "Nouveau chez Ciro Trattoria : un café et une carte sur le pouce. La star, c'est la ciabatta.",
+      "Nouveau chez Ciro Trattoria à Genève : un café et une carte sur le pouce, à emporter ou sur place. La star, c'est la ciabatta.",
     lieu: "ciro-trattoria",
     couverture: { src: "/blog/ciro-cafe/ciabatte-trio.jpg", alt: "Trois ciabatte garnies sur des plats en métal, table en bois" },
     contenu: (

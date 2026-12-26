@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: tr(
       langue,
       "Ouvertures, nouvelles cartes, soirées de fête : les nouvelles des restaurants et bars de notre sélection à Genève.",
-      "Openings, new menus, party nights: news from the restaurants and bars in our Geneva selection.",
+      "Openings, new menus, party nights and guides for private events: news from the restaurants and bars in our Geneva selection.",
     ),
     alternates: alternates(langue, "/blog"),
     openGraph: openGraph(langue, "/blog"),

@@ -27,7 +27,7 @@ const anton = Anton({
 
 const DESCRIPTION = {
   fr: "Repas et sorties d'entreprise, anniversaires, EVJF/EVG : décrivez votre événement et recevez des offres de lieux genevois.",
-  en: "Team dinners, birthdays, hen and stag parties: tell us about your event and get offers from Geneva venues.",
+  en: "Team dinners, birthdays, hen and stag parties: tell us about your private event and get offers from restaurants and bars in Geneva.",
 };
 
 export function generateStaticParams() {

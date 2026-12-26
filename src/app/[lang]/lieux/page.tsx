@@ -252,7 +252,7 @@ export default async function PageLieux({ searchParams }: PageProps<"/[lang]/lie
       <JsonLd data={listeLieux(langue, lieuxALaUneDabord(VENUES))} />
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-16 sm:px-8 lg:px-[120px] lg:py-20">
         <h1 className="text-[36px] font-bold text-brun sm:text-[44px]">
-          {tr(langue, "Les lieux", "The venues")}
+          {tr(langue, "Les lieux à privatiser à Genève", "Venues to book in Geneva")}
         </h1>
         <p className="max-w-[800px] text-[17px] text-texte-doux">
           {tr(
