@@ -46,7 +46,12 @@ async function FormulaireAvecParametres({
     <>
       {lieu ? (
         <p className="text-[15px] text-texte-doux">
-          {tr(langue, "Demande pour", "Request for")} <strong className="text-brun">{lieu.nom}</strong>.
+          {tr(langue, "Votre demande part à", "Your request goes to")} <strong className="text-brun">{lieu.nom}</strong>
+          {tr(
+            langue,
+            ", et aux autres restaurants qui correspondent à vos critères : plus d'offres, en un seul clic.",
+            ", and to the other restaurants that match your criteria: more offers, in a single click.",
+          )}
         </p>
       ) : null}
       <FormulaireDemande initial={initial} lieux={lieuxPourFormulaire(langue)} langue={langue} />

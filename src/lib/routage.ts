@@ -4,7 +4,7 @@
  * et il peut envoyer sa demande à tous ou ouvrir la fiche de l'un d'eux. Code partagé serveur/navigateur.
  *
  * Règles :
- * - Occasion : le lieu doit accueillir cette occasion (« Autre » n'exclut aucun lieu).
+ * - Occasion : le lieu doit accueillir cette occasion (« Autre » et « Baptême », absentes des fiches, n'excluent aucun lieu).
  * - Type de cuisine coché : le lieu doit avoir l'une de ces cuisines.
  * - Type d'établissement coché : bar → bars à cocktails ; gastronomique → cuisine gastronomique ;
  *   brasserie → brasseries et bistros ; restaurant → tout sauf les bars. Festif, terrasse et lieu
@@ -54,7 +54,7 @@ export function lieuxCorrespondants<T extends LieuCritere>(lieux: T[], c: Criter
 
   return lieux.filter(
     (v) =>
-      (!c.occasion || c.occasion === "autre" || v.occasions.includes(c.occasion)) &&
+      (!c.occasion || c.occasion === "autre" || c.occasion === "bapteme" || v.occasions.includes(c.occasion)) &&
       (!sallePrivee || v.sallePrivee) &&
       (zones.length === 0 || zones.length === 2 || (v.zone !== undefined && zones.includes(v.zone))) &&
       !(v.capacitesValidees && v.capaciteMax > 0 && invites > v.capaciteMax) &&
