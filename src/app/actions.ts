@@ -1,7 +1,7 @@
 "use server";
 
 import { enregistrer } from "@/lib/leads";
-import { ANIMATIONS, BUDGETS, CUISINES_DEMANDE, OCCASIONS, OCCASION_AUTRE, TYPES_ETABLISSEMENT, ZONES } from "@/lib/occasions";
+import { ANIMATIONS, BESOINS, BOISSONS, BUDGETS, CUISINES_DEMANDE, FORMATS, OCCASIONS, OCCASIONS_FORMULAIRE, OCCASION_AUTRE, PRIVATISATIONS, REGIMES, TYPES_ETABLISSEMENT, ZONES } from "@/lib/occasions";
 import { getVenue } from "@/lib/venues";
 import { dateMinimaleEvenement } from "@/lib/dates";
 import { estLangue, type Langue } from "@/lib/i18n";
@@ -54,6 +54,7 @@ const MESSAGES = {
     date48h: "Prévoyez au moins 48 h : les lieux ont besoin d'un peu de temps pour mettre les petits plats dans les grands.",
     invites: "Indiquez un nombre d'invités (2 minimum).",
     budget: "Choisissez un budget.",
+    format: "Choisissez un format (repas assis, cocktail…).",
     envies: "Décrivez votre événement en quelques mots (10 caractères minimum).",
     prenom: "Indiquez votre prénom.",
     nom: "Indiquez votre nom.",
@@ -72,6 +73,7 @@ const MESSAGES = {
     date48h: "Give the venues at least 48 hours: they need a little time to roll out the red carpet.",
     invites: "Enter a number of guests (2 minimum).",
     budget: "Pick a budget.",
+    format: "Pick a format (seated meal, cocktail…).",
     envies: "Tell us about your event in a few words (10 characters minimum).",
     prenom: "Enter your first name.",
     nom: "Enter your last name.",
@@ -96,6 +98,8 @@ function valeursDe(fd: FormData): Record<string, string> {
   v.cuisines = choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",");
   v.types_etablissement = choixDe(fd, "types_etablissement", [...TYPES_ETABLISSEMENT, ...ZONES]).join(",");
   v.animations = choixDe(fd, "animations", ANIMATIONS).join(",");
+  v.regimes = choixDe(fd, "regimes", REGIMES).join(",");
+  v.besoins = choixDe(fd, "besoins", BESOINS).join(",");
   return v;
 }
 
@@ -111,13 +115,42 @@ function choixDe(fd: FormData, cle: string, liste: { value: string }[]): string[
 }
 
 /** Lieux cochés (slugs valides, sans doublon), dans l'ordre du formulaire. */
-function lieuxDe(fd: FormData, cle = "lieu"): string[] {
+function lieuxDe(fd: FormData): string[] {
   const slugs = fd
-    .getAll(cle)
+    .getAll("lieu")
     .flatMap((x) => String(x).split(","))
     .map((x) => x.trim())
     .filter((x) => x && getVenue(x));
   return [...new Set(slugs)].slice(0, 20);
+}
+
+/**
+ * Infos pour l'offre du restaurant (format, horaires, boissons, privatisation, enfants, régimes, besoins,
+ * entreprise), en lignes lisibles et en français : elles vont dans Supabase (champ envies) et dans l'e-mail à contact@.
+ */
+function detailsOffre(fd: FormData): string {
+  const un = (cle: string, liste: { value: string; label: string }[]) =>
+    liste.find((o) => o.value === texte(fd, cle, 20))?.label;
+  const plusieurs = (cle: string, liste: { value: string; label: string }[]) =>
+    choixDe(fd, cle, liste)
+      .map((x) => liste.find((o) => o.value === x)?.label)
+      .join(", ");
+  const heure = (cle: string) => (/^\d{2}:\d{2}$/.test(texte(fd, cle, 5)) ? texte(fd, cle, 5).replace(":", " h ") : "");
+  const debut = heure("heure_debut");
+  const fin = heure("heure_fin");
+  const enfants = Number.parseInt(texte(fd, "enfants", 5), 10);
+  const lignes: [string, string | undefined][] = [
+    ["Format", un("format", FORMATS)],
+    ["Horaires", debut || fin ? `${debut ? `de ${debut}` : ""}${debut && fin ? " " : ""}${fin ? `jusqu'à ${fin}` : ""}` : undefined],
+    ["Boissons", un("boissons", BOISSONS)],
+    ["Privatisation", un("privatisation", PRIVATISATIONS)],
+    ["Dont enfants", enfants > 0 ? String(enfants) : undefined],
+    ["Régimes", plusieurs("regimes", REGIMES)],
+    ["Besoins sur place", plusieurs("besoins", BESOINS)],
+    ["Entreprise", texte(fd, "entreprise", 120)],
+  ];
+  const remplies = lignes.filter(([, val]) => val);
+  return remplies.length > 0 ? ["— Détails pour l'offre —", ...remplies.map(([k, val]) => `${k} : ${val}`)].join("\n") : "";
 }
 
 export async function envoyerDemande(
@@ -135,12 +168,13 @@ export async function envoyerDemande(
     date_flexible: fd.get("date_flexible") === "on",
     invites: Number.parseInt(texte(fd, "invites", 5), 10),
     budget: texte(fd, "budget", 20),
-    // Lieu fixé (venu d'une fiche) ou, sinon, les restaurants qui correspondent, affichés sous les critères.
-    lieu: (lieuxDe(fd).length > 0 ? lieuxDe(fd) : lieuxDe(fd, "lieux_proposes")).join(",") || null,
+    // Restaurants cochés par le client dans la liste de ceux qui correspondent (14 déc. 2026).
+    lieu: lieuxDe(fd).join(",") || null,
     cuisines: choixDe(fd, "cuisines", CUISINES_DEMANDE).join(",") || null,
     types_etablissement: choixDe(fd, "types_etablissement", [...TYPES_ETABLISSEMENT, ...ZONES]).join(",") || null,
     animations: choixDe(fd, "animations", ANIMATIONS).join(",") || null,
-    envies: texte(fd, "envies", 2000) || null,
+    // Description du client, puis le bloc des infos utiles au restaurant pour faire son offre (14 déc. 2026).
+    envies: [texte(fd, "envies", 2000), detailsOffre(fd)].filter(Boolean).join("\n\n") || null,
     prenom: texte(fd, "prenom", 80),
     nom: texte(fd, "nom", 80),
     email: texte(fd, "email", 160).toLowerCase(),
@@ -150,7 +184,7 @@ export async function envoyerDemande(
   };
 
   const erreurs: Record<string, string> = {};
-  const occasionsValides = [...OCCASIONS.map((o) => o.slug), OCCASION_AUTRE.slug];
+  const occasionsValides = [...OCCASIONS, ...OCCASIONS_FORMULAIRE, OCCASION_AUTRE].map((o) => o.slug);
   if (!occasionsValides.includes(donnees.occasion)) erreurs.occasion = m.occasion;
   if (donnees.date_evenement === null) {
     // « Je ne sais pas encore » : pas de date.
@@ -163,8 +197,9 @@ export async function envoyerDemande(
     erreurs.invites = m.invites;
   }
   if (!BUDGETS.some((b) => b.value === donnees.budget)) erreurs.budget = m.budget;
+  if (!FORMATS.some((f) => f.value === texte(fd, "format", 20))) erreurs.format = m.format;
   // Description obligatoire depuis le 13 déc. 2026 (demande d'Alexandre).
-  if (!donnees.envies || donnees.envies.length < 10) erreurs.envies = m.envies;
+  if (texte(fd, "envies", 2000).length < 10) erreurs.envies = m.envies;
   if (!donnees.prenom) erreurs.prenom = m.prenom;
   if (!donnees.nom) erreurs.nom = m.nom;
   if (!EMAIL.test(donnees.email)) erreurs.email = m.email;
