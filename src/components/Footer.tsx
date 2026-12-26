@@ -22,8 +22,8 @@ export async function Footer() {
           </Link>
           <p className="max-w-[340px] text-[14px] text-etiquette">
             {t(
-              "Restaurants et bars à privatiser à Genève, pour toutes les fêtes qui méritent mieux que votre salon.",
-              "Restaurants and bars to book in Geneva, for every party that deserves better than your living room.",
+              "Restos, bars et salons privés à Genève, en entier ou juste un coin, pour toutes les fêtes qui méritent mieux que votre salon.",
+              "Restaurants, bars and private rooms in Geneva, the whole place or just a corner, for every party that deserves better than your living room.",
             )}
           </p>
           <Link

@@ -77,8 +77,11 @@ export default async function Accueil() {
         </video>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brun-nuit/90 via-brun-nuit/70 to-brun-nuit/40" />
         <div className={`${conteneur} flex flex-col items-start gap-7 py-20 lg:py-[140px]`}>
-          <h1 className="max-w-[900px] text-[52px] titre-hero text-white sm:text-[72px] lg:text-[104px]">
-            {t("Privatisez votre restaurant et bar à Genève.", "Book a restaurant or bar all to yourselves in Geneva.")}
+          <h1 className="max-w-[1100px] text-[44px] titre-hero text-white sm:text-[64px] lg:text-[84px]">
+            {t(
+              "Restos, bars, salons privés : trouvez où passer votre prochain moment.",
+              "Restaurants, bars, private rooms: find where to spend your next moment.",
+            )}
           </h1>
           <p className="max-w-[720px] text-[18px] text-creme-texte lg:text-[20px]">
             {t(
