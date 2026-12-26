@@ -53,8 +53,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: {
       default: tr(
         langue,
-        `${MARQUE} | Privatisez votre restaurant et bar à Genève`,
-        `${MARQUE} | Book a restaurant or bar in Geneva`,
+        `${MARQUE} | Restos, bars et salons privés à Genève`,
+        `${MARQUE} | Restaurants, bars and private rooms in Geneva`,
       ),
       template: `%s | ${MARQUE}`,
     },

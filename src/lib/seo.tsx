@@ -66,8 +66,8 @@ export function organisation(langue: Langue) {
     areaServed: { "@type": "City", name: "Genève" },
     description: tr(
       langue,
-      "Plateforme pour privatiser un restaurant ou un bar à Genève : anniversaires, repas d'entreprise, EVJF/EVG.",
-      "Platform to book a restaurant or bar in Geneva for private events: birthdays, team dinners, hen and stag parties.",
+      "Plateforme pour réserver un resto, un bar ou un salon privé à Genève, en entier ou en partie : anniversaires, repas d'entreprise, EVJF/EVG.",
+      "Platform to book a restaurant, bar or private room in Geneva, whole or in part, for private events: birthdays, team dinners, hen and stag parties.",
     ),
     parentOrganization: { "@type": "Organization", name: "Akesso Agency", url: "https://akessoagency.com/" },
   };

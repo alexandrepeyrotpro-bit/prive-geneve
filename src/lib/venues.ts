@@ -21,6 +21,8 @@ import { VENUES_EN } from "./venues-en";
  * La Cantine des Commerçants : capacités, espaces, formules et horaires envoyés par le restaurant le 14 déc. 2026 (mail à contact@) ; photos de son site lacantine.ch.
  * Le 23 et Bloom (même équipe, Mathieu de Changy) : partenaires le 14 déc. 2026, textes d'après le23.ch, sa brochure événements et geneve.com ; photos de leurs sites (Bloom : geneve.com, son site était hors ligne) ; capacités inconnues.
  * Wynwood (bar à cocktails) : partenaire ajouté le 9 déc. ; adresse rue Dancet 17 (affiche de la soirée pull moche) ; capacités données par le lieu le 15 déc. 2026 (100 personnes à l'intérieur, assis ou debout, apéro dînatoire debout préféré, terrasse d'environ 60 personnes en été) ; menus inconnus.
+ * Amarante (Jérôme Bergaud, Jardin botanique) : texte, capacités, formules et 6 photos envoyés par le restaurant le 21 déc. 2026 (mail à contact@).
+ * La Maison d'Asie (Dinh Manh Uong) : capacités (15 + 45 places, privatisation ou coin séparé) envoyées par le lieu le 18 déc. 2026 (mail à contact@) ; texte, horaires et 5 photos d'après maison-d-asie.com.
  * Bâton-Rouge (Alexis Ghizzo) : offres, conditions et 3 photos envoyées par le lieu le 15 déc. 2026 (mail à contact@) ; adresse et ambiance d'après batonrouge.swiss ; capacité maximale inconnue (minimum 30 personnes).
  * Les photos sont des photos Akesso, sauf celles de MÙ et du Kiosque des Bastions
  * (champ photosAkesso: false, confirmé par Alexandre le 9 déc. 2026)
@@ -49,6 +51,8 @@ export const CUISINES = [
   { slug: "latino", label: "Latino", en: "Latin American" },
   { slug: "cafe-brunch", label: "Café et brunch", en: "Café and brunch" },
   { slug: "bar-cocktails", label: "Bar à cocktails", en: "Cocktail bar" },
+  { slug: "asiatique", label: "Asiatique", en: "Asian" },
+  { slug: "vegetarienne", label: "Végétarienne", en: "Vegetarian" },
 ] as const;
 
 export type CuisineSlug = (typeof CUISINES)[number]["slug"];
@@ -611,6 +615,75 @@ export const VENUES: Venue[] = [
     prixValides: true,
     partenaire: true,
   },
+  {
+    slug: "la-maison-d-asie",
+    nom: "La Maison d'Asie",
+    type: "Restaurant vietnamien",
+    cuisine: "asiatique",
+    quartier: "Servette",
+    capaciteMax: 60,
+    prixDes: 0,
+    accroche: "Cuisine vietnamienne traditionnelle et faite maison depuis 2001.",
+    description:
+      "Au cœur du quartier de la Servette, à quelques minutes de la gare Cornavin, La Maison d'Asie fait voyager ses convives au Vietnam depuis 2001 : phở, bún, rouleaux d'été, nems et grillades, préparés avec des produits frais (restaurant labellisé Fait Maison). Banquettes vertes, lustres en verre et portraits vietnamiens aux murs, terrasse aux beaux jours. Une petite salle de 15 places côté bar et une grande salle de 45 places : selon la taille du groupe, le restaurant se privatise ou aménage un coin séparé. Idéal pour un repas d'équipe, un anniversaire ou une fête de famille.",
+    espaces: [
+      { nom: "Petite salle côté bar", assis: 15 },
+      { nom: "Grande salle", assis: 45 },
+    ],
+    menus: [
+      { nom: "La carte", prix: 0, detail: "Phở, bún, rouleaux, raviolis vapeur, grillades et plats sautés" },
+    ],
+    occasions: ["entreprise", "anniversaire"],
+    horaires: "Tous les jours de 11 h 30 à 22 h 30",
+    photos: [
+      { src: "/lieux/la-maison-d-asie/salle.jpg", alt: "La salle de La Maison d'Asie, banquettes vertes, lustres en verre et portraits vietnamiens" },
+      { src: "/lieux/la-maison-d-asie/plats.jpg", alt: "Phở, rouleaux, salades et plats vietnamiens servis sur une grande table" },
+      { src: "/lieux/la-maison-d-asie/terrasse.jpg", alt: "La terrasse de La Maison d'Asie, parasols et bacs verts au soleil" },
+      { src: "/lieux/la-maison-d-asie/salle-tableaux.jpg", alt: "Chaises vertes, orchidée et tableaux de femmes vietnamiennes à La Maison d'Asie" },
+      { src: "/lieux/la-maison-d-asie/grillades.jpg", alt: "Trois assiettes de vermicelles, grillades, herbes fraîches et sauce nuoc-mâm" },
+    ],
+    teinte: "#2f6b4a",
+    photosAkesso: false,
+    fictif: false,
+    capacitesValidees: true,
+    partenaire: true,
+  },
+  {
+    slug: "amarante",
+    nom: "Amarante",
+    type: "Restaurant végétarien",
+    cuisine: "vegetarienne",
+    quartier: "Jardin botanique",
+    capaciteMax: 350,
+    prixDes: 0,
+    accroche: "Cuisine végétarienne de saison au cœur du Jardin botanique.",
+    description:
+      "Au cœur du Jardin botanique de Genève, à deux pas du quartier des Nations, Amarante accueille les groupes pour un apéritif d'équipe, un repas d'entreprise, un anniversaire ou un mariage. La cuisine est entièrement végétarienne, avec des menus qui suivent les saisons et les récoltes des producteurs de la région, et des options véganes sur demande. Côté verre : vins exclusivement genevois, bières de la région et sodas maison. La salle et les deux terrasses sont de plain-pied, et les terrasses sont équipées pour résister aux averses. En soirée, le restaurant se privatise avec musique et danse jusqu'à 2 h du matin, sous réserve de l'autorisation du Jardin.",
+    espaces: [
+      { nom: "La salle", assis: 50, debout: 80 },
+      { nom: "Les terrasses", assis: 250, debout: 350 },
+    ],
+    menus: [
+      { nom: "Apéritif", prix: 0, detail: "Dès 3 pièces par personne, en privatisation" },
+      { nom: "Cocktail dînatoire", prix: 0, detail: "Dès 6 pièces par personne pour un repas complet, jusqu'à 14 pièces différentes, salées et sucrées, chaudes et froides" },
+      { nom: "Repas assis", prix: 0, detail: "Menu sur mesure de 3 à 6 services, plats à partager, buffet ou préparations devant les convives" },
+    ],
+    occasions: ["entreprise", "anniversaire"],
+    horaires: "En soirée, privatisation possible avec musique et danse jusqu'à 2 h du matin (sous réserve de l'autorisation du Jardin)",
+    photos: [
+      { src: "/lieux/amarante/terrasse-jour.jpg", alt: "La terrasse d'Amarante sous les parasols, au milieu des pelouses du Jardin botanique" },
+      { src: "/lieux/amarante/salle.jpg", alt: "La salle d'Amarante, canapé vert, gravures d'oiseaux et bouquet d'herbes séchées" },
+      { src: "/lieux/amarante/terrasse-soiree.jpg", alt: "Cocktail en soirée sur la terrasse illuminée d'Amarante" },
+      { src: "/lieux/amarante/jardin.jpg", alt: "Transats et parasols au bord du potager, vue sur le Jardin botanique" },
+      { src: "/lieux/amarante/assiette.jpg", alt: "Assiette végétarienne de saison, chou-fleur rôti et fleurs comestibles" },
+      { src: "/lieux/amarante/dessert.jpg", alt: "Gâteau au chocolat et noisettes, fruits rouges et crème chez Amarante" },
+    ],
+    teinte: "#4f6b3a",
+    photosAkesso: false,
+    fictif: false,
+    capacitesValidees: true,
+    partenaire: true,
+  },
 ];
 
 /**
@@ -645,7 +718,9 @@ export const ZONE_LIEU: Record<string, "centre-ville" | "excentre"> = {
   "le-23": "centre-ville", // rue de la Coulouvrenière 23
   bloom: "centre-ville", // boulevard Georges-Favon 22
   "baton-rouge": "centre-ville", // boulevard Georges-Favon 14
+  "la-maison-d-asie": "centre-ville", // rue de la Servette 20
   "la-chaumiere": "excentre", // Troinex
+  amarante: "excentre", // chemin de l'Impératrice 1, Pregny-Chambésy
   "le-bolero": "excentre", // Versoix
   fresha: "excentre", // route de Saint-Julien, Plan-les-Ouates
 };

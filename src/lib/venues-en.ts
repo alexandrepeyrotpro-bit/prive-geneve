@@ -323,4 +323,41 @@ export const VENUES_EN: Record<string, VenueEn> = {
       "Red velvet banquettes and tables under Bâton-Rouge's purple lights",
     ],
   },
+  "la-maison-d-asie": {
+    type: "Vietnamese restaurant",
+    accroche: "Traditional, homemade Vietnamese cooking since 2001.",
+    description:
+      "In the heart of the Servette district, a few minutes from Cornavin station, La Maison d'Asie has been taking its guests to Vietnam since 2001: phở, bún, summer rolls, spring rolls and grilled dishes, made with fresh produce (certified Fait Maison). Green banquettes, glass pendant lights and Vietnamese portraits on the walls, with a terrace in fine weather. A small 15-seat room by the bar and a large 45-seat room: depending on the size of your group, the restaurant can be booked out or set up a separate corner. Ideal for a team meal, a birthday or a family celebration.",
+    espaces: ["Small room by the bar", "Main dining room"],
+    menus: [{ nom: "The menu", detail: "Phở, bún, rolls, steamed dumplings, grilled and stir-fried dishes" }],
+    horaires: "Every day from 11:30 am to 10:30 pm",
+    photos: [
+      "La Maison d'Asie's dining room, green banquettes, glass pendant lights and Vietnamese portraits",
+      "Phở, rolls, salads and Vietnamese dishes on a large table",
+      "La Maison d'Asie's terrace, parasols and green planters in the sun",
+      "Green chairs, an orchid and paintings of Vietnamese women at La Maison d'Asie",
+      "Three plates of rice vermicelli, grilled meat, fresh herbs and nuoc mam sauce",
+    ],
+  },
+  amarante: {
+    type: "Vegetarian restaurant",
+    accroche: "Seasonal vegetarian cooking in the heart of the Botanical Garden.",
+    description:
+      "In the heart of Geneva's Botanical Garden, a stone's throw from the international district, Amarante welcomes groups for team drinks, a company dinner, a birthday or a wedding. The cooking is entirely vegetarian, with menus that follow the seasons and the harvests of local producers, and vegan options on request. To drink: Geneva-only wines, local beers and homemade sodas. The dining room and both terraces are on one level, and the terraces are equipped to withstand showers. In the evening, the restaurant can be booked out with music and dancing until 2 am, subject to the Garden's approval.",
+    espaces: ["The dining room", "The terraces"],
+    menus: [
+      { nom: "Aperitif", detail: "From 3 bites per guest, when booking out the venue" },
+      { nom: "Standing dinner", detail: "From 6 bites per guest for a full meal, up to 14 different savoury and sweet, hot and cold bites" },
+      { nom: "Seated meal", detail: "Tailor-made menu of 3 to 6 courses, sharing dishes, buffet or live cooking stations" },
+    ],
+    horaires: "In the evening, private hire with music and dancing until 2 am (subject to the Garden's approval)",
+    photos: [
+      "Amarante's terrace under parasols, among the lawns of the Botanical Garden",
+      "Amarante's dining room, green sofa, bird prints and a bouquet of dried grasses",
+      "Evening drinks reception on Amarante's lit-up terrace",
+      "Deckchairs and parasols by the vegetable garden, overlooking the Botanical Garden",
+      "Seasonal vegetarian plate, roasted cauliflower and edible flowers",
+      "Chocolate and hazelnut cake, red berries and cream at Amarante",
+    ],
+  },
 };

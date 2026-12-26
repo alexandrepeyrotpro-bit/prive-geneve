@@ -17,6 +17,95 @@ export type ArticleEn = {
 const lien = "font-semibold text-brun underline decoration-or decoration-2 underline-offset-4 hover:text-or";
 
 export const ARTICLES_EN: Record<string, ArticleEn> = {
+  "art-village-peinture-fluo-geneve": {
+    titre: "Art Village: neon painting under black light in Geneva",
+    resume:
+      "Black light and neon paint: Art Village in Pâquis gets people who can't draw painting. Ideal for a hen party, a birthday or a team outing.",
+    alts: {
+      "/blog/art-village/atelier-lumiere-noire.jpg": "The Art Village studio under black light: people at their easels, neon canvases on the walls and neon smileys",
+      "/blog/art-village/toile-tournesol.jpg": "A participant paints a neon sunflower on her canvas under UV light",
+      "/blog/art-village/chevalets.jpg": "Canvases on easels glowing neon green in the dark",
+      "/blog/art-village/neon-donut.jpg": "A doughnut-shaped neon sign above a canvas in progress at Art Village",
+    },
+    contenu: (
+      <>
+        <p>
+          Haven&apos;t held a paintbrush since primary school? Perfect, you&apos;re exactly who
+          they&apos;re after. <strong>Art Village</strong> opened in early December at 8 rue du Léman, in
+          Pâquis: a painting studio where the lights go off, the neons go on and you paint with
+          fluorescent colours under black light. The result: canvases that glow in the dark, and people who
+          &quot;can&apos;t draw&quot; at 7 pm looking for a spot on the wall at 9.30 pm.
+        </p>
+        <h2>How a session works</h2>
+        <p>
+          A host guides you step by step, from the first brushstroke to the last touch of neon. Canvas,
+          paint, brushes and apron are provided, and no experience is needed. Allow 2 to 2.5 hours
+          depending on the painting of the day, and you leave with your canvas under your arm. Just wear
+          clothes that won&apos;t mind a little splash.
+        </p>
+        <h2>With friends, as a couple or as a team</h2>
+        <p>
+          Sessions run every week and you book your spot online. Art Village can also be booked
+          privately for a tailor-made event: pick one of the studio&apos;s paintings, or dream up a
+          one-off piece with the team.
+        </p>
+        <ul>
+          <li>
+            <strong>Hen and stag parties:</strong> a change from karaoke, with glowing photos for the
+            story. See our ideas for a{" "}
+            <Link href="/en/occasions/evjf-evg" className={lien}>hen or stag party in Geneva</Link>.
+          </li>
+          <li>
+            <strong>Birthdays</strong>, for adults and kids: everyone takes home a souvenir for the wall.
+            More ideas on our <Link href="/en/occasions/anniversaire" className={lien}>birthday</Link> page.
+          </li>
+          <li>
+            <strong>Team building:</strong> a meeting under black light, zero PowerPoint. A great opener
+            for a <Link href="/en/occasions/repas-entreprise" className={lien}>company dinner</Link>.
+          </li>
+          <li>
+            <strong>Date night:</strong> skip dinner-and-a-movie, paint together instead.
+          </li>
+        </ul>
+        <h2>The bonus: the concept store</h2>
+        <p>
+          On site, a small concept store sells stationery, mugs and gift ideas. Handy if there&apos;s still
+          a Christmas present on your list.
+        </p>
+        <h2>Practical info</h2>
+        <p>
+          Art Village, rue du Léman 8, 1201 Geneva (Pâquis). Book sessions and private events on{" "}
+          <a href="https://www.artvillage.ch/en/" className={lien} target="_blank" rel="noopener">
+            artvillage.ch
+          </a>{" "}
+          or at contact@artvillage.ch. Want dinner after the painting?{" "}
+          <Link href="/en/lieux" className={lien}>Find a venue to book</Link> for the rest of the evening.
+        </p>
+      </>
+    ),
+    faq: [
+      {
+        q: "Do I need to know how to draw to join an Art Village session?",
+        r: "No. A host guides you step by step, no experience needed.",
+      },
+      {
+        q: "How long does a neon painting session last?",
+        r: "Between 2 and 2.5 hours depending on the painting. The length is shown when you book.",
+      },
+      {
+        q: "Can Art Village be booked for a hen party, a birthday or team building?",
+        r: "Yes. The studio can be booked privately for birthdays (adults and kids), hen and stag parties, company events and any other occasion, with a painting of your choice or a tailor-made piece.",
+      },
+      {
+        q: "Where is Art Village in Geneva?",
+        r: "Rue du Léman 8, 1201 Geneva, in the Pâquis district.",
+      },
+      {
+        q: "What should I bring?",
+        r: "Nothing: canvas, paint, brushes and apron are provided. Wear clothes that can get a little messy, and arrive 15 minutes before the start.",
+      },
+    ],
+  },
   "repas-fin-annee-geneve-4-lieux": {
     titre: "Christmas party: 4 venues to book in Geneva",
     resume:
