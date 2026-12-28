@@ -217,6 +217,41 @@ export const GUIDES: Article[] = [
       </>
     ),
   },
+  {
+    slug: "coup-de-coeur-le-bolero",
+    titre: "Coup de cœur : pourquoi on craque pour Le Boléro ?",
+    date: "2026-12-28",
+    resume: "Quatre ambiances, une terrasse plantée d'agrumes et des ateliers bar à huîtres ou parmesan à Versoix : cette semaine, notre coup de cœur, c'est Le Boléro.",
+    lieu: "le-bolero",
+    nomLieu: "",
+    occasion: "",
+    couverture: { src: "/lieux/le-bolero/salle.jpg", alt: "La salle du Boléro, grandes tables hautes, suspensions et fleurs" },
+    visuels: [
+      { src: "/lieux/le-bolero/bruschetta.jpg", alt: "Planche de bruschettas tomate, burrata et pesto au Boléro" },
+      { src: "/lieux/le-bolero/calamars.jpg", alt: "Calamars frits, panisses et verre de blanc au Boléro" },
+      { src: "/lieux/le-bolero/houmous.jpg", alt: "Houmous et chips de pain grillé au Boléro" },
+    ],
+    faq: [
+      { q: "Où se trouve Le Boléro ?", r: "À Versoix, au bord du Léman, à un quart d'heure de Genève. On y va en train (CFF et Léman Express), et il y a un grand parking souterrain." },
+      { q: "Peut-on privatiser seulement une partie du Boléro ?", r: "Oui : le restaurant se privatise en partie ou en entier, avec quatre espaces (Musica, Dolce Vita, Mangia bene et la terrasse Solaire)." },
+      { q: "Combien de personnes peut-on recevoir au Boléro ?", r: "Jusqu'à 90 personnes à table, 200 en cocktail dînatoire et 300 sur la terrasse." },
+      { q: "Peut-on privatiser Le Boléro le dimanche ?", r: "Oui, mais uniquement en privatisation complète. Du lundi au samedi, c'est possible à midi ou le soir, jusqu'à 2 h." },
+    ],
+    contenu: (
+      <>
+        <p>Chaque lundi, on vous présente un lieu de notre sélection qu&apos;on a envie de privatiser tout de suite. Cette semaine, on longe le lac jusqu&apos;à Versoix, direction <Link href="/lieux/le-bolero" className={lien}>Le Boléro</Link>.</p>
+        <h2>Qu&apos;est-ce qui rend Le Boléro si attachant ?</h2>
+        <p>C&apos;est un bistro méditerranéen chaleureux, avec grandes tables hautes, suspensions et fleurs, qui donne envie de commander « encore une petite planche ». Surtout, il a quatre ambiances sous le même toit : l&apos;espace Musica et ses barriques de vin, l&apos;espace Dolce Vita et ses tables hautes, la salle design Mangia bene et la terrasse Solaire, plantée d&apos;agrumes.</p>
+        <h2>Qu&apos;est-ce qu&apos;on y mange ?</h2>
+        <p>Une cuisine méditerranéenne généreuse : bruschettas à la burrata, calamars frits, houmous, et des menus de fête pensés pour les groupes. Le vrai plus, ce sont les ateliers : bar à huîtres, découpe de jambon ibérique ou pâtes tournées dans la meule de parmesan. De quoi occuper les invités qui n&apos;osaient pas parler aux autres.</p>
+        <h2>Pour quel événement le privatiser ?</h2>
+        <p>Un repas d&apos;équipe en janvier, un grand anniversaire, un EVJF ou un EVG qui commence en cocktail et finit tard : Le Boléro reçoit jusqu&apos;à 90 personnes à table, 200 en cocktail dînatoire et 300 sur la terrasse. Il se privatise en partie ou en entier, à midi (jusqu&apos;à 16 h 30) ou le soir (jusqu&apos;à 2 h), et le dimanche en privatisation complète.</p>
+        <h2>Et pour venir ?</h2>
+        <p>Versoix est à un quart d&apos;heure de Genève, avec le train (CFF et Léman Express) et un grand parking souterrain. Personne n&apos;aura d&apos;excuse pour arriver en retard.</p>
+        <p>Envie d&apos;y fêter quelque chose ? Voyez <Link href="/lieux/le-bolero" className={lien}>la fiche du Boléro</Link> et demandez une offre.</p>
+      </>
+    ),
+  },
 ];
 
 export const GUIDES_EN: Record<string, ArticleEn> = {
@@ -392,6 +427,36 @@ export const GUIDES_EN: Record<string, ArticleEn> = {
         <h2>What occasion is it good for?</h2>
         <p>The January team dinner (the one you couldn&apos;t fit in before the holidays), a birthday with lots of guests, a hen party that starts at the bar and ends on the dance floor. Fresha is open every day from 8 am to midnight, and hours can be adapted on request.</p>
         <p>Fancy organising something there? See <Link href="/en/lieux/fresha" className={lien}>the Fresha page</Link> and ask for an offer.</p>
+      </>
+    ),
+  },
+  "coup-de-coeur-le-bolero": {
+    titre: "Pick of the week: why we love Le Boléro",
+    resume: "Four settings, a terrace planted with citrus trees and oyster bar or parmesan wheel showpieces in Versoix: this week, our pick is Le Boléro.",
+    alts: {
+      "/lieux/le-bolero/salle.jpg": "The dining room at Le Boléro, tall tables, pendant lights and flowers",
+      "/lieux/le-bolero/bruschetta.jpg": "Board of tomato, burrata and pesto bruschetta at Le Boléro",
+      "/lieux/le-bolero/calamars.jpg": "Fried squid, panisse and a glass of white at Le Boléro",
+      "/lieux/le-bolero/houmous.jpg": "Hummus and toasted bread crisps at Le Boléro",
+    },
+    faq: [
+      { q: "Where is Le Boléro?", r: "In Versoix, on the shores of Lake Geneva, fifteen minutes from Geneva. You can get there by train (CFF and Léman Express), and there is a large underground car park." },
+      { q: "Can you book just part of Le Boléro?", r: "Yes: the restaurant can be booked in part or in full, with four spaces (Musica, Dolce Vita, Mangia bene and the Solaire terrace)." },
+      { q: "How many guests can Le Boléro host?", r: "Up to 90 seated, 200 for standing drinks and 300 on the terrace." },
+      { q: "Can you book Le Boléro on a Sunday?", r: "Yes, but only for a full private booking. Monday to Saturday, it's possible at lunch or in the evening, until 2 am." },
+    ],
+    contenu: (
+      <>
+        <p>Every Monday, we introduce a venue from our selection that we&apos;d book in a heartbeat. This week, we follow the lake to Versoix and <Link href="/en/lieux/le-bolero" className={lien}>Le Boléro</Link>.</p>
+        <h2>What makes Le Boléro so likeable?</h2>
+        <p>It&apos;s a warm Mediterranean bistro, with tall tables, pendant lights and flowers, the kind of place where you always order &quot;one more board&quot;. Above all, it has four settings under one roof: the Musica space with its wine barrels, the Dolce Vita space with its high tables, the designer Mangia bene room and the Solaire terrace, planted with citrus trees.</p>
+        <h2>What&apos;s on the menu?</h2>
+        <p>Generous Mediterranean food: burrata bruschetta, fried squid, hummus, and party menus designed for groups. The real bonus is the showpieces: an oyster bar, Iberian ham carving or pasta tossed in a wheel of parmesan. Enough to keep busy the guests who didn&apos;t dare talk to anyone.</p>
+        <h2>What kind of event is it good for?</h2>
+        <p>A January team dinner, a big birthday, a hen or stag party that starts with drinks and ends late: Le Boléro hosts up to 90 seated, 200 for standing drinks and 300 on the terrace. It can be booked in part or in full, at lunch (until 4:30 pm) or in the evening (until 2 am), and on Sundays for a full private booking.</p>
+        <h2>And getting there?</h2>
+        <p>Versoix is fifteen minutes from Geneva, with the train (CFF and Léman Express) and a large underground car park. Nobody will have an excuse for being late.</p>
+        <p>Fancy celebrating something there? See <Link href="/en/lieux/le-bolero" className={lien}>the Le Boléro page</Link> and ask for an offer.</p>
       </>
     ),
   },
